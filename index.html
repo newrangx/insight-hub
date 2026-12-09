@@ -56,7 +56,7 @@ input,select,textarea{font-family:inherit}
   transition:background .12s ease,color .12s ease,border-color .12s ease;
 }
 .icon-btn:hover{background:var(--alt); color:var(--ink)}
-.icon-btn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+#adminBtn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
 .icon-btn svg{width:15px;height:15px;display:block}
 
 /* ── layout ───────────────────────────── */
@@ -420,7 +420,7 @@ kbd{
   };
 
   /* ── 날짜 ─────────────────────────────── */
-  const WD = ['일','원','이','삼','사','오','육'];
+  const WD = ['일','월','화','수','목','금','토'];
   function fmtFull(d) { return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; }
   function fmtShort(iso) {
     const p = String(iso).split('-');
@@ -533,7 +533,7 @@ kbd{
       </button>
       <h3 class="card-title">${esc(it.title)}</h3>
       <p class="card-summary">${esc(it.summary)}</p>
-      ${it.apply ? `<div class="apply"><b>적용</b>${esc(it.apply)}</div>` : ''}
+      ${it.apply ? `<div class="apply"><b>적용</b> ${esc(it.apply)}</div>` : ''}
       <div class="card-foot">
         <span>${esc(it.source || domainOf(it.url))}</span>
         <span class="sep"></span>
@@ -562,14 +562,26 @@ kbd{
       const { kw, ch, st, q } = state.filter;
       const empty = document.createElement('div');
       empty.className = 'empty';
+      const filtered = kw !== '전체' || ch !== '전체' || st !== '전체' || !!q.trim();
       let msg = '조건에 맞는 카드가 없습니다.';
       if (ch === 'Threads' || ch === 'Facebook') {
         msg = `${ch}는 공개 검색 API가 없어 자동 수집하지 않습니다. 링크를 붙여넣으면 바로 카드가 됩니다.`;
-      } else if (q) {
-        msg = `‘${q}’에 해당하는 카드가 없습니다.`;
+      } else if (q.trim()) {
+        msg = `‘${q.trim()}’에 해당하는 카드가 없습니다. 다른 조건(키워드·채널·상태)이 함께 걸려 있으면 함께 풀어 보세요.`;
       }
-      empty.innerHTML = `<h3>비어 있습니다</h3><p>${esc(msg)}</p><button class="btn" type="button">관리자 모드 열기</button>`;
-      empty.querySelector('button').onclick = () => openAdmin(true);
+      empty.innerHTML = `<h3>비어 있습니다</h3><p>${esc(msg)}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          ${filtered ? '<button class="btn" type="button" data-reset>필터 초기화</button>' : ''}
+          <button class="btn primary" type="button" data-admin>관리자 모드 열기</button>
+        </div>`;
+      const rb = empty.querySelector('[data-reset]');
+      if (rb) rb.onclick = () => {
+        state.filter = { kw:'전체', ch:'전체', st:'전체', q:'' };
+        $('#searchInput').value = '';
+        $$('#statusRow button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.st === '전체')));
+        renderChips(); renderGrid();
+      };
+      empty.querySelector('[data-admin]').onclick = () => openAdmin(true);
       grid.appendChild(empty);
     } else {
       list.forEach(it => grid.appendChild(cardEl(it)));
