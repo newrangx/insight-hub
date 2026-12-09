@@ -610,6 +610,28 @@ kbd{
     updateStats();
   }
 
+  function setCardRead(id) {
+    const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (!el) return null;
+    const isRead = state.read.has(id);
+    el.classList.toggle('read', isRead);
+    el.classList.toggle('unread', !isRead);
+    const st = el.querySelector('.state');
+    if (st) { st.textContent = isRead ? '읽음' : '안 읽음'; st.classList.toggle('on', !isRead); }
+    return el;
+  }
+
+  function toggleRead(id) {
+    if (state.read.has(id)) state.read.delete(id); else state.read.add(id);
+    ls.set(KEY.read, [...state.read]);
+    setCardRead(id);
+    updateStats();
+    if (state.filter.st !== '전체') {
+      renderGrid();
+      document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+    }
+  }
+
   function toggleMark(id) {
     const on = state.mark.has(id);
     if (on) state.mark.delete(id); else state.mark.add(id);
@@ -858,9 +880,7 @@ kbd{
     const focused = cards[idx];
     if (!focused) return;
     const id = focused.dataset.id;
-    if (k === 'm') { e.preventDefault();
-      if (state.read.has(id)) state.read.delete(id); else state.read.add(id);
-      ls.set(KEY.read, [...state.read]); renderGrid(); return; }
+    if (k === 'm') { e.preventDefault(); toggleRead(id); return; }
     if (k === 'b') { e.preventDefault(); toggleMark(id); return; }
     if (e.key === 'Enter') { e.preventDefault(); const it = state.items.find(x => x.id === id); if (it) openItem(it); return; }
     if (/^[0-7]$/.test(e.key)) {
