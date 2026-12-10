@@ -25,6 +25,8 @@
   --shadow:none;
 }
 *{box-sizing:border-box}
+html{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
@@ -88,8 +90,9 @@ input,select,textarea{font-family:inherit}
 .snswrap.collapsed .sns-body{display:none}
 .snswrap.collapsed .sns-toggle .chev{transform:rotate(-90deg)}
 .snsseg button{height:26px;font-size:12px;padding:0 9px}
-.sns-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 6px;scrollbar-width:thin}
+.sns-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 6px;scrollbar-width:thin;scrollbar-color:var(--line-hover) transparent}
 .sns-grid::-webkit-scrollbar{height:6px}
+.sns-grid::-webkit-scrollbar-track{background:transparent}
 .sns-grid::-webkit-scrollbar-thumb{background:var(--line-hover);border-radius:3px}
 .sns-card{
   flex:0 0 264px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;
