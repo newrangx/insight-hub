@@ -967,7 +967,7 @@ blockquote{
       const next = b.dataset.cat;
       state.cat = state.cat === next ? '전체' : next;
       state.filter.kw = '전체';
-      renderCatBar(); renderFilters(); applyView(); renderArchive(); syncSortUI();
+      renderCatBar(); renderDates(); renderFilters(); applyView(); renderArchive(); syncSortUI();
     });
   }
   function reorderLists() {
@@ -980,7 +980,7 @@ blockquote{
   function renderDates() {
     const row = $('#dateRow');
     row.innerHTML = '';
-    const items = activeItems();
+    const items = activeItems().filter(matchCat);
     const dates = [...new Set(items.map(i => i.date))].sort().reverse();
     const mk = (label, val, n) => {
       const b = document.createElement('button');
