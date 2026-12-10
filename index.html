@@ -311,7 +311,7 @@ kbd{
   background:var(--accent-weak);color:var(--accent);font-size:10.5px;font-weight:800;display:grid;place-items:center
 }
 .d-block p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink)}
-.apply.big{background:var(--alt);border-radius:12px;padding:13px 15px}
+.apply.big{background:var(--alt);border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.66}
 .apply.big .apply-in{display:block;font-size:14px;line-height:1.62;-webkit-line-clamp:unset;overflow:visible}
 blockquote{
   margin:0 0 10px;padding:2px 0 2px 14px;border-left:3px solid var(--accent);
@@ -1059,7 +1059,7 @@ blockquote{
     $('#dSoWhatWrap').hidden = !it.soWhat;
     $('#dSoWhat').textContent = it.soWhat || '';
     $('#dApplyWrap').hidden = !it.apply;
-    $('#dApply').innerHTML = it.apply ? `<div class="apply-in"><b>적용</b>${esc(it.apply)}</div>` : '';
+    $('#dApply').innerHTML = it.apply ? esc(it.apply) : '';
     $('#dQuoteWrap').hidden = !it.quote;
     $('#dQuote').textContent = it.quote || '';
     $('#dOpen').href = it.url || '#';
