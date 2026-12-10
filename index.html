@@ -1618,7 +1618,7 @@ blockquote{
       <a class="btn" href="https://www.youtube.com/results?search_query=${enc}" target="_blank" rel="noopener">YouTube</a>
       <a class="btn" href="https://x.com/search?q=${enc}&f=live" target="_blank" rel="noopener">X</a>`;
     $('#relQuery').textContent = `검색어 · ${q}`;
-    $('#relCopy').onclick = copyText(reqText(it), '피클에게 보낼 요청 문구를 복사했습니다.');
+    $('#relCopy').onclick = () => copyText(reqText(it), '피클에게 보낼 요청 문구를 복사했습니다.');
   }
   function copyText(text, okMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
