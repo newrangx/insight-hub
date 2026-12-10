@@ -90,10 +90,14 @@ input,select,textarea{font-family:inherit}
 .snswrap.collapsed .sns-body{display:none}
 .snswrap.collapsed .sns-toggle .chev{transform:rotate(-90deg)}
 .snsseg button{height:26px;font-size:12px;padding:0 9px}
-.sns-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 6px;scrollbar-width:thin;scrollbar-color:var(--line-hover) transparent}
-.sns-grid::-webkit-scrollbar{height:6px}
-.sns-grid::-webkit-scrollbar-track{background:transparent}
-.sns-grid::-webkit-scrollbar-thumb{background:var(--line-hover);border-radius:3px}
+.sns-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 4px;scrollbar-width:none;scroll-behavior:smooth}
+.sns-grid::-webkit-scrollbar{display:none}
+.sns-nav{display:inline-flex;gap:4px;margin-left:4px}
+.sns-nav button{
+  width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--sub);
+  font-size:15px;line-height:1;display:grid;place-items:center
+}
+.sns-nav button:hover{color:var(--ink);border-color:var(--line-hover)}
 .sns-card{
   flex:0 0 264px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;
   padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--alt);
@@ -555,6 +559,7 @@ blockquote{
   .card{padding:14px 15px 14px}
   .thumb{margin:-14px -15px 4px}
   .sns-sub{display:none}
+  .sns-nav{display:none}
   .sns-card{flex-basis:250px}
   .snswrap{padding:4px 12px 10px}
   .d-glance{padding:12px 13px}
@@ -647,6 +652,10 @@ blockquote{
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
         <span class="sns-sub" id="snsSub"></span>
       </button>
+      <div class="sns-nav">
+        <button id="snsPrev" type="button" aria-label="이전 SNS 글">‹</button>
+        <button id="snsNext" type="button" aria-label="다음 SNS 글">›</button>
+      </div>
       <div class="seg snsseg" id="snsSeg" role="group" aria-label="SNS 플랫폼">
         <button type="button" data-p="전체" aria-pressed="true">전체</button>
         <button type="button" data-p="X" aria-pressed="false">X</button>
@@ -2059,6 +2068,8 @@ blockquote{
     state.snsFilter = b.dataset.p;
     renderSns();
   });
+  $('#snsPrev').onclick = () => { const g = $('#snsGrid'); g.scrollBy({ left: -284, behavior: 'smooth' }); };
+  $('#snsNext').onclick = () => { const g = $('#snsGrid'); g.scrollBy({ left: 284, behavior: 'smooth' }); };
   $('#dMoreBtn').onclick = () => {
     const panel = $('#relPanel');
     const open = panel.hidden;
