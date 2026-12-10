@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>v6 모바일 확인 프레임</title>
 <style>
-  body{margin:0;background:#d8dce1;font-family:system-ui,sans-serif;display:flex;gap:18px;padding:14px;align-items:flex-start}
+  body{margin:0;background:#d8dce1;font-family:system-ui,sans-serif;display:flex;gap:16px;padding:12px;align-items:flex-start}
   figure{margin:0}
   figcaption{font:600 12px system-ui;color:#333;padding:4px 2px}
-  iframe{width:390px;height:900px;border:0;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);display:block}
-  iframe.narrow{width:320px}
+  .frame{width:390px;height:900px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+  .frame.narrow{width:320px}
+  iframe{width:390px;height:1600px;border:0;display:block}
+  .frame.narrow iframe{width:320px}
+  .crop iframe{margin-top:-760px}
 </style></head>
 <body>
-  <figure><figcaption>390 · 상단</figcaption><iframe src="../index.html?v=m1"></iframe></figure>
-  <figure><figcaption>390 · 카드 목록</figcaption><iframe src="../index.html?v=m2#grid"></iframe></figure>
-  <figure><figcaption>320 · 상단</figcaption><iframe class="narrow" src="../index.html?v=m3"></iframe></figure>
+  <figure id="p1"><figcaption>390 · 상단</figcaption><div class="frame"><iframe src="../index.html?v=m1"></iframe></div></figure>
+  <figure id="p2"><figcaption>390 · 글 목록</figcaption><div class="frame crop"><iframe src="../index.html?v=m2"></iframe></div></figure>
+  <figure id="p3"><figcaption>320 · 상단</figcaption><div class="frame narrow"><iframe src="../index.html?v=m3"></iframe></div></figure>
+  <figure id="p4"><figcaption>320 · 글 목록</figcaption><div class="frame narrow crop"><iframe src="../index.html?v=m4"></iframe></div></figure>
 </body></html>
