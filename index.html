@@ -1786,7 +1786,7 @@ blockquote{
       if (!dragging) return;
       dragging = false;
       const width = panel.offsetWidth || 360;
-      const passed = dx > Math.min(150, width * 0.3);
+      const passed = dx > Math.min(110, width * 0.3);
       suppressClick = Date.now() + 280;
       if (passed) {
         panel.classList.remove('swiping');
