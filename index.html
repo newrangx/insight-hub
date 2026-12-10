@@ -1760,7 +1760,9 @@ blockquote{
       if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       sx = e.clientX; sy = e.clientY; dx = 0;
       watching = true; dragging = false; pid = e.pointerId;
+      if (e.pointerType === 'mouse') panel.style.userSelect = 'none';
     });
+    panel.addEventListener('dragstart', e => { if (watching || dragging) e.preventDefault(); });
     panel.addEventListener('pointermove', e => {
       if (!watching) return;
       dx = e.clientX - sx;
@@ -1780,6 +1782,7 @@ blockquote{
     const end = () => {
       if (!watching) return;
       watching = false;
+      panel.style.userSelect = '';
       if (!dragging) return;
       dragging = false;
       const width = panel.offsetWidth || 360;
