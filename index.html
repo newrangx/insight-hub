@@ -160,6 +160,12 @@ input,select,textarea{font-family:inherit}
 
 /* ── grid & cards ─────────────────────── */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.thumb{margin:-16px -17px 4px;overflow:hidden;background:var(--alt);aspect-ratio:16/9;border-radius:var(--radius) var(--radius) 0 0}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.card .bm{position:static;top:auto;right:auto;width:40px;height:40px}
+.card .skip{position:static;top:auto;right:auto}
+.card-tools{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.card.leaving{opacity:0;transform:scale(.97);transition:opacity .22s ease,transform .22s ease}
 .card{
   position:relative;display:flex;flex-direction:column;gap:9px;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -168,12 +174,9 @@ input,select,textarea{font-family:inherit}
 }
 .card:hover{border-color:var(--line-hover);transform:translateY(-1px)}
 .card:active{transform:scale(.996)}
-.card.unread::before{
-  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)
-}
 .card.read{opacity:.86}
 .card.read .card-title{color:var(--sub)}
-.badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:132px;min-height:40px}
+.badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:0;min-height:0}
 .bm{
   position:absolute;top:8px;right:8px;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;
   background:var(--card);color:var(--sub);display:grid;place-items:center;
@@ -212,6 +215,25 @@ input,select,textarea{font-family:inherit}
 .card-foot .origin:hover{text-decoration:underline}
 .card-foot .state{margin-left:auto;font-weight:700}
 .card-foot .state.on{color:var(--accent)}
+.src{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%}
+.srck{font-size:10px;font-weight:800;letter-spacing:.02em;padding:2px 6px;border-radius:5px;background:var(--alt);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.srck[data-k="뉴스레터"]{color:var(--accent);background:var(--accent-weak);border-color:transparent}
+.srck[data-k="공식"]{color:#0E7C66;background:rgba(16,185,129,.12);border-color:transparent}
+.srck[data-k="SNS"]{background:transparent;border-style:dashed}
+:root[data-theme="dark"] .srck[data-k="공식"]{color:#5FD6A8;background:rgba(16,185,129,.18)}
+.srcname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px}
+.more-btn{height:48px;width:100%;max-width:560px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow)}
+.more-btn:hover{border-color:var(--line-hover)}
+.more-btn b{font-size:13px;color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.more-meta{font-size:12px;color:var(--mute);font-weight:600}
+.colls-wrap{margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+.colls-toggle{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;color:inherit}
+.colls-toggle-t{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.colls-toggle-n{font-size:12px;color:var(--mute);font-weight:700}
+.colls-toggle .chev{margin-left:auto}
+.colls-wrap.open .colls-toggle .chev{transform:rotate(180deg)}
+.colls-wrap .colls{margin-top:18px}
 .card:focus-visible,.icon-btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,.coll-head:focus-visible{
   outline:2px solid var(--accent);outline-offset:2px
 }
@@ -244,6 +266,13 @@ input,select,textarea{font-family:inherit}
   font-size:13px;font-weight:600;color:var(--sub)
 }
 .seg button[aria-pressed="true"]{background:var(--alt);color:var(--ink);font-weight:700}
+.statseg button{display:inline-flex;align-items:center;gap:6px;height:30px}
+.statseg button b{font-size:11.5px;font-weight:800;color:inherit;opacity:.6;font-variant-numeric:tabular-nums}
+.statseg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.statseg button[aria-pressed="true"] b{opacity:.95}
+.statsbar .mini-btn{height:30px;font-size:12px}
+.statsbar .mini-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.statsbar .mini-btn[aria-pressed="true"] b{color:#fff}
 .search{position:relative;margin-left:auto}
 .search input{
   width:240px;height:34px;border-radius:10px;border:1px solid var(--line);
@@ -456,7 +485,8 @@ blockquote{
   .catbar-label{display:none}
   .cat{height:36px;padding:0 12px;font-size:13.5px}
   .card{padding:14px 15px 14px}
-  .card-summary{font-size:14.5px;line-height:1.7;-webkit-line-clamp:9}
+  .thumb{margin:-14px -15px 4px}
+  .card-summary{font-size:14.5px;line-height:1.7;-webkit-line-clamp:4}
   .d-actions .btn{height:46px}
   .coll-title{font-size:16.5px}
   .colls{gap:28px}
@@ -472,6 +502,10 @@ blockquote{
   .d-head{padding-top:20px}
   .d-head .grab{display:inline}
   .statsbar .bar{display:none}
+  .statsbar{gap:8px;padding-top:9px}
+  .statseg{flex:1 1 100%}
+  .statseg button{flex:1;justify-content:center;height:34px;font-size:13px}
+  .statsbar .mini-btn{height:32px;font-size:12.5px}
   #dTitle{font-size:19px}
   .drawer-panel{width:100vw;border-left:0}
   .frow-label{display:none}
@@ -522,13 +556,13 @@ blockquote{
   </section>
 
   <div class="statsbar" id="statsStrip">
-    <span>큐레이션 <b class="num" id="statTotal">0</b></span>
-    <span class="dot"></span>
-    <span>안 읽음 <b class="num accent" id="statUnread">0</b></span>
-    <span class="dot"></span>
-    <span>북마크 <b class="num" id="statMark">0</b></span>
-    <span class="dot"></span>
-    <button class="mini-btn" id="statSkipBtn" type="button" aria-pressed="false" title="스킵한 카드만 보기">스킵함 <b class="num" id="statSkip">0</b></button>
+    <div class="seg statseg" id="readSeg" role="group" aria-label="읽음 상태로 보기">
+      <button type="button" data-st="전체" aria-pressed="false" title="읽은 글·안 읽은 글 모두 보기">전체 <b class="num" id="statTotal">0</b></button>
+      <button type="button" data-st="안 읽음" aria-pressed="true" title="안 읽은 글만 보기">안 읽은 글 <b class="num" id="statUnread">0</b></button>
+      <button type="button" data-st="읽음" aria-pressed="false" title="읽은 글만 보기">읽은 글 <b class="num" id="statRead">0</b></button>
+    </div>
+    <button class="mini-btn" id="statMarkBtn" type="button" aria-pressed="false" title="북마크한 글만 보기">북마크 <b class="num" id="statMark">0</b></button>
+    <button class="mini-btn" id="statSkipBtn" type="button" aria-pressed="false" title="스킵한 글만 보기">스킵함 <b class="num" id="statSkip">0</b></button>
     <span class="bar"><i id="statBar" style="width:0%"></i></span>
     <div class="sortseg" id="sortSeg" role="group" aria-label="정렬 방식">
       <button type="button" data-sort="date" aria-pressed="true" title="안 읽은 글 먼저, 최신순">최신</button>
@@ -540,13 +574,10 @@ blockquote{
   <!-- ── 관심 카테고리 ── -->
   <div class="catbar" id="catBar" role="group" aria-label="관심 카테고리"></div>
 
-  <!-- ── 주제 컬렉션 ── -->
-  <section class="colls" id="colls" aria-label="오늘의 주제"></section>
-
-  <!-- ── 전체 인사이트 / 아카이브 ── -->
+  <!-- ── 엄선 인사이트 ── -->
   <section class="archive" id="archive">
     <div class="arch-head">
-      <h2 id="archiveTitle">전체 인사이트</h2>
+      <h2 id="archiveTitle">엄선 인사이트</h2>
       <span class="arch-count" id="archiveCount"></span>
       <button class="btn sm" id="clearFilter" type="button" hidden>필터 해제</button>
     </div>
@@ -567,15 +598,29 @@ blockquote{
       <div class="frow">
         <span class="frow-label">상태</span>
         <div class="seg" id="statusRow" role="group" aria-label="상태 필터">
-          <button data-st="전체" aria-pressed="true">전체</button>
+          <button data-st="전체" aria-pressed="false">전체</button>
           <button data-st="안 읽음" aria-pressed="false">안 읽음</button>
+          <button data-st="읽음" aria-pressed="false">읽음</button>
           <button data-st="북마크" aria-pressed="false">북마크</button>
           <button data-st="스킵함" aria-pressed="false">스킵함</button>
         </div>
       </div>
     </div>
-    <div class="arch-list" id="archList"></div>
-    <div class="grid" id="grid" style="margin-top:16px" aria-live="polite" hidden></div>
+    <div class="grid" id="grid" style="margin-top:16px" aria-live="polite"></div>
+    <div class="more-wrap" id="moreWrap" hidden>
+      <button class="more-btn" id="moreBtn" type="button">더 가져오기 <b id="moreAdd">+6건</b></button>
+      <span class="more-meta" id="moreMeta"></span>
+    </div>
+  </section>
+
+  <!-- ── 주제 컬렉션 (접어 둠) ── -->
+  <section class="colls-wrap" id="collsWrap" aria-label="주제별로 보기">
+    <button class="colls-toggle" id="collsToggle" type="button" aria-expanded="false">
+      <span class="colls-toggle-t">주제별로 보기</span>
+      <span class="colls-toggle-n num" id="collsCount"></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+    </button>
+    <section class="colls" id="colls"></section>
   </section>
 
   <footer>
@@ -643,7 +688,7 @@ blockquote{
       <h3 id="formTitle">카드 추가</h3>
       <form id="itemForm" autocomplete="off">
         <label class="fld"><span>원문 URL</span><input id="f-url" type="url" placeholder="https://..." required></label>
-        <label class="fld"><span>제목 — '대상 : 한 줄 부제' 형태 권장</span><input id="f-title" type="text" placeholder="예: 캔바 Cora : 12개 에이전트를 하나로" required></label>
+        <label class="fld"><span>제목 — '대상 : 한 줄 부제' 형태 권장</span><input id="f-title" type="text" placeholder="예: 나노 바나나 3 : 객체·레이어를 나눠 부분만 고친다" required></label>
         <label class="fld"><span>채널</span><select id="f-channel"></select></label>
         <div class="fld"><span>적용 분야</span><div class="pick" id="f-target"></div></div>
         <div class="fld"><span>키워드 (복수 선택)</span><div class="pick" id="f-keywords"></div></div>
@@ -735,12 +780,36 @@ blockquote{
 <script>
 (() => {
   "use strict";
-  const SCHEMA = 5;
+  const SCHEMA = 6;
   const KEY = { theme:'ih.theme', items:'ih.items', brief:'ih.brief', colls:'ih.collections', read:'ih.read', mark:'ih.bookmarks', kw:'ih.keywords', ch:'ih.channels', schema:'ih.schema', updated:'ih.updated', skip:'ih.skip', sort:'ih.sort' };
   const DEFAULT_KW = ['성공','AI','디자인','사업','마케팅','브랜딩','뜨는 영상'];
   const DEFAULT_CH = ['YouTube','X','Threads','Facebook','Web'];
   const DEFAULT_TG = ['뉴랑디자인','뉴랑마켓','글반장','재취업','공통'];
   const CH_ABBR = { 'YouTube':'YT', 'X':'X', 'Threads':'TH', 'Facebook':'FB', 'Web':'WEB' };
+  /* 출처 종류 — 매체명을 알아볼 수 있는 곳만 이름을 보여 주고, 개인 SNS는 성격으로만 표기 */
+  const SRC_KIND = {
+    '캐릿':'뉴스레터', '뉴닉':'뉴스레터', '큐레터':'뉴스레터', '어피티':'뉴스레터', '퍼블리':'뉴스레터',
+    '디자인 나침반':'뉴스레터', '디자인DB 뉴스레터':'뉴스레터', '디자인DB':'뉴스레터',
+    '노멀시프트':'뉴스레터', '일루핑 디자인 위클리':'뉴스레터', '소마코':'뉴스레터', '티키타카':'뉴스레터', '롱블랙':'뉴스레터',
+    '요즘IT':'미디어', '벤처스퀘어':'미디어', '플래텀':'미디어', '중앙일보 더 하이엔드':'미디어',
+    'Creative Bloq':'미디어', 'Marketing-Interactive':'미디어', '온타임타임스':'미디어', 'GeekNews':'미디어',
+    '브랜올':'미디어', '인공지능디자인협회':'미디어',
+    'Adobe Community':'공식', '아모레퍼시픽 크리에이티브':'공식', 'Google':'공식', 'Adobe':'공식'
+  };
+  function srcInfo(it) {
+    const ch = it.channel || 'Web';
+    const known = SRC_KIND[it.source];
+    if (ch === 'X') return { kind: 'SNS', name: 'X' };
+    if (ch === 'YouTube' && !known) return { kind: 'SNS', name: '유튜브' };
+    if (ch === 'Threads') return { kind: 'SNS', name: 'Threads' };
+    if (ch === 'Facebook') return { kind: 'SNS', name: 'Facebook' };
+    return { kind: known || '미디어', name: it.source || domainOf(it.url) };
+  }
+  const srcHtml = (it, withDomain) => {
+    const s = srcInfo(it);
+    const dom = withDomain && it.url ? `<span class="num">${esc(domainOf(it.url))}</span>` : '';
+    return `<span class="src"><span class="srck" data-k="${esc(s.kind)}">${esc(s.kind)}</span><span class="srcname" title="${esc(s.name)}">${esc(s.name)}</span></span>${dom}`;
+  };
   const TODAY = new Date();
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -751,9 +820,11 @@ blockquote{
     read: new Set(), mark: new Set(), collapsed: new Set(), skip: new Set(),
     sort: 'date',
     keywords: DEFAULT_KW.slice(), channels: DEFAULT_CH.slice(), targets: DEFAULT_TG.slice(),
-    filter: { kw:'전체', ch:'전체', st:'전체', date:'전체', q:'' },
+    filter: { kw:'전체', ch:'전체', st:'안 읽음', date:'전체', q:'' },
     cat: '전체',
     filtersOpen: false,
+    shown: 6,
+    collsOpen: false,
     editing: null,
     current: null
   };
@@ -935,7 +1006,10 @@ blockquote{
   }
   function syncSortUI() {
     $$('#sortSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
+    $$('#readSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === state.filter.st)));
+    $('#statMarkBtn').setAttribute('aria-pressed', String(state.filter.st === '북마크'));
     $('#statSkipBtn').setAttribute('aria-pressed', String(state.filter.st === '스킵함'));
+    $$('#statusRow button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === state.filter.st)));
   }
 
   /* ── 관심 카테고리 ──────────────────────── */
@@ -947,7 +1021,7 @@ blockquote{
     return (it.keywords || []).includes(state.cat);
   }
   function catList() {
-    const active = activeItems();
+    const active = lensItems();
     const counts = new Map();
     active.forEach(it => (it.keywords || []).forEach(k => counts.set(k, (counts.get(k) || 0) + 1)));
     const order = state.keywords.filter(k => counts.has(k));
@@ -967,7 +1041,8 @@ blockquote{
       const next = b.dataset.cat;
       state.cat = state.cat === next ? '전체' : next;
       state.filter.kw = '전체';
-      renderCatBar(); renderDates(); renderFilters(); applyView(); renderArchive(); syncSortUI();
+      state.shown = PAGE;
+      renderCatBar(); renderDates(); renderFilters(); applyView(); renderCollections(); renderArchive(); syncSortUI();
     });
   }
   function reorderLists() {
@@ -975,19 +1050,19 @@ blockquote{
   }
 
   /* ── 필터 칩 ───────────────────────────── */
-  const countBy = fn => activeItems().filter(fn).length;
+  const countBy = fn => lensItems().filter(fn).length;
 
   function renderDates() {
     const row = $('#dateRow');
     row.innerHTML = '';
-    const items = activeItems().filter(matchCat);
+    const items = lensItems().filter(matchCat);
     const dates = [...new Set(items.map(i => i.date))].sort().reverse();
     const mk = (label, val, n) => {
       const b = document.createElement('button');
       b.className = 'chip date'; b.type = 'button';
       b.setAttribute('aria-pressed', String(state.filter.date === val));
       b.innerHTML = `<span>${esc(label)}</span><span class="c num">${n}</span>`;
-      b.onclick = () => { state.filter.date = val; renderDates(); applyView(); renderArchive(); };
+      b.onclick = () => { state.filter.date = val; state.shown = PAGE; renderDates(); applyView(); renderArchive(); };
       row.appendChild(b);
     };
     mk('전체 기간', '전체', items.length);
@@ -1001,10 +1076,10 @@ blockquote{
       const b = document.createElement('button');
       b.className = 'chip'; b.type = 'button';
       b.setAttribute('aria-pressed', String(state.filter.kw === k));
-      const n = k === '전체' ? activeItems().length : countBy(it => (it.keywords || []).includes(k));
+      const n = countBy(it => k === '전체' || (it.keywords || []).includes(k));
       b.innerHTML = `<span>${esc(k)}</span><span class="c num">${n}</span>`;
       if (i <= 7) b.title = `단축키 ${i === 0 ? '0' : i}`;
-      b.onclick = () => { state.filter.kw = k; state.cat = '전체'; renderCatBar(); renderFilters(); applyView(); renderArchive(); };
+      b.onclick = () => { state.filter.kw = k; state.cat = '전체'; state.shown = PAGE; renderCatBar(); renderFilters(); applyView(); renderCollections(); renderArchive(); };
       kwRow.appendChild(b);
     });
 
@@ -1013,9 +1088,9 @@ blockquote{
       const b = document.createElement('button');
       b.className = 'chip'; b.type = 'button';
       b.setAttribute('aria-pressed', String(state.filter.ch === ch));
-      const n = ch === '전체' ? activeItems().length : countBy(it => it.channel === ch);
+      const n = countBy(it => ch === '전체' || it.channel === ch);
       b.innerHTML = `<span>${esc(ch)}</span><span class="c num">${n}</span>`;
-      b.onclick = () => { state.filter.ch = ch; renderFilters(); applyView(); renderArchive(); };
+      b.onclick = () => { state.filter.ch = ch; state.shown = PAGE; renderFilters(); applyView(); renderArchive(); };
       chRow.appendChild(b);
     });
 
@@ -1026,7 +1101,7 @@ blockquote{
   function renderCollections() {
     const wrap = $('#colls');
     wrap.innerHTML = '';
-    const active = activeItems();
+    const active = visibleItems();
     const cols = state.collections.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
     const loose = active.filter(it => !(it.collectionIds || []).some(id => cols.some(c => c.id === id)));
     const blocks = cols.map(c => ({ id: c.id, title: c.title, subtitle: c.subtitle, items: sortItems(active.filter(it => (it.collectionIds || []).includes(c.id))) }))
@@ -1059,23 +1134,36 @@ blockquote{
       };
       wrap.appendChild(sec);
     });
-    $('#colls').hidden = !blocks.length;
+    const total = blocks.reduce((n, b) => n + b.items.length, 0);
+    $('#collsCount').textContent = blocks.length ? `${blocks.length}개 주제 · ${total}건` : '';
+    $('#collsWrap').hidden = !blocks.length;
+    wrap.hidden = !(state.collsOpen && blocks.length);
+    $('#collsToggle').setAttribute('aria-expanded', String(!!state.collsOpen));
+    $('#collsWrap').classList.toggle('open', !!state.collsOpen);
   }
+
+  /* ── 읽음 상태 고정 ──────────────────── */
+  function matchState(it) {
+    const st = state.filter.st;
+    if (state.skip.has(it.id)) return st === '스킵함';
+    if (st === '스킵함') return false;
+    if (st === '안 읽음') return !state.read.has(it.id);
+    if (st === '읽음') return state.read.has(it.id);
+    if (st === '북마크') return state.mark.has(it.id);
+    return true;
+  }
+  const lensItems = () => state.items.filter(matchState);
 
   /* ── 카드 ─────────────────────────────── */
   function visibleItems() {
-    const { kw, ch, st, date, q } = state.filter;
+    const { kw, ch, date, q } = state.filter;
     const needle = q.trim().toLowerCase();
-    const showSkipped = st === '스킵함';
     return state.items.filter(it => {
+      if (!matchState(it)) return false;
       if (!matchCat(it)) return false;
-      if (showSkipped) { if (!state.skip.has(it.id)) return false; }
-      else if (state.skip.has(it.id)) return false;
       if (kw !== '전체' && !(it.keywords || []).includes(kw)) return false;
       if (ch !== '전체' && it.channel !== ch) return false;
       if (date !== '전체' && it.date !== date) return false;
-      if (!showSkipped && st === '안 읽음' && state.read.has(it.id)) return false;
-      if (!showSkipped && st === '북마크' && !state.mark.has(it.id)) return false;
       if (needle) {
         const hay = [it.title, it.summary, ...(it.body || []), it.source, it.quote, it.target,
           ...(it.points || []), ...(it.keywords || [])].filter(Boolean).join(' ').toLowerCase();
@@ -1087,46 +1175,64 @@ blockquote{
 
   function isFiltering() {
     const f = state.filter;
-    return state.cat !== '전체' || f.kw !== '전체' || f.ch !== '전체' || f.st !== '전체' || f.date !== '전체' || !!f.q.trim();
+    return state.cat !== '전체' || f.kw !== '전체' || f.ch !== '전체'
+      || f.st === '북마크' || f.st === '스킵함' || f.date !== '전체' || !!f.q.trim();
+  }
+
+  function viewTitle() {
+    const st = state.filter.st;
+    if (onlyCat()) return `${state.cat} 인사이트`;
+    if (isFiltering()) return st === '북마크' ? '북마크한 글' : st === '스킵함' ? '스킵한 글' : '검색 결과';
+    if (st === '읽음') return '읽은 글';
+    if (st === '안 읽음') return '안 읽은 글';
+    return '엄선 인사이트';
   }
 
   function cardEl(it) {
     const el = document.createElement('article');
     const isRead = state.read.has(it.id);
-    el.className = 'card ' + (isRead ? 'read' : 'unread');
+    el.className = 'card ' + (isRead ? 'read' : 'unread') + (it.image ? ' has-img' : '');
     el.dataset.id = it.id;
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
     el.setAttribute('aria-label', `${it.title} — 상세 열기`);
     const abbr = CH_ABBR[it.channel] || String(it.channel || '').slice(0, 3).toUpperCase();
     const isSkipped = state.skip.has(it.id);
+    const thumb = it.image
+      ? `<div class="thumb"><img src="${esc(it.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`
+      : '';
     el.innerHTML = `
+      ${thumb}
       <div class="badges">
-        <span class="ch" data-ch="${esc(it.channel)}" title="${esc(it.channel)}">${esc(abbr)}</span>
+        ${srcInfo(it).kind === 'SNS' ? '' : `<span class="ch" data-ch="${esc(it.channel)}" title="${esc(it.channel)}">${esc(abbr)}</span>`}
         ${tgBadge(it.target)}
         ${(it.keywords || []).slice(0, 1).map(k => `<span class="kw">${esc(k)}</span>`).join('')}
         ${it.readMinutes ? `<span class="rt num">${it.readMinutes}분</span>` : ''}
       </div>
-      <button class="bm" type="button" aria-pressed="${state.mark.has(it.id)}" aria-label="북마크" title="북마크 (B)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1Z"></path></svg>
-      </button>
-      <button class="skip" type="button" aria-pressed="${isSkipped}" title="${isSkipped ? '목록으로 되살리기' : '관심 없음 — 읽지 않고 스킵 (S)'}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isSkipped ? '<path d="M3 12a9 9 0 1 0 2.6-6.4"></path><path d="M3 4v5h5"></path>' : '<path d="M5 12h14"></path>'}</svg>
-        <span>${isSkipped ? '복원' : '스킵'}</span>
-      </button>
       <h3 class="card-title">${esc(it.title)}</h3>
       <p class="card-summary">${esc(it.summary)}</p>
       <div class="card-foot">
-        <span>${esc(it.source || domainOf(it.url))}</span>
+        ${srcHtml(it)}
         <span class="sep"></span>
         <span class="num">${fmtShort(it.date)}</span>
         ${it.url ? `<a class="origin" href="${esc(it.url)}" target="_blank" rel="noopener">원문 ↗</a>` : ''}
         <span class="state ${isRead ? '' : 'on'}">${isRead ? '읽음' : '안 읽음'}</span>
+      </div>
+      <div class="card-tools">
+        <button class="skip" type="button" aria-pressed="${isSkipped}" title="${isSkipped ? '목록으로 되살리기' : '관심 없음 — 읽지 않고 스킵 (S)'}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${isSkipped ? '<path d="M3 12a9 9 0 1 0 2.6-6.4"></path><path d="M3 4v5h5"></path>' : '<path d="M5 12h14"></path>'}</svg>
+          <span>${isSkipped ? '복원' : '스킵'}</span>
+        </button>
+        <button class="bm" type="button" aria-pressed="${state.mark.has(it.id)}" aria-label="북마크" title="북마크 (B)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4.5L5 20V5a1 1 0 0 1 1-1Z"></path></svg>
+        </button>
       </div>`;
     el.addEventListener('click', e => {
       if (e.target.closest('.bm') || e.target.closest('.skip') || e.target.closest('.origin')) return;
       openDetail(it);
     });
+    const im = el.querySelector('.thumb img');
+    if (im) im.addEventListener('error', () => { const t = im.closest('.thumb'); if (t) t.remove(); }, { once: true });
     el.querySelector('.bm').addEventListener('click', e => { e.stopPropagation(); toggleMark(it.id); });
     el.querySelector('.skip').addEventListener('click', e => {
       e.stopPropagation();
@@ -1139,55 +1245,25 @@ blockquote{
     return el;
   }
 
-  function renderArchive() {
-    const f = isFiltering();
-    $('#archList').hidden = f;
-    $('#grid').hidden = !f;
-    if (f) renderGridCards(); else renderList();
-  }
+  const PAGE = 6;
 
-  function renderList() {
-    const el = $('#archList');
-    const all = activeItems().filter(matchCat);
-    const unread = all.filter(it => !state.read.has(it.id));
-    const done = all.filter(it => state.read.has(it.id));
-    const byDate = list => [...new Set(list.map(i => i.date))].sort().reverse();
-    const row = it => `
-          <button class="arow ${state.read.has(it.id) ? 'read' : ''}" type="button" data-id="${esc(it.id)}">
-            <span class="dot"></span>
-            <span class="ch" data-ch="${esc(it.channel)}">${esc(CH_ABBR[it.channel] || it.channel)}</span>
-            <span class="arow-t">${esc(it.title)}</span>
-            ${tgBadge(it.target)}
-            ${it.readMinutes ? `<span class="rt num">${it.readMinutes}분</span>` : ''}
-          </button>`;
-    const group = list => byDate(list).map(d => {
-      const rows = list.filter(i => i.date === d).sort((a, b) => (b.id > a.id ? 1 : -1));
-      return `<div class="agroup">
-        <div class="agroup-h"><span class="num">${esc(fmtDay(d))}</span><span class="line"></span><span class="num">${rows.length}건</span></div>
-        ${rows.map(row).join('')}
-      </div>`;
-    }).join('');
-    el.innerHTML = (unread.length ? group(unread) : '<div class="agroup"><div class="agroup-h"><span>안 읽은 글</span><span class="line"></span><span class="num">0건</span></div></div>')
-      + (done.length ? `<div class="agroup arch-done">
-        <div class="agroup-h"><span>읽은 글</span><span class="line"></span><span class="num">${done.length}건</span></div>
-        ${done.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.id > a.id ? 1 : -1)).map(row).join('')}
-      </div>` : '');
-    $$('#archList .arow').forEach(b => {
-      b.onclick = () => { const it = state.items.find(x => x.id === b.dataset.id); if (it) openDetail(it); };
-    });
-    $('#archiveCount').textContent = `${all.length}건`;
-    updateStats();
+  function renderArchive() {
+    $('#archiveTitle').textContent = viewTitle();
+    renderGridCards();
   }
 
   function renderGridCards() {
     const grid = $('#grid');
     grid.innerHTML = '';
-    const list = sortItems(visibleItems());
-    if (!list.length) {
+    const all = sortItems(visibleItems());
+    const list = all.slice(0, state.shown);
+    if (!all.length) {
       const empty = document.createElement('div');
       empty.className = 'empty';
       const filtered = isFiltering();
-      let msg = '조건에 맞는 카드가 없습니다.';
+      let msg = state.filter.st === '안 읽음'
+        ? '안 읽은 글이 없습니다. ‘전체’나 ‘읽은 글’에서 지난 글을 볼 수 있습니다.'
+        : '조건에 맞는 카드가 없습니다.';
       if (state.filter.ch === 'Threads' || state.filter.ch === 'Facebook') {
         msg = `${state.filter.ch}는 공개 검색 API가 없어 자동 수집하지 않습니다. 링크를 붙여넣으면 바로 카드가 됩니다.`;
       } else if (state.filter.q.trim()) {
@@ -1204,34 +1280,49 @@ blockquote{
     } else {
       list.forEach(it => grid.appendChild(cardEl(it)));
     }
+    const rest = Math.max(0, all.length - list.length);
+    const moreWrap = $('#moreWrap');
+    moreWrap.hidden = all.length === 0;
+    $('#moreBtn').hidden = rest === 0;
+    if (rest) {
+      $('#moreAdd').textContent = `+${Math.min(rest, PAGE)}건`;
+      $('#moreMeta').textContent = `남은 ${rest}건`;
+    } else {
+      $('#moreMeta').textContent = '모든 인사이트를 확인했습니다.';
+    }
     $('#archiveCount').textContent = isFiltering()
-      ? `${list.length}건 · 전체 ${activeItems().length}건`
-      : `${activeItems().length}건`;
+      ? `${all.length}건 · 전체 ${activeItems().length}건`
+      : `${all.length}건`;
     updateStats();
   }
 
   function applyView() {
     const f = isFiltering();
-    $('#briefSection').hidden = f || !state.brief;
+    const g = state.filter;
+    $('#briefSection').hidden = f || !state.brief || g.st === '읽음';
     $('#statsStrip').hidden = false;
-    $('#colls').hidden = f || !state.collections.length;
-    $('#filters').hidden = !(state.filtersOpen || (f && !onlyCat()));
+    $('#collsWrap').hidden = f;
+    const deep = g.kw !== '전체' || g.ch !== '전체' || g.date !== '전체' || !!g.q.trim();
+    $('#filters').hidden = !(state.filtersOpen || deep);
     $('#filterToggle').setAttribute('aria-expanded', String(!$('#filters').hidden));
-    $('#archiveTitle').textContent = onlyCat() ? `${state.cat} 인사이트` : (f ? '검색 결과' : '전체 인사이트');
+    $('#archiveTitle').textContent = viewTitle();
     $('#clearFilter').hidden = !f;
+    syncSortUI();
   }
 
   function onlyCat() {
     const g = state.filter;
-    return state.cat !== '전체' && g.kw === '전체' && g.ch === '전체' && g.st === '전체' && g.date === '전체' && !g.q.trim();
+    const stNeutral = g.st === '전체' || g.st === '안 읽음';
+    return state.cat !== '전체' && g.kw === '전체' && g.ch === '전체' && stNeutral && g.date === '전체' && !g.q.trim();
   }
 
   function resetFilter() {
-    state.filter = { kw:'전체', ch:'전체', st:'전체', date:'전체', q:'' };
+    state.filter = { ...state.filter, kw:'전체', ch:'전체', date:'전체', q:'' };
     state.cat = '전체';
     state.filtersOpen = false;
+    state.shown = PAGE;
     $('#searchInput').value = '';
-    renderCatBar(); renderDates(); renderFilters(); applyView(); renderArchive(); syncSortUI();
+    renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); syncSortUI();
   }
 
   /* ── 읽음 / 북마크 ─────────────────────── */
@@ -1251,15 +1342,25 @@ blockquote{
 
   function markRead(id, defer) {
     if (state.read.has(id)) return;
+    lastReadId = id;
     state.read.add(id);
     ls.set(KEY.read, [...state.read]);
     invalidateTaste();
     paintCard(id);
     updateStats();
     if (state.current && state.current.id === id) syncDetailButtons();
-    if (defer || $('#detail').classList.contains('open')) pendingReorder = true;
-    else reorderLists();
-    if (state.filter.st === '안 읽음' && isFiltering()) renderArchive();
+    const opening = defer || $('#detail').classList.contains('open');
+    if (opening) pendingReorder = true;
+    else {
+      reorderLists();
+      if (state.filter.st === '안 읽음') {
+        toast('읽은 글로 옮겼습니다.', {
+          label: '되돌리기', ms: 4000,
+          run: () => { state.read.delete(id); ls.set(KEY.read, [...state.read]); refreshAll(); }
+        });
+      }
+    }
+    if (!opening && (state.filter.st !== '전체' || isFiltering())) renderArchive();
   }
 
   function toggleRead(id) {
@@ -1290,6 +1391,7 @@ blockquote{
 
   /* ── 스킵 / 되살리기 ──────────────────── */
   let pendingReorder = false;
+  let lastReadId = null;
   function refreshAll() {
     invalidateTaste();
     renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); updateStats();
@@ -1320,12 +1422,14 @@ blockquote{
     const active = activeItems();
     const total = active.length;
     const unread = active.filter(it => !state.read.has(it.id)).length;
+    const readN = total - unread;
     const mark = active.filter(it => state.mark.has(it.id)).length;
     $('#statTotal').textContent = total;
     $('#statUnread').textContent = unread;
+    $('#statRead').textContent = readN;
     $('#statMark').textContent = mark;
     $('#statSkip').textContent = state.skip.size;
-    $('#statBar').style.width = total ? `${Math.round((total - unread) / total * 100)}%` : '0%';
+    $('#statBar').style.width = total ? `${Math.round(readN / total * 100)}%` : '0%';
     $('#admCount').textContent = `(${state.items.length})`;
     renderTaste();
   }
@@ -1355,7 +1459,7 @@ blockquote{
     $('#dQuoteWrap').hidden = !it.quote;
     $('#dQuote').textContent = it.quote || '';
     $('#dOpen').href = it.url || '#';
-    $('#dFoot').textContent = [it.source, it.url ? domainOf(it.url) : ''].filter(Boolean).join(' · ');
+    $('#dFoot').innerHTML = srcHtml(it, true);
     syncDetailButtons();
     $('#detail').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1377,7 +1481,23 @@ blockquote{
     panel.style.transform = '';
     if (!$('#drawer').classList.contains('open')) document.body.style.overflow = '';
     state.current = null;
-    if (pendingReorder) { pendingReorder = false; reorderLists(); }
+    if (pendingReorder) {
+      pendingReorder = false;
+      const leaving = state.filter.st === '안 읽음' && lastReadId
+        ? document.querySelector(`.card[data-id="${CSS.escape(lastReadId)}"]`) : null;
+      if (leaving) {
+        leaving.classList.add('leaving');
+        const done = lastReadId;
+        setTimeout(() => { leaving.classList.remove('leaving'); reorderLists(); }, 230);
+        toast('읽은 글로 옮겼습니다.', {
+          label: '되돌리기', ms: 4200,
+          run: () => {
+            state.read.delete(done); ls.set(KEY.read, [...state.read]);
+            state.shown = PAGE; refreshAll();
+          }
+        });
+      } else reorderLists();
+    }
   }
 
   /* ── 관리자 모드 ──────────────────────── */
@@ -1698,6 +1818,15 @@ blockquote{
     }
   });
 
+  function setStatus(next) {
+    state.filter.st = next;
+    state.shown = PAGE;
+    renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); syncSortUI();
+  }
+  function pickStatus(next) {
+    setStatus(next !== '전체' && state.filter.st === next ? '전체' : next);
+  }
+
   /* ── 이벤트 ───────────────────────────── */
   $('#themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   $('#adminBtn').onclick = () => openAdmin();
@@ -1706,12 +1835,12 @@ blockquote{
   $('#itemForm').addEventListener('submit', saveItem);
   $('#cancelEdit').onclick = clearForm;
   $('#bSave').onclick = saveBrief;
-  $('#searchInput').addEventListener('input', e => { state.filter.q = e.target.value; applyView(); renderArchive(); });
-  $$('#statusRow button').forEach(b => b.onclick = () => {
-    state.filter.st = b.dataset.st;
-    $$('#statusRow button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    applyView(); renderArchive();
-  });
+  $('#searchInput').addEventListener('input', e => { state.filter.q = e.target.value; state.shown = PAGE; applyView(); renderArchive(); });
+  $$('#statusRow button').forEach(b => b.onclick = () => pickStatus(b.dataset.st));
+  $$('#readSeg button').forEach(b => b.onclick = () => pickStatus(b.dataset.st));
+  $('#statMarkBtn').onclick = () => pickStatus('북마크');
+  $('#moreBtn').onclick = () => { state.shown += PAGE; renderArchive(); };
+  $('#collsToggle').onclick = () => { state.collsOpen = !state.collsOpen; renderCollections(); };
   $('#filterToggle').onclick = () => {
     state.filtersOpen = !state.filtersOpen;
     applyView();
@@ -1723,12 +1852,7 @@ blockquote{
     syncSortUI(); renderCollections(); renderArchive();
     toast(state.sort === 'interest' ? '내 관심 점수 순으로 정렬합니다.' : '최신 순으로 정렬합니다.');
   });
-  $('#statSkipBtn').onclick = () => {
-    const on = state.filter.st === '스킵함';
-    state.filter.st = on ? '전체' : '스킵함';
-    $$('#statusRow button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.st === state.filter.st)));
-    applyView(); renderArchive(); syncSortUI();
-  };
+  $('#statSkipBtn').onclick = () => pickStatus('스킵함');
   $('#tasteBtn').onclick = () => {
     openAdmin(true);
     setTimeout(() => { const s = $('#tasteSec'); if (s) s.scrollIntoView({ block:'start', behavior:'smooth' }); }, 80);
