@@ -179,17 +179,21 @@ input,select,textarea{font-family:inherit}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
 }
 .sowhat{
+  padding-left:10px;border-left:2px solid var(--line-hover)
+}
+.sowhat-in{
   font-size:13px;line-height:1.56;color:var(--sub);
-  padding-left:10px;border-left:2px solid var(--line-hover);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
 }
-.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.02em;margin-right:6px;font-weight:800}
+.sowhat-in b{color:var(--accent);font-size:11px;letter-spacing:.02em;margin-right:6px;font-weight:800}
 .apply{
-  background:var(--alt);border-radius:10px;padding:9px 11px;
+  background:var(--alt);border-radius:10px;padding:9px 11px
+}
+.apply-in{
   font-size:12.8px;line-height:1.52;color:var(--ink);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
 }
-.apply b{color:var(--accent);font-size:11px;letter-spacing:.02em;margin-right:6px;font-weight:800}
+.apply-in b{color:var(--accent);font-size:11px;letter-spacing:.02em;margin-right:6px;font-weight:800}
 .card-foot{margin-top:auto;display:flex;align-items:center;gap:7px;font-size:11.8px;color:var(--mute);font-weight:600;flex-wrap:wrap}
 .card-foot .sep{width:2px;height:2px;border-radius:1px;background:var(--mute);opacity:.7}
 .card-foot .origin{color:var(--accent);font-weight:700;text-decoration:none}
@@ -307,7 +311,8 @@ kbd{
   background:var(--accent-weak);color:var(--accent);font-size:10.5px;font-weight:800;display:grid;place-items:center
 }
 .d-block p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink)}
-.apply.big{background:var(--alt);border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.62;display:block;-webkit-line-clamp:unset}
+.apply.big{background:var(--alt);border-radius:12px;padding:13px 15px}
+.apply.big .apply-in{display:block;font-size:14px;line-height:1.62;-webkit-line-clamp:unset;overflow:visible}
 blockquote{
   margin:0 0 10px;padding:2px 0 2px 14px;border-left:3px solid var(--accent);
   font-size:14.5px;line-height:1.72;color:var(--ink);font-style:normal
@@ -876,8 +881,8 @@ blockquote{
       </button>
       <h3 class="card-title">${esc(it.title)}</h3>
       <p class="card-summary">${esc(it.summary)}</p>
-      ${it.soWhat ? `<div class="sowhat"><b>왜 지금</b>${esc(it.soWhat)}</div>` : ''}
-      ${it.apply ? `<div class="apply"><b>적용</b>${esc(it.apply)}</div>` : ''}
+      ${it.soWhat ? `<div class="sowhat"><div class="sowhat-in"><b>왜 지금</b>${esc(it.soWhat)}</div></div>` : ''}
+      ${it.apply ? `<div class="apply"><div class="apply-in"><b>적용</b>${esc(it.apply)}</div></div>` : ''}
       <div class="card-foot">
         <span>${esc(it.source || domainOf(it.url))}</span>
         <span class="sep"></span>
@@ -1054,7 +1059,7 @@ blockquote{
     $('#dSoWhatWrap').hidden = !it.soWhat;
     $('#dSoWhat').textContent = it.soWhat || '';
     $('#dApplyWrap').hidden = !it.apply;
-    $('#dApply').innerHTML = it.apply ? `<b>적용</b>${esc(it.apply)}` : '';
+    $('#dApply').innerHTML = it.apply ? `<div class="apply-in"><b>적용</b>${esc(it.apply)}</div>` : '';
     $('#dQuoteWrap').hidden = !it.quote;
     $('#dQuote').textContent = it.quote || '';
     $('#dOpen').href = it.url || '#';
