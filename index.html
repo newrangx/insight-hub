@@ -126,6 +126,7 @@ input,select,textarea{font-family:inherit}
 }
 .statsbar b{color:var(--ink);font-weight:800;font-size:13px}
 .statsbar b.accent{color:var(--accent)}
+.stat-toggles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .statsbar .dot{width:2px;height:2px;border-radius:1px;background:var(--mute);opacity:.7}
 .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;flex:1;min-width:80px;max-width:240px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .25s ease}
@@ -575,6 +576,8 @@ blockquote{
   .statsbar{gap:8px;padding-top:9px}
   .statseg{flex:1 1 100%}
   .statseg button{flex:1;justify-content:center;height:34px;font-size:13px}
+  .stat-toggles{flex:1 1 100%}
+  .stat-toggles .mini-btn{flex:1;justify-content:center;height:32px;font-size:12.5px}
   .statsbar .mini-btn{height:32px;font-size:12.5px}
   #dTitle{font-size:19px}
   .drawer-panel{width:100vw;border-left:0}
@@ -610,9 +613,11 @@ blockquote{
       <button type="button" data-st="안 읽음" aria-pressed="true" title="안 읽은 글만 보기">안 읽은 글 <b class="num" id="statUnread">0</b></button>
       <button type="button" data-st="읽음" aria-pressed="false" title="읽은 글만 보기">읽은 글 <b class="num" id="statRead">0</b></button>
     </div>
-    <button class="mini-btn" id="statLikeBtn" type="button" aria-pressed="false" title="좋아요한 글만 보기">좋아요 <b class="num" id="statLike">0</b></button>
-    <button class="mini-btn" id="statMarkBtn" type="button" aria-pressed="false" title="북마크한 글만 보기">북마크 <b class="num" id="statMark">0</b></button>
-    <button class="mini-btn" id="statSkipBtn" type="button" aria-pressed="false" title="관심 없음으로 뺀 글 보기">관심 없음 <b class="num" id="statSkip">0</b></button>
+    <div class="stat-toggles" role="group" aria-label="관심 상태로 보기">
+      <button class="mini-btn" id="statLikeBtn" type="button" aria-pressed="false" title="좋아요한 글만 보기">좋아요 <b class="num" id="statLike">0</b></button>
+      <button class="mini-btn" id="statMarkBtn" type="button" aria-pressed="false" title="북마크한 글만 보기">북마크 <b class="num" id="statMark">0</b></button>
+      <button class="mini-btn" id="statSkipBtn" type="button" aria-pressed="false" title="관심 없음으로 뺀 글 보기">관심 없음 <b class="num" id="statSkip">0</b></button>
+    </div>
     <span class="bar"><i id="statBar" style="width:0%"></i></span>
     <div class="sortseg" id="sortSeg" role="group" aria-label="정렬 방식">
       <button type="button" data-sort="date" aria-pressed="true" title="안 읽은 글 먼저, 최신순">최신</button>
