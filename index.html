@@ -237,6 +237,21 @@ input,select,textarea{font-family:inherit}
 .search input:focus{outline:none;border-color:var(--accent)}
 .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--mute)}
 
+.arch-list{display:flex;flex-direction:column;gap:24px;margin-top:18px}
+.agroup-h{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.02em;margin-bottom:4px}
+.agroup-h .line{flex:1;height:1px;background:var(--line)}
+.arow{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 2px;
+  background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font-family:inherit
+}
+.arow:hover .arow-t{color:var(--accent)}
+.arow .dot{width:6px;height:6px;border-radius:2px;background:var(--accent);flex:none}
+.arow .arow-t{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .12s ease}
+.arow.read .arow-t{color:var(--mute);font-weight:500}
+.arow.read .dot{background:transparent}
+.arow .rt{margin-left:0;padding:0;flex:none}
+.arow:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
 .empty{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--sub)}
 .empty h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
 .empty p{margin:0 auto 16px;max-width:460px;font-size:14px;line-height:1.65;color:var(--sub)}
@@ -474,7 +489,8 @@ blockquote{
         </div>
       </div>
     </div>
-    <div class="grid" id="grid" style="margin-top:16px" aria-live="polite"></div>
+    <div class="arch-list" id="archList"></div>
+    <div class="grid" id="grid" style="margin-top:16px" aria-live="polite" hidden></div>
   </section>
 
   <footer>
@@ -645,6 +661,12 @@ blockquote{
     const p = String(iso).split('-');
     return p.length === 3 ? `${+p[1]}.${+p[2]}` : String(iso);
   }
+  function fmtDay(iso) {
+    const p = String(iso).split('-');
+    if (p.length !== 3) return String(iso);
+    const d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return `${+p[1]}월 ${+p[2]}일 (${WD[d.getDay()]})`;
+  }
   function domainOf(url) { try { return new URL(url).hostname.replace(/^www\./,''); } catch { return ''; } }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -735,7 +757,7 @@ blockquote{
       b.className = 'chip date'; b.type = 'button';
       b.setAttribute('aria-pressed', String(state.filter.date === val));
       b.innerHTML = `<span>${esc(label)}</span><span class="c num">${n}</span>`;
-      b.onclick = () => { state.filter.date = val; renderDates(); applyView(); renderGrid(); };
+      b.onclick = () => { state.filter.date = val; renderDates(); applyView(); renderArchive(); };
       row.appendChild(b);
     };
     mk('전체 기간', '전체', state.items.length);
@@ -752,7 +774,7 @@ blockquote{
       const n = k === '전체' ? state.items.length : countBy(it => (it.keywords || []).includes(k));
       b.innerHTML = `<span>${esc(k)}</span><span class="c num">${n}</span>`;
       if (i <= 7) b.title = `단축키 ${i === 0 ? '0' : i}`;
-      b.onclick = () => { state.filter.kw = k; renderFilters(); applyView(); renderGrid(); };
+      b.onclick = () => { state.filter.kw = k; renderFilters(); applyView(); renderArchive(); };
       kwRow.appendChild(b);
     });
 
@@ -763,7 +785,7 @@ blockquote{
       b.setAttribute('aria-pressed', String(state.filter.ch === ch));
       const n = ch === '전체' ? state.items.length : countBy(it => it.channel === ch);
       b.innerHTML = `<span>${esc(ch)}</span><span class="c num">${n}</span>`;
-      b.onclick = () => { state.filter.ch = ch; renderFilters(); applyView(); renderGrid(); };
+      b.onclick = () => { state.filter.ch = ch; renderFilters(); applyView(); renderArchive(); };
       chRow.appendChild(b);
     });
 
@@ -875,7 +897,39 @@ blockquote{
     return el;
   }
 
-  function renderGrid() {
+  function renderArchive() {
+    const f = isFiltering();
+    $('#archList').hidden = f;
+    $('#grid').hidden = !f;
+    if (f) renderGridCards(); else renderList();
+  }
+
+  function renderList() {
+    const el = $('#archList');
+    const list = state.items.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id > a.id ? 1 : -1));
+    const dates = [...new Set(list.map(i => i.date))].sort().reverse();
+    el.innerHTML = dates.map(d => {
+      const rows = list.filter(i => i.date === d);
+      return `<div class="agroup">
+        <div class="agroup-h"><span class="num">${esc(fmtDay(d))}</span><span class="line"></span><span class="num">${rows.length}건</span></div>
+        ${rows.map(it => `
+          <button class="arow ${state.read.has(it.id) ? 'read' : ''}" type="button" data-id="${esc(it.id)}">
+            <span class="dot"></span>
+            <span class="ch" data-ch="${esc(it.channel)}">${esc(CH_ABBR[it.channel] || it.channel)}</span>
+            <span class="arow-t">${esc(it.title)}</span>
+            ${tgBadge(it.target)}
+            ${it.readMinutes ? `<span class="rt num">${it.readMinutes}분</span>` : ''}
+          </button>`).join('')}
+      </div>`;
+    }).join('');
+    $$('#archList .arow').forEach(b => {
+      b.onclick = () => { const it = state.items.find(x => x.id === b.dataset.id); if (it) openDetail(it); };
+    });
+    $('#archiveCount').textContent = `${state.items.length}건`;
+    updateStats();
+  }
+
+  function renderGridCards() {
     const grid = $('#grid');
     grid.innerHTML = '';
     const list = visibleItems();
@@ -921,7 +975,7 @@ blockquote{
     state.filter = { kw:'전체', ch:'전체', st:'전체', date:'전체', q:'' };
     state.filtersOpen = false;
     $('#searchInput').value = '';
-    renderDates(); renderFilters(); applyView(); renderGrid();
+    renderDates(); renderFilters(); applyView(); renderArchive();
   }
 
   /* ── 읽음 / 북마크 ─────────────────────── */
@@ -935,6 +989,8 @@ blockquote{
     if (st) { st.textContent = isRead ? '읽음' : '안 읽음'; st.classList.toggle('on', !isRead); }
     const bm = el.querySelector('.bm');
     if (bm) bm.setAttribute('aria-pressed', String(state.mark.has(id)));
+    const row = document.querySelector(`.arow[data-id="${CSS.escape(id)}"]`);
+    if (row) row.classList.toggle('read', isRead);
   }
 
   function markRead(id) {
@@ -943,7 +999,7 @@ blockquote{
     ls.set(KEY.read, [...state.read]);
     paintCard(id);
     updateStats();
-    if (state.filter.st === '안 읽음' && isFiltering()) renderGrid();
+    if (state.filter.st === '안 읽음' && isFiltering()) renderArchive();
     if (state.current && state.current.id === id) syncDetailButtons();
   }
 
@@ -953,7 +1009,7 @@ blockquote{
     paintCard(id);
     updateStats();
     if (state.current && state.current.id === id) syncDetailButtons();
-    if (state.filter.st !== '전체') renderGrid();
+    if (state.filter.st !== '전체') renderArchive();
   }
 
   function toggleMark(id) {
@@ -964,7 +1020,7 @@ blockquote{
     const it = state.items.find(x => x.id === id);
     toast(on ? '북마크를 해제했습니다.' : `북마크에 저장했습니다. — ${it ? it.title : ''}`.slice(0, 64));
     updateStats();
-    if (state.filter.st === '북마크' && isFiltering()) renderGrid();
+    if (state.filter.st === '북마크' && isFiltering()) renderArchive();
     if (state.current && state.current.id === id) syncDetailButtons();
   }
 
@@ -1173,7 +1229,7 @@ blockquote{
     }
     state.updated = new Date().toISOString().slice(0, 10);
     persist(); clearForm();
-    renderDates(); renderFilters(); renderCollections(); applyView(); renderGrid(); renderAdmin(); renderBrief();
+    renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin(); renderBrief();
   }
 
   function removeItem(id) {
@@ -1181,12 +1237,12 @@ blockquote{
     if (idx < 0) return;
     const [gone] = state.items.splice(idx, 1);
     persist();
-    renderDates(); renderFilters(); renderCollections(); applyView(); renderGrid(); renderAdmin(); updateStats();
+    renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin(); updateStats();
     if (state.editing === id) clearForm();
     if (state.current && state.current.id === id) closeDetail();
     toast('카드를 삭제했습니다.', { label: '실행취소', run: () => {
       state.items.splice(idx, 0, gone);
-      persist(); renderDates(); renderFilters(); renderCollections(); applyView(); renderGrid(); renderAdmin();
+      persist(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
       toast('삭제를 취소했습니다.');
     }, ms: 5000 });
   }
@@ -1199,7 +1255,7 @@ blockquote{
     }
     state.collections = state.collections.filter(x => x.id !== id);
     state.items.forEach(it => { it.collectionIds = (it.collectionIds || []).filter(x => x !== id); });
-    persist(); renderCollections(); renderAdmin(); renderGrid();
+    persist(); renderCollections(); renderAdmin(); renderArchive();
     toast('컬렉션을 삭제했습니다.');
   }
 
@@ -1207,13 +1263,13 @@ blockquote{
     state.keywords = state.keywords.filter(x => x !== k);
     ls.set(KEY.kw, state.keywords);
     if (state.filter.kw === k) state.filter.kw = '전체';
-    renderFilters(); renderAdmin(); applyView(); renderGrid();
+    renderFilters(); renderAdmin(); applyView(); renderArchive();
   }
   function removeChannel(c) {
     state.channels = state.channels.filter(x => x !== c);
     ls.set(KEY.ch, state.channels);
     if (state.filter.ch === c) state.filter.ch = '전체';
-    renderFilters(); renderAdmin(); applyView(); renderGrid();
+    renderFilters(); renderAdmin(); applyView(); renderArchive();
   }
 
   function saveBrief() {
@@ -1273,7 +1329,7 @@ blockquote{
     if (Array.isArray(data.channels) && data.channels.length) { state.channels = data.channels; ls.set(KEY.ch, state.channels); }
     ls.set(KEY.read, [...state.read]); ls.set(KEY.mark, [...state.mark]);
     persist();
-    renderBrief(); renderDates(); renderFilters(); renderCollections(); applyView(); renderGrid(); renderAdmin();
+    renderBrief(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
     toast(`${state.items.length}개 카드를 불러왔습니다.`);
   }
 
@@ -1296,7 +1352,7 @@ blockquote{
 
   /* ── 키보드 ───────────────────────────── */
   function focusedCardIndex() {
-    return $$('.card').indexOf(document.activeElement);
+    return $$('.card, .arow').indexOf(document.activeElement);
   }
   document.addEventListener('keydown', e => {
     const el = document.activeElement;
@@ -1308,7 +1364,7 @@ blockquote{
       if (detailOpen) { closeDetail(); return; }
       if (drawerOpen) { openAdmin(false); return; }
       if (typing) { el.blur(); return; }
-      if (state.filter.q) { $('#searchInput').value = ''; state.filter.q = ''; applyView(); renderGrid(); }
+      if (state.filter.q) { $('#searchInput').value = ''; state.filter.q = ''; applyView(); renderArchive(); }
       return;
     }
     if (typing) return;
@@ -1319,7 +1375,7 @@ blockquote{
     if (e.key === '/') { e.preventDefault(); $('#searchInput').focus(); return; }
     if (drawerOpen || detailOpen) return;
 
-    const cards = $$('.card');
+    const cards = $$('.card, .arow');
     let idx = focusedCardIndex();
     if (k === 'j' || e.key === 'ArrowDown') {
       e.preventDefault(); idx = Math.min(cards.length - 1, idx + 1); cards[idx]?.focus(); cards[idx]?.scrollIntoView({ block:'nearest' }); return;
@@ -1332,12 +1388,15 @@ blockquote{
     const id = focused.dataset.id;
     if (k === 'm') { e.preventDefault(); toggleRead(id); return; }
     if (k === 'b') { e.preventDefault(); toggleMark(id); return; }
-    if (e.key === 'Enter') { e.preventDefault(); const it = state.items.find(x => x.id === id); if (it) openDetail(it); return; }
+    if (e.key === 'Enter') {
+      if (focused.classList.contains('arow')) return;
+      e.preventDefault(); const it = state.items.find(x => x.id === id); if (it) openDetail(it); return;
+    }
     if (/^[0-7]$/.test(e.key)) {
       e.preventDefault();
       const list = ['전체', ...state.keywords];
       const target = e.key === '0' ? '전체' : list[Number(e.key)];
-      if (target) { state.filter.kw = target; state.filtersOpen = true; renderFilters(); applyView(); renderGrid(); }
+      if (target) { state.filter.kw = target; state.filtersOpen = true; renderFilters(); applyView(); renderArchive(); }
     }
   });
 
@@ -1349,11 +1408,11 @@ blockquote{
   $('#itemForm').addEventListener('submit', saveItem);
   $('#cancelEdit').onclick = clearForm;
   $('#bSave').onclick = saveBrief;
-  $('#searchInput').addEventListener('input', e => { state.filter.q = e.target.value; applyView(); renderGrid(); });
+  $('#searchInput').addEventListener('input', e => { state.filter.q = e.target.value; applyView(); renderArchive(); });
   $$('#statusRow button').forEach(b => b.onclick = () => {
     state.filter.st = b.dataset.st;
     $$('#statusRow button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    applyView(); renderGrid();
+    applyView(); renderArchive();
   });
   $('#filterToggle').onclick = () => {
     state.filtersOpen = !state.filtersOpen;
@@ -1393,7 +1452,7 @@ blockquote{
   $('#resetBtn').onclick = () => {
     [KEY.items, KEY.brief, KEY.colls, KEY.updated, KEY.schema].forEach(k => ls.del(k));
     loadData(true).then(() => {
-      renderBrief(); renderDates(); renderFilters(); renderCollections(); applyView(); renderGrid(); renderAdmin();
+      renderBrief(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
       toast('기본 데이터로 되돌렸습니다.');
     });
   };
@@ -1424,7 +1483,7 @@ blockquote{
     renderFilters();
     renderCollections();
     applyView();
-    renderGrid();
+    renderArchive();
     renderAdmin();
   }
   init();
