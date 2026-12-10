@@ -846,7 +846,7 @@ blockquote{
       <h3>내 취향 <span class="num" id="tasteMeta" style="color:var(--mute);font-weight:600"></span></h3>
       <div class="taste-grid">
         <div class="taste-sec">
-          <h4>선호 — 클릭·북마크한 카드</h4>
+          <h4>선호 — 읽음·좋아요·북마크한 카드</h4>
           <div class="taste-chips" id="tastePosKw"></div>
           <div class="taste-chips" id="tastePosDom" style="margin-top:6px"></div>
         </div>
@@ -1587,7 +1587,8 @@ blockquote{
     return part.split(' — ')[0].trim();
   }
   function topicQuery(it) {
-    return [coreTopic(it), (it.keywords || []).slice(0, 2).join(' ')].filter(Boolean).join(' ').slice(0, 90);
+    const core = coreTopic(it).split(/[,，]/)[0].trim().slice(0, 42);
+    return [core, (it.keywords || []).slice(0, 2).join(' ')].filter(Boolean).join(' ');
   }
   function relatedItems(it, n = 3) {
     return activeItems().filter(x => x.id !== it.id)
