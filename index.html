@@ -1104,7 +1104,7 @@ blockquote{
       <div class="badges">
         <span class="ch" data-ch="${esc(it.channel)}" title="${esc(it.channel)}">${esc(abbr)}</span>
         ${tgBadge(it.target)}
-        ${(it.keywords || []).slice(0, 2).map(k => `<span class="kw">${esc(k)}</span>`).join('')}
+        ${(it.keywords || []).slice(0, 1).map(k => `<span class="kw">${esc(k)}</span>`).join('')}
         ${it.readMinutes ? `<span class="rt num">${it.readMinutes}분</span>` : ''}
       </div>
       <button class="bm" type="button" aria-pressed="${state.mark.has(it.id)}" aria-label="북마크" title="북마크 (B)">
@@ -1215,7 +1215,7 @@ blockquote{
     $('#briefSection').hidden = f || !state.brief;
     $('#statsStrip').hidden = false;
     $('#colls').hidden = f || !state.collections.length;
-    $('#filters').hidden = !(state.filtersOpen || f);
+    $('#filters').hidden = !(state.filtersOpen || (f && !onlyCat()));
     $('#filterToggle').setAttribute('aria-expanded', String(!$('#filters').hidden));
     $('#archiveTitle').textContent = onlyCat() ? `${state.cat} 인사이트` : (f ? '검색 결과' : '전체 인사이트');
     $('#clearFilter').hidden = !f;
