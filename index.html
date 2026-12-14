@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#F2F4F6; --card:#FFFFFF; --alt:#F8F9FA;
+  --bg:#F4F6F8; --card:#FFFFFF; --alt:#F8F9FA;
   --ink:#191F28; --sub:#4E5968; --mute:#8B95A1;
   --line:#E5E8EB; --line-hover:#C9D1DA;
-  --accent:#3182F6; --accent-weak:rgba(49,130,246,.08);
+  --accent:#2563EB; --accent-weak:rgba(49,130,246,.08);
   --toast:#191F28; --toast-ink:#FFFFFF; --toast-hover:rgba(255,255,255,.10);
   --radius:16px; --radius-lg:20px;
   --shadow:0 1px 2px rgba(17,24,39,.04);
@@ -530,7 +530,7 @@ blockquote{
 .taste-sec > h4{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.02em}
 .taste-chips{display:flex;flex-wrap:wrap;gap:6px}
 .tchip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent;background:var(--alt);color:var(--sub)}
-.tchip.pos{color:#1B64DA;background:rgba(49,130,246,.10)}
+.tchip.pos{color:#1D4ED8;background:rgba(49,130,246,.10)}
 .tchip.neg{color:#B42318;background:rgba(229,72,77,.10)}
 :root[data-theme="dark"] .tchip.pos{color:#8CBDFF;background:rgba(69,147,252,.18)}
 :root[data-theme="dark"] .tchip.neg{color:#FF8A8F;background:rgba(229,72,77,.18)}
@@ -808,7 +808,7 @@ blockquote{
         <div class="fld"><span>적용 분야</span><div class="pick" id="f-target"></div></div>
         <div class="fld"><span>키워드 (복수 선택)</span><div class="pick" id="f-keywords"></div></div>
         <div class="fld"><span>주제 컬렉션 (복수 선택)</span><div class="pick" id="f-collections"></div></div>
-        <label class="fld"><span>요약 (카드에 보이는 본문, 4~6문장)</span><textarea id="f-summary" required></textarea></label>
+        <label class="fld"><span>요약 (카드에 보이는 본문, 2~3문장)</span><textarea id="f-summary" required></textarea></label>
         <label class="fld"><span>본문 (상세에 보이는 문단, 빈 줄로 구분)</span><textarea id="f-body" rows="5"></textarea></label>
         <label class="fld"><span>핵심 포인트 (한 줄에 하나, 상세에 표시)</span><textarea id="f-points" rows="3"></textarea></label>
         <label class="fld"><span>원문 인용 (선택)</span><textarea id="f-quote" rows="2"></textarea></label>
