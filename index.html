@@ -592,6 +592,54 @@ blockquote{
   .drawer-panel{width:100vw;border-left:0}
   .frow-label{display:none}
 }
+/* ── 벤치마킹 인사이트 ─────────────────── */
+.bmwrap{margin-top:46px;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:74px}
+.bm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bm-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.024em}
+.bm-count{font-size:12.5px;color:var(--mute);font-weight:600}
+.bm-sub{margin:8px 0 16px;font-size:14px;line-height:1.7;color:var(--sub);max-width:80ch}
+.bm-areas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.bm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.bm-card{
+  display:flex;flex-direction:column;gap:10px;padding:17px 18px 15px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
+}
+.bm-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bm-no{font-size:11.5px;font-weight:800;color:var(--mute);min-width:17px;font-variant-numeric:tabular-nums}
+.bm-tool{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;
+  background:var(--accent-weak);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:-.01em
+}
+.bm-lv{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;
+  border:1px solid var(--line);background:var(--alt);color:var(--sub);font-size:11.5px;font-weight:700
+}
+.bm-lv[data-lv="바로 가능"]{color:#0E7C66;background:rgba(16,185,129,.12);border-color:transparent}
+:root[data-theme="dark"] .bm-lv[data-lv="바로 가능"]{color:#5FD6A8;background:rgba(16,185,129,.18)}
+.bm-time{margin-left:auto;font-size:11.5px;color:var(--mute);font-weight:700;white-space:nowrap}
+.bm-title{margin:0;font-size:16.5px;line-height:1.4;font-weight:750;letter-spacing:-.02em}
+.bm-block h4,.bm-tip h4{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
+.bm-block p{margin:0;font-size:13.8px;line-height:1.66;color:var(--sub)}
+.bm-tip{margin-top:2px;padding:11px 12px 10px;border:1px dashed var(--line);border-radius:12px;background:var(--alt)}
+.bm-tip p{margin:0;font-size:13.2px;line-height:1.62;color:var(--ink)}
+.bm-tip-foot{display:flex;align-items:center;gap:8px;margin-top:9px}
+.bm-copy{
+  height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);
+  color:var(--sub);font-size:12px;font-weight:800
+}
+.bm-copy:hover{color:var(--ink);border-color:var(--line-hover)}
+.bm-link{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none}
+.bm-link:hover{text-decoration:underline}
+.bm-msg{grid-column:1/-1;padding:26px 4px;font-size:13.5px;color:var(--mute);text-align:center}
+@media (max-width:1000px){ .bm-grid{grid-template-columns:1fr} }
+@media (max-width:760px){
+  .bmwrap{margin-top:36px;padding-top:18px}
+  .bm-head h2{font-size:18px}
+  .bm-sub{font-size:13.5px;line-height:1.65}
+  .bm-card{padding:15px 15px 13px}
+  .bm-title{font-size:15.5px}
+  .bm-block p{font-size:13.5px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -716,12 +764,24 @@ blockquote{
     <section class="colls" id="colls"></section>
   </section>
 
+  <!-- ── 벤치마킹 인사이트 (하단) ── -->
+  <section class="bmwrap" id="benchmark" aria-label="벤치마킹 인사이트">
+    <div class="bm-head">
+      <h2>벤치마킹 인사이트</h2>
+      <span class="bm-count num" id="bmCount"></span>
+    </div>
+    <p class="bm-sub" id="bmSub">SNS에서 반응이 컸던 방식 중, 지금 쓰는 툴로 오늘 바로 할 수 있는 것만 다시 골랐습니다. 툴과 난이도 → 뉴랑 실무 적용 → 실행 팁 순서로 읽으면 됩니다.</p>
+    <div class="bm-areas" id="bmAreas" role="group" aria-label="실무 영역"></div>
+    <div class="bm-grid" id="bmGrid"></div>
+  </section>
+
   <footer>
     <div><b>오늘의 인사이트 허브</b> · 성공 · AI · 디자인 · 사업 · 마케팅 · 브랜딩 · 뜨는 영상</div>
     <div>단축키 <kbd>T</kbd> 테마 · <kbd>A</kbd> 관리자 · <kbd>/</kbd> 검색 · <kbd>J</kbd><kbd>K</kbd> 이동 · <kbd>Enter</kbd> 상세 · <kbd>M</kbd> 읽음 · <kbd>L</kbd> 좋아요 · <kbd>B</kbd> 북마크 · <kbd>S</kbd> 관심 없음 · <kbd>Esc</kbd> 닫기</div>
     <div>상세·관리자 패널은 오른쪽으로 밀어 닫을 수 있습니다. 상세에서 <b>관심 없음</b>을 누르면 6초 안에 <b>실행취소</b>, ‘관심 없음’에서 언제든 되살릴 수 있습니다. 기본 화면은 ‘안 읽은 글’이고, 읽은 글은 ‘읽은 글’에서 다시 볼 수 있습니다.</div>
     <div><b>SNS 화제 글</b>은 X·유튜브에 실제로 올라온 게시물의 링크만 모았습니다. 좋아요·조회수 같은 숫자는 원문에서 확인하세요.</div>
     <div>Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 관리자 모드(<kbd>A</kbd>)에서 링크를 붙여넣으면 바로 카드가 됩니다.</div>
+    <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라, 실무 적용과 실행 팁으로 정리한 목록입니다.</div>
     <div>마지막 업데이트 <span class="num" id="footUpdated">—</span></div>
   </footer>
 </main>
@@ -2261,6 +2321,117 @@ blockquote{
     enableSwipe($('.drawer-panel'), () => $('#drawer').classList.contains('open'), () => openAdmin(false));
   }
   init();
+})();
+</script>
+<script>
+/* 벤치마킹 인사이트 — benchmarks.json */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const grid = $('#bmGrid');
+  if (!grid) return;
+
+  let items = [];
+  let area = '전체';
+  let areas = ['전체'];
+
+  function cardHTML(it) {
+    const tools = (it.tools || []).map(t => `<span class="bm-tool">${esc(t)}</span>`).join('');
+    const link = it.link
+      ? `<a class="bm-link" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkLabel || '열기')} ↗</a>`
+      : '';
+    return `<article class="bm-card" data-area="${esc(it.area)}" data-id="${esc(it.id)}">
+      <div class="bm-top">
+        <span class="bm-no num">${String(it.no || 0).padStart(2, '0')}</span>
+        ${tools}
+        <span class="bm-lv" data-lv="${esc(it.level)}">${esc(it.level)}</span>
+        <span class="bm-time num">${esc(it.time || '')}</span>
+      </div>
+      <h3 class="bm-title">${esc(it.title)}</h3>
+      <div class="bm-block">
+        <h4>${esc(it.area)} · 적용</h4>
+        <p>${esc(it.apply)}</p>
+      </div>
+      <div class="bm-tip">
+        <h4>실행 팁</h4>
+        <p>${esc(it.tip)}</p>
+        <div class="bm-tip-foot">
+          <button class="bm-copy" type="button" data-copy="${esc(it.id)}">복사</button>
+          ${link}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderAreas() {
+    $('#bmAreas').innerHTML = areas.map(a =>
+      `<button class="chip" type="button" data-area="${esc(a)}" aria-pressed="${a === area}">${esc(a)}</button>`
+    ).join('');
+  }
+
+  function render() {
+    const list = area === '전체' ? items : items.filter(it => it.area === area);
+    grid.innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="bm-msg">해당 영역의 항목이 없습니다.</p>';
+    $('#bmCount').textContent = `${list.length}개`;
+  }
+
+  function copyTip(text) {
+    const done = () => {
+      const t = document.createElement('div');
+      t.className = 'toast show';
+      t.textContent = '복사했습니다';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1400);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+    } else fallback(text, done);
+  }
+  function fallback(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+
+  $('#bmAreas').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-area]');
+    if (!b) return;
+    area = b.dataset.area;
+    renderAreas();
+    render();
+  });
+
+  grid.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const it = items.find(x => x.id === b.dataset.copy);
+    if (!it) return;
+    copyTip(it.tip);
+  });
+
+  (async function load() {
+    try {
+      const res = await fetch('benchmarks.json?v=2026-12-16', { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      items = Array.isArray(data.items) ? data.items : [];
+      areas = Array.isArray(data.areas) && data.areas.length ? data.areas : ['전체'];
+      if (data.intro) $('#bmSub').textContent = data.intro;
+      renderAreas();
+      render();
+    } catch (err) {
+      grid.innerHTML = '<p class="bm-msg">목록을 불러오지 못했습니다. 새로고침해 주세요.</p>';
+    }
+    if (location.hash === '#benchmark') {
+      const sec = $('#benchmark');
+      if (sec) sec.scrollIntoView({ block: 'start' });
+    }
+  })();
 })();
 </script>
 </body>
