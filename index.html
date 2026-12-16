@@ -952,6 +952,7 @@ blockquote{
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastAction" hidden></button></div>
 
+<script src="https://newrangx.github.io/dsync.js?v=1"></script>
 <script>
 (() => {
   "use strict";
@@ -1012,6 +1013,75 @@ blockquote{
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
     del(k) { try { localStorage.removeItem(k); } catch {} }
   };
+
+  /* ── 폰·PC 동기화 (읽음·북마크·좋아요·관심 없음) ─────────────────
+     항목마다 마지막 조작 시각을 남겨(ih.flags) 두 기기를 합친다. 한쪽에서 해제한
+     것은 그쪽이 더 최근이므로 되살아나지 않고, 서버가 비어 있던 기존 기록도 올라간다. */
+  const SYNC_APP = 'insight';
+  const FLAGS_KEY = 'ih.flags';
+  const SYNC_KINDS = ['read', 'mark', 'like', 'skip'];
+  let sync = null;
+
+  function loadFlags() {
+    const v = ls.get(FLAGS_KEY, null);
+    return v && typeof v === 'object' ? v : {};
+  }
+  function saveFlags(f) { ls.set(FLAGS_KEY, f); }
+
+  /* 현재 목록을 항목별 기록으로 바꾼다 — 빠진 항목은 v:0(해제)으로 남긴다. */
+  function flagsFromSets(now) {
+    const flags = loadFlags();
+    SYNC_KINDS.forEach((kind) => {
+      const cur = flags[kind] || {};
+      const next = {};
+      [...state[kind]].forEach((id) => {
+        const prev = cur[String(id)];
+        next[String(id)] = { v: 1, t: prev && prev.t ? prev.t : (now || 0) };
+      });
+      Object.keys(cur).forEach((id) => {
+        if (next[id]) return;
+        next[id] = cur[id] && cur[id].v ? { v: 0, t: now || Date.now() } : cur[id];
+      });
+      flags[kind] = next;
+    });
+    saveFlags(flags);
+    return flags;
+  }
+
+  /* 화면에서 상태를 바꿀 때마다 목록을 저장하고 서버로 보낸다. */
+  function persistSet(kind) {
+    const map = { read: KEY.read, mark: KEY.mark, like: KEY.like, skip: KEY.skip };
+    ls.set(map[kind], [...state[kind]]);
+    const flags = flagsFromSets(Date.now());
+    if (sync) sync.put('flags', flags);
+  }
+
+  function applyRemoteFlags(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    const local = loadFlags();
+    const merged = {};
+    let changed = false;
+    SYNC_KINDS.forEach((kind) => {
+      merged[kind] = DSync.mergeFlags(local[kind], remote[kind]);
+      const keep = new Set(DSync.listFlags(merged[kind]));
+      const cur = state[kind];
+      if (keep.size !== cur.size) changed = true;
+      else { for (const id of keep) if (!cur.has(id)) { changed = true; break; } }
+      state[kind] = keep;
+      ls.set({ read: KEY.read, mark: KEY.mark, like: KEY.like, skip: KEY.skip }[kind], [...keep]);
+    });
+    saveFlags(merged);
+    if (changed && state.ready) refreshAll();
+    /* 이 기기에만 있던 기록이 있으면 서버로 올려 양쪽을 맞춘다 */
+    if (sync && !DSync.sameJSON(merged, remote)) sync.put('flags', merged);
+  }
+
+  function initSync() {
+    if (!window.DSync) return;
+    sync = DSync.open(SYNC_APP);
+    sync.on((key, value) => { if (key === 'flags') applyRemoteFlags(value); });
+    sync.start();
+  }
 
   /* ── 날짜 ─────────────────────────────── */
   const WD = ['일','월','화','수','목','금','토'];
@@ -1542,7 +1612,7 @@ blockquote{
     if (state.read.has(id)) return;
     lastReadId = id;
     state.read.add(id);
-    ls.set(KEY.read, [...state.read]);
+    persistSet('read');
     invalidateTaste();
     paintCard(id);
     updateStats();
@@ -1554,7 +1624,7 @@ blockquote{
       if (state.filter.st === '안 읽음') {
         toast('읽은 글로 옮겼습니다.', {
           label: '되돌리기', ms: 4000,
-          run: () => { state.read.delete(id); ls.set(KEY.read, [...state.read]); refreshAll(); }
+          run: () => { state.read.delete(id); persistSet('read'); refreshAll(); }
         });
       }
     }
@@ -1563,7 +1633,7 @@ blockquote{
 
   function toggleRead(id) {
     if (state.read.has(id)) state.read.delete(id); else state.read.add(id);
-    ls.set(KEY.read, [...state.read]);
+    persistSet('read');
     invalidateTaste();
     paintCard(id);
     updateStats();
@@ -1576,7 +1646,7 @@ blockquote{
   function toggleMark(id) {
     const on = state.mark.has(id);
     if (on) state.mark.delete(id); else state.mark.add(id);
-    ls.set(KEY.mark, [...state.mark]);
+    persistSet('mark');
     invalidateTaste();
     paintCard(id);
     const it = state.items.find(x => x.id === id);
@@ -1591,7 +1661,7 @@ blockquote{
   function toggleLike(id) {
     const on = state.like.has(id);
     if (on) state.like.delete(id); else state.like.add(id);
-    ls.set(KEY.like, [...state.like]);
+    persistSet('like');
     invalidateTaste();
     paintCard(id);
     updateStats();
@@ -1617,7 +1687,7 @@ blockquote{
   function skipItem(id) {
     if (state.skip.has(id)) return;
     state.skip.add(id);
-    ls.set(KEY.skip, [...state.skip]);
+    persistSet('skip');
     if (state.current && state.current.id === id) closeDetail();
     refreshAll();
     const it = state.items.find(x => x.id === id);
@@ -1630,7 +1700,7 @@ blockquote{
   function restoreSkip(id, silent) {
     if (!state.skip.has(id)) return;
     state.skip.delete(id);
-    ls.set(KEY.skip, [...state.skip]);
+    persistSet('skip');
     refreshAll();
     if (!silent) toast('목록으로 되살렸습니다.');
   }
@@ -1798,7 +1868,7 @@ blockquote{
         toast('읽은 글로 옮겼습니다.', {
           label: '되돌리기', ms: 4200,
           run: () => {
-            state.read.delete(done); ls.set(KEY.read, [...state.read]);
+            state.read.delete(done); persistSet('read');
             state.shown = PAGE; refreshAll();
           }
         });
@@ -2017,6 +2087,9 @@ blockquote{
     if (Array.isArray(data.read)) state.read = new Set(data.read);
     if (Array.isArray(data.bookmarks)) state.mark = new Set(data.bookmarks);
     if (Array.isArray(data.likes)) state.like = new Set(data.likes);
+    flagsFromSets(Date.now());
+    SYNC_KINDS.forEach((kind) => { const m = { read: KEY.read, mark: KEY.mark, like: KEY.like, skip: KEY.skip }[kind]; ls.set(m, [...state[kind]]); });
+    if (sync) sync.put('flags', loadFlags());
     if (Array.isArray(data.keywords) && data.keywords.length) { state.keywords = data.keywords; ls.set(KEY.kw, state.keywords); }
     if (Array.isArray(data.channels) && data.channels.length) { state.channels = data.channels; ls.set(KEY.ch, state.channels); }
     ls.set(KEY.read, [...state.read]); ls.set(KEY.mark, [...state.mark]); ls.set(KEY.like, [...state.like]);
@@ -2169,6 +2242,8 @@ blockquote{
     if (!confirm('읽음·좋아요·북마크·관심 없음 기록을 모두 지워 취향 점수를 초기화할까요?')) return;
     state.read = new Set(); state.mark = new Set(); state.like = new Set(); state.skip = new Set();
     ls.set(KEY.read, []); ls.set(KEY.mark, []); ls.set(KEY.like, []); ls.set(KEY.skip, []);
+    flagsFromSets(Date.now());
+    if (sync) sync.put('flags', loadFlags());
     refreshAll();
     toast('취향 기록을 초기화했습니다.');
   };
@@ -2300,6 +2375,7 @@ blockquote{
     state.mark = new Set(ls.get(KEY.mark, []));
     state.like = new Set(ls.get(KEY.like, []));
     state.skip = new Set(ls.get(KEY.skip, []));
+    flagsFromSets(0);   // 기존 기록은 시각 0으로 올려 보내 서버 기록과 합친다
     state.sort = ls.get(KEY.sort, 'date') === 'interest' ? 'interest' : 'date';
     state.keywords = ls.get(KEY.kw, DEFAULT_KW);
     state.channels = ls.get(KEY.ch, DEFAULT_CH);
@@ -2319,6 +2395,8 @@ blockquote{
     renderTaste();
     enableSwipe($('#detailPanel'), () => $('#detail').classList.contains('open'), closeDetail);
     enableSwipe($('.drawer-panel'), () => $('#drawer').classList.contains('open'), () => openAdmin(false));
+    state.ready = true;
+    initSync();
   }
   init();
 })();
