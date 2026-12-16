@@ -1080,7 +1080,10 @@ blockquote{
     if (!window.DSync) return;
     sync = DSync.open(SYNC_APP);
     sync.on((key, value) => { if (key === 'flags') applyRemoteFlags(value); });
-    sync.start();
+    sync.start().then((ok) => {
+      /* 서버에 기록이 없으면 이 기기의 기존 표시를 올린다 */
+      if (ok && sync.value('flags') === undefined) sync.put('flags', loadFlags());
+    });
   }
 
   /* ── 날짜 ─────────────────────────────── */
