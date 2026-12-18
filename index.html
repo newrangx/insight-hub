@@ -77,47 +77,6 @@ input,select,textarea{font-family:inherit}
 .catwrap.collapsed .catbar{display:none}
 .catwrap.collapsed .cathead .chev{transform:rotate(-90deg)}
 
-/* ── SNS 화제 글 ──────────────────────── */
-.snswrap{
-  margin-top:14px;padding:4px 14px 12px;background:var(--card);
-  border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)
-}
-.sns-head{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
-.sns-toggle{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;background:none;border:0;padding:2px 0;color:inherit;text-align:left}
-.sns-title{font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.sns-sub{font-size:11.8px;color:var(--mute);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sns-toggle .chev{width:14px;height:14px;align-self:center;flex:none}
-.snswrap.collapsed .sns-body{display:none}
-.snswrap.collapsed .sns-nav{display:none}
-.snswrap.collapsed .sns-toggle .chev{transform:rotate(-90deg)}
-.snsseg button{height:26px;font-size:12px;padding:0 9px}
-.sns-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 4px;scrollbar-width:none;scroll-behavior:smooth}
-.sns-grid::-webkit-scrollbar{display:none}
-.sns-nav{display:inline-flex;gap:4px;margin-left:4px}
-.sns-nav button{
-  width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--sub);
-  font-size:15px;line-height:1;display:grid;place-items:center
-}
-.sns-nav button:hover{color:var(--ink);border-color:var(--line-hover)}
-.sns-card{
-  flex:0 0 264px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;
-  padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--alt);
-  color:inherit;text-decoration:none;transition:border-color .12s ease,transform .12s ease
-}
-.sns-card:hover{border-color:var(--line-hover);transform:translateY(-1px)}
-.sns-top{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mute);min-width:0}
-.sns-pf{font-size:10px;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:5px;background:var(--card);border:1px solid var(--line);color:var(--sub)}
-.sns-pf[data-p="X"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.sns-pf[data-p="유튜브"]{color:#B42318;background:rgba(229,72,77,.10);border-color:transparent}
-:root[data-theme="dark"] .sns-pf[data-p="유튜브"]{color:#FF8A8F;background:rgba(229,72,77,.18)}
-.sns-who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sns-text{
-  font-size:12.8px;line-height:1.55;color:var(--ink);
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden
-}
-.sns-foot{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:10.8px;color:var(--mute);font-weight:600}
-.sns-foot .go{margin-left:auto;color:var(--accent);font-weight:700}
-
 /* ── badges ───────────────────────────── */
 .rt{font-size:11px;font-weight:700;color:var(--mute);margin-left:auto;padding-right:2px}
 .ch{
@@ -196,10 +155,15 @@ input,select,textarea{font-family:inherit}
 :root{--like:#E5484D}
 :root[data-theme="dark"]{--like:#C9383D}
 .card.leaving{opacity:0;transform:scale(.97);transition:opacity .22s ease,transform .22s ease}
+.card.swiping{cursor:grabbing;transition:none!important;user-select:none;-webkit-user-select:none}
+.card.leaving,.card.swipe-out{opacity:0;transform:scale(.97);transition:opacity .22s ease,transform .22s ease}
+.bm-card{touch-action:pan-y}
+.bm-card.swiping{cursor:grabbing;transition:none!important;user-select:none;-webkit-user-select:none}
+.bm-card.swipe-out{opacity:0;transform:translateX(-16%) scale(.98);transition:opacity .18s ease,transform .18s ease}
 .card{
   position:relative;display:flex;flex-direction:column;gap:9px;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px 17px 14px;cursor:pointer;box-shadow:var(--shadow);
+  padding:16px 17px 14px;cursor:pointer;box-shadow:var(--shadow);touch-action:pan-y;
   transition:border-color .12s ease,transform .12s ease,opacity .18s ease;
 }
 .card:hover{border-color:var(--line-hover);transform:translateY(-1px)}
@@ -559,10 +523,6 @@ blockquote{
   .cat{height:36px;padding:0 12px;font-size:13.5px}
   .card{padding:14px 15px 14px}
   .thumb{margin:-14px -15px 4px}
-  .sns-sub{display:none}
-  .sns-nav{display:none}
-  .sns-card{flex-basis:250px}
-  .snswrap{padding:4px 12px 10px}
   .d-glance{padding:12px 13px}
   .d-glance li{font-size:13.2px}
   .rel-links .btn{font-size:12px}
@@ -666,7 +626,6 @@ blockquote{
 <main class="wrap">
   <div class="statsbar" id="statsStrip" style="margin-top:18px">
     <div class="seg statseg" id="readSeg" role="group" aria-label="읽음 상태로 보기">
-      <button type="button" data-st="전체" aria-pressed="false" title="읽은 글·안 읽은 글 모두 보기">전체 <b class="num" id="statTotal">0</b></button>
       <button type="button" data-st="안 읽음" aria-pressed="true" title="안 읽은 글만 보기">안 읽은 글 <b class="num" id="statUnread">0</b></button>
       <button type="button" data-st="읽음" aria-pressed="false" title="읽은 글만 보기">읽은 글 <b class="num" id="statRead">0</b></button>
     </div>
@@ -693,27 +652,6 @@ blockquote{
     <div class="catbar" id="catBar" role="group" aria-label="관심 카테고리"></div>
   </div>
 
-  <!-- ── SNS 화제 글 (접기) ── -->
-  <section class="snswrap" id="snsWrap" aria-label="SNS 화제 글">
-    <div class="sns-head">
-      <button class="sns-toggle" id="snsToggle" type="button" aria-expanded="true">
-        <span class="sns-title">SNS 화제 글</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-        <span class="sns-sub" id="snsSub"></span>
-      </button>
-      <div class="sns-nav">
-        <button id="snsPrev" type="button" aria-label="이전 SNS 글">‹</button>
-        <button id="snsNext" type="button" aria-label="다음 SNS 글">›</button>
-      </div>
-      <div class="seg snsseg" id="snsSeg" role="group" aria-label="SNS 플랫폼">
-        <button type="button" data-p="전체" aria-pressed="true">전체</button>
-        <button type="button" data-p="X" aria-pressed="false">X</button>
-        <button type="button" data-p="유튜브" aria-pressed="false">유튜브</button>
-      </div>
-    </div>
-    <div class="sns-body"><div class="sns-grid" id="snsGrid"></div></div>
-  </section>
-
   <!-- ── 엄선 인사이트 ── -->
   <section class="archive" id="archive">
     <div class="arch-head">
@@ -738,7 +676,6 @@ blockquote{
       <div class="frow">
         <span class="frow-label">상태</span>
         <div class="seg" id="statusRow" role="group" aria-label="상태 필터">
-          <button data-st="전체" aria-pressed="false">전체</button>
           <button data-st="안 읽음" aria-pressed="false">안 읽음</button>
           <button data-st="읽음" aria-pressed="false">읽음</button>
           <button data-st="북마크" aria-pressed="false">북마크</button>
@@ -778,8 +715,8 @@ blockquote{
   <footer>
     <div><b>오늘의 인사이트 허브</b> · 성공 · AI · 디자인 · 사업 · 마케팅 · 브랜딩 · 뜨는 영상</div>
     <div>단축키 <kbd>T</kbd> 테마 · <kbd>A</kbd> 관리자 · <kbd>/</kbd> 검색 · <kbd>J</kbd><kbd>K</kbd> 이동 · <kbd>Enter</kbd> 상세 · <kbd>M</kbd> 읽음 · <kbd>L</kbd> 좋아요 · <kbd>B</kbd> 북마크 · <kbd>S</kbd> 관심 없음 · <kbd>Esc</kbd> 닫기</div>
-    <div>상세·관리자 패널은 오른쪽으로 밀어 닫을 수 있습니다. 상세에서 <b>관심 없음</b>을 누르면 6초 안에 <b>실행취소</b>, ‘관심 없음’에서 언제든 되살릴 수 있습니다. 기본 화면은 ‘안 읽은 글’이고, 읽은 글은 ‘읽은 글’에서 다시 볼 수 있습니다.</div>
-    <div><b>SNS 화제 글</b>은 X·유튜브에 실제로 올라온 게시물의 링크만 모았습니다. 좋아요·조회수 같은 숫자는 원문에서 확인하세요.</div>
+    <div>상세·관리자 패널은 오른쪽으로 밀어 닫을 수 있습니다. 상세에서 <b>관심 없음</b>을 누르면 6초 안에 <b>실행취소</b>, ‘관심 없음’에서 언제든 되살릴 수 있습니다. 기본 화면은 ‘안 읽은 글’이고 읽으면 목록에서 바로 사라지며, 읽은 글은 ‘읽은 글’에서 다시 볼 수 있습니다.</div>
+    <div>카드나 벤치마킹 항목을 <b>왼쪽으로 밀면</b> 관심 없음·숨김 처리되고 <b>실행취소</b> 토스트가 뜹니다.</div>
     <div>Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 관리자 모드(<kbd>A</kbd>)에서 링크를 붙여넣으면 바로 카드가 됩니다.</div>
     <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라, 실무 적용과 실행 팁으로 정리한 목록입니다.</div>
     <div>마지막 업데이트 <span class="num" id="footUpdated">—</span></div>
@@ -957,7 +894,7 @@ blockquote{
 (() => {
   "use strict";
   const SCHEMA = 8;
-  const KEY = { theme:'ih.theme', items:'ih.items', sns:'ih.sns', colls:'ih.collections', read:'ih.read', mark:'ih.bookmarks', like:'ih.like', kw:'ih.keywords', ch:'ih.channels', schema:'ih.schema', updated:'ih.updated', skip:'ih.skip', sort:'ih.sort', snsOpen:'ih.snsOpen', catOpen:'ih.catOpen' };
+  const KEY = { theme:'ih.theme', items:'ih.items', colls:'ih.collections', read:'ih.read', mark:'ih.bookmarks', like:'ih.like', kw:'ih.keywords', ch:'ih.channels', schema:'ih.schema', updated:'ih.updated', skip:'ih.skip', sort:'ih.sort', catOpen:'ih.catOpen' };
   const DEFAULT_KW = ['성공','AI','디자인','사업','마케팅','브랜딩','뜨는 영상'];
   const DEFAULT_CH = ['YouTube','X','Threads','Facebook','Web'];
   const DEFAULT_TG = ['뉴랑디자인','뉴랑마켓','글반장','재취업','공통'];
@@ -992,7 +929,7 @@ blockquote{
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   const state = {
-    items: [], sns: [], collections: [], updated: '',
+    items: [], collections: [], updated: '',
     read: new Set(), mark: new Set(), like: new Set(), collapsed: new Set(), skip: new Set(),
     sort: 'date',
     keywords: DEFAULT_KW.slice(), channels: DEFAULT_CH.slice(), targets: DEFAULT_TG.slice(),
@@ -1001,9 +938,7 @@ blockquote{
     filtersOpen: false,
     shown: 6,
     collsOpen: false,
-    snsOpen: true,
     catOpen: true,
-    snsFilter: '전체',
     editing: null,
     current: null
   };
@@ -1110,7 +1045,6 @@ blockquote{
       const saved = ls.get(KEY.items, null);
       if (ls.get(KEY.schema, 0) === SCHEMA && Array.isArray(saved) && saved.length) {
         state.items = saved;
-        state.sns = ls.get(KEY.sns, []) || [];
         state.collections = ls.get(KEY.colls, []) || [];
         state.updated = ls.get(KEY.updated, '') || '';
         return;
@@ -1121,20 +1055,18 @@ blockquote{
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       state.items = Array.isArray(data.items) ? data.items : [];
-      state.sns = Array.isArray(data.sns) ? data.sns : [];
       state.collections = Array.isArray(data.collections) ? data.collections : [];
       state.updated = data.updated || '';
       ls.set(KEY.schema, SCHEMA);
       persist();
     } catch (e) {
-      state.items = []; state.sns = []; state.collections = []; state.updated = '';
+      state.items = []; state.collections = []; state.updated = '';
       toast('insights.json을 불러오지 못했습니다. 서버로 열어 주세요.');
     }
   }
 
   function persist() {
     ls.set(KEY.items, state.items);
-    ls.set(KEY.sns, state.sns);
     ls.set(KEY.colls, state.collections);
     ls.set(KEY.updated, state.updated);
     ls.set(KEY.schema, SCHEMA);
@@ -1150,30 +1082,6 @@ blockquote{
       ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>'
       : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>';
     if (save) ls.set(KEY.theme, t);
-  }
-
-  /* ── SNS 화제 글 ──────────────────────── */
-  function renderSns() {
-    const wrap = $('#snsWrap'), grid = $('#snsGrid');
-    if (!wrap || !grid) return;
-    const all = Array.isArray(state.sns) ? state.sns : [];
-    const list = state.snsFilter === '전체' ? all : all.filter(s => s.platform === state.snsFilter);
-    $$('#snsSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === state.snsFilter)));
-    grid.innerHTML = list.length
-      ? list.map(s => `<a class="sns-card" href="${esc(s.url)}" target="_blank" rel="noopener">
-          <div class="sns-top">
-            <span class="sns-pf" data-p="${esc(s.platform)}">${esc(s.platform)}</span>
-            <span class="sns-who" title="${esc(s.author)}">${esc(s.author)}</span>
-            <span class="num">${esc(fmtShort(s.date))}</span>
-          </div>
-          <div class="sns-text">${esc(s.text)}</div>
-          <div class="sns-foot"><span>${esc(s.topic || '')}</span><span class="go">게시물 열기 ↗</span></div>
-        </a>`).join('')
-      : `<div class="rel-none">이 플랫폼의 큐레이션이 아직 없습니다.</div>`;
-    $('#snsSub').textContent = all.length ? `X·유튜브에 실제로 올라온 글 ${list.length}건` : '';
-    wrap.hidden = !all.length;
-    wrap.classList.toggle('collapsed', !state.snsOpen);
-    $('#snsToggle').setAttribute('aria-expanded', String(!!state.snsOpen));
   }
 
   /* ── 취향 (클릭·스킵 기반) ───────────────── */
@@ -1405,13 +1313,13 @@ blockquote{
   /* ── 읽음 상태 고정 ──────────────────── */
   function matchState(it) {
     const st = state.filter.st;
-    if (state.skip.has(it.id)) return st === '스킵함';
-    if (st === '스킵함') return false;
-    if (st === '안 읽음') return !state.read.has(it.id);
+    if (st === '스킵함') return state.skip.has(it.id);
+    if (state.skip.has(it.id)) return false;
     if (st === '읽음') return state.read.has(it.id);
     if (st === '좋아요') return state.like.has(it.id);
     if (st === '북마크') return state.mark.has(it.id);
-    return true;
+    /* 기본 목록(안 읽은 글): 읽음 처리한 글은 즉시 목록에서 빠진다. */
+    return !state.read.has(it.id);
   }
   const lensItems = () => state.items.filter(matchState);
 
@@ -1497,6 +1405,7 @@ blockquote{
         </button>
       </div>`;
     el.addEventListener('click', e => {
+      if (Date.now() < suppressCardClick) { e.preventDefault(); e.stopPropagation(); return; }
       if (e.target.closest('.bm') || e.target.closest('.like') || e.target.closest('.skip') || e.target.closest('.origin')) return;
       openDetail(it);
     });
@@ -1512,6 +1421,7 @@ blockquote{
     el.addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); openDetail(it); }
     });
+    if (!isSkipped) enableCardSwipe(el, () => skipItem(it.id));
     return el;
   }
 
@@ -1532,7 +1442,7 @@ blockquote{
       empty.className = 'empty';
       const filtered = isFiltering();
       let msg = state.filter.st === '안 읽음'
-        ? '안 읽은 글이 없습니다. ‘전체’나 ‘읽은 글’에서 지난 글을 볼 수 있습니다.'
+        ? '안 읽은 글이 없습니다. ‘읽은 글’에서 지난 글을 볼 수 있습니다.'
         : '조건에 맞는 카드가 없습니다.';
       if (state.filter.ch === 'Threads' || state.filter.ch === 'Facebook') {
         msg = `${state.filter.ch}는 공개 검색 API가 없어 자동 수집하지 않습니다. 링크를 붙여넣으면 바로 카드가 됩니다.`;
@@ -1581,7 +1491,7 @@ blockquote{
 
   function onlyCat() {
     const g = state.filter;
-    const stNeutral = g.st === '전체' || g.st === '안 읽음';
+    const stNeutral = g.st === '안 읽음';
     return state.cat !== '전체' && g.kw === '전체' && g.ch === '전체' && stNeutral && g.date === '전체' && !g.q.trim();
   }
 
@@ -1631,7 +1541,6 @@ blockquote{
         });
       }
     }
-    if (!opening && (state.filter.st !== '전체' || isFiltering())) renderArchive();
   }
 
   function toggleRead(id) {
@@ -1643,7 +1552,7 @@ blockquote{
     if (state.current && state.current.id === id) syncDetailButtons();
     if ($('#detail').classList.contains('open')) pendingReorder = true;
     else reorderLists();
-    if (state.filter.st !== '전체') renderArchive();
+    renderArchive();
   }
 
   function toggleMark(id) {
@@ -1715,7 +1624,6 @@ blockquote{
     const readN = total - unread;
     const mark = active.filter(it => state.mark.has(it.id)).length;
     const like = active.filter(it => state.like.has(it.id)).length;
-    $('#statTotal').textContent = total;
     $('#statUnread').textContent = unread;
     $('#statRead').textContent = readN;
     $('#statLike').textContent = like;
@@ -2012,7 +1920,7 @@ blockquote{
     }
     state.updated = new Date().toISOString().slice(0, 10);
     persist(); clearForm();
-    renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin(); renderSns();
+    renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
   }
 
   function removeItem(id) {
@@ -2065,14 +1973,14 @@ blockquote{
   }
 
   function exportInsights() {
-    const data = { updated: new Date().toISOString().slice(0, 10), sns: state.sns, collections: state.collections, items: state.items };
+    const data = { updated: new Date().toISOString().slice(0, 10), collections: state.collections, items: state.items };
     download('insights.json', JSON.stringify(data, null, 2));
     toast('insights.json을 내려받았습니다. 저장소의 같은 파일과 교체하세요.');
   }
   function exportBackup() {
     const data = {
       type: 'insight-hub-backup', schema: SCHEMA, updated: new Date().toISOString(),
-      sns: state.sns, collections: state.collections, items: state.items,
+      collections: state.collections, items: state.items,
       read: [...state.read], bookmarks: [...state.mark], likes: [...state.like], keywords: state.keywords, channels: state.channels
     };
     download(`insight-hub-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2));
@@ -2084,7 +1992,6 @@ blockquote{
     const items = Array.isArray(data.items) ? data.items : null;
     if (!items) { toast('items 배열이 없는 파일입니다.'); return; }
     state.items = items;
-    if (Array.isArray(data.sns)) state.sns = data.sns;
     if (Array.isArray(data.collections)) state.collections = data.collections;
     if (data.updated) state.updated = String(data.updated).slice(0, 10);
     if (Array.isArray(data.read)) state.read = new Set(data.read);
@@ -2097,7 +2004,7 @@ blockquote{
     if (Array.isArray(data.channels) && data.channels.length) { state.channels = data.channels; ls.set(KEY.ch, state.channels); }
     ls.set(KEY.read, [...state.read]); ls.set(KEY.mark, [...state.mark]); ls.set(KEY.like, [...state.like]);
     persist();
-    renderSns(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
+    renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
     toast(`${state.items.length}개 카드를 불러왔습니다.`);
   }
 
@@ -2117,6 +2024,7 @@ blockquote{
       toastTimer = setTimeout(() => box.classList.remove('show'), 2400);
     }
   }
+  window.ihToast = toast;   /* 벤치마킹 인사이트 스크립트에서도 같은 토스트를 쓴다 */
 
   /* ── 키보드 ───────────────────────────── */
   function focusedCardIndex() {
@@ -2176,7 +2084,7 @@ blockquote{
     renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); syncSortUI();
   }
   function pickStatus(next) {
-    setStatus(next !== '전체' && state.filter.st === next ? '전체' : next);
+    setStatus(state.filter.st === next && next !== '안 읽음' ? '안 읽음' : next);
   }
 
   /* ── 이벤트 ───────────────────────────── */
@@ -2196,17 +2104,6 @@ blockquote{
     ls.set(KEY.catOpen, state.catOpen);
     renderCatBar();
   };
-  $('#snsToggle').onclick = () => {
-    state.snsOpen = !state.snsOpen;
-    ls.set(KEY.snsOpen, state.snsOpen);
-    renderSns();
-  };
-  $$('#snsSeg button').forEach(b => b.onclick = () => {
-    state.snsFilter = b.dataset.p;
-    renderSns();
-  });
-  $('#snsPrev').onclick = () => { const g = $('#snsGrid'); g.scrollBy({ left: -284, behavior: 'smooth' }); };
-  $('#snsNext').onclick = () => { const g = $('#snsGrid'); g.scrollBy({ left: 284, behavior: 'smooth' }); };
   $('#dMoreBtn').onclick = () => {
     const panel = $('#relPanel');
     const open = panel.hidden;
@@ -2283,7 +2180,7 @@ blockquote{
   $('#resetBtn').onclick = () => {
     [KEY.items, KEY.colls, KEY.updated, KEY.schema].forEach(k => ls.del(k));
     loadData(true).then(() => {
-      renderSns(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
+      renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); renderAdmin();
       toast('기본 데이터로 되돌렸습니다.');
     });
   };
@@ -2370,6 +2267,58 @@ blockquote{
     panel.addEventListener('pointercancel', end);
   }
 
+  /* 카드(인사이트·컬렉션)를 오른쪽에서 왼쪽으로 밀면 관심 없음(숨김) 처리 + 실행취소 토스트 */
+  let suppressCardClick = 0;
+  function enableCardSwipe(el, onSwipeLeft) {
+    let sx = 0, sy = 0, dx = 0, pid = null, watching = false, active = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest('button, a, input, textarea, select')) return;
+      if ($('#detail').classList.contains('open') || $('#drawer').classList.contains('open')) return;
+      sx = e.clientX; sy = e.clientY; dx = 0; pid = e.pointerId;
+      watching = true; active = false;
+    });
+    el.addEventListener('dragstart', e => { if (watching || active) e.preventDefault(); });
+    el.addEventListener('pointermove', e => {
+      if (!watching) return;
+      dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      if (!active) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (Math.abs(dx) <= Math.abs(dy) || dx >= 0) { watching = false; return; }  /* 왼쪽 수평 이동만 */
+        active = true;
+        el.classList.add('swiping');
+        const sel = window.getSelection();
+        if (sel && sel.removeAllRanges) sel.removeAllRanges();
+        try { el.setPointerCapture(pid); } catch {}
+      }
+      el.style.transform = `translateX(${Math.min(0, dx)}px)`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const end = () => {
+      if (!watching) return;
+      watching = false;
+      if (!active) return;
+      active = false;
+      const width = el.offsetWidth || 320;
+      const passed = -dx > Math.min(88, width * 0.28);
+      suppressCardClick = Date.now() + 320;
+      el.classList.remove('swiping');
+      if (passed) {
+        el.classList.add('swipe-out');
+        el.style.transform = 'translateX(-108%)';
+        el.style.opacity = '0';
+        setTimeout(() => onSwipeLeft(), 170);
+      } else {
+        el.style.transition = 'transform .16s cubic-bezier(.2,0,0,1)';
+        el.style.transform = '';
+        setTimeout(() => { el.style.transition = ''; }, 180);
+      }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
   /* ── 시작 ─────────────────────────────── */
   async function init() {
     const theme = ls.get(KEY.theme, null);
@@ -2382,12 +2331,10 @@ blockquote{
     state.sort = ls.get(KEY.sort, 'date') === 'interest' ? 'interest' : 'date';
     state.keywords = ls.get(KEY.kw, DEFAULT_KW);
     state.channels = ls.get(KEY.ch, DEFAULT_CH);
-    state.snsOpen = ls.get(KEY.snsOpen, true) !== false;
     state.catOpen = ls.get(KEY.catOpen, true) !== false;
     await loadData();
     $('#todayLabel').textContent = fmtFull(TODAY);
     $('#footUpdated').textContent = state.updated || '—';
-    renderSns();
     renderCatBar();
     renderDates();
     renderFilters();
@@ -2416,6 +2363,30 @@ blockquote{
   let items = [];
   let area = '전체';
   let areas = ['전체'];
+
+  /* 숨긴 벤치마킹 항목 — 왼쪽으로 밀면 숨기고, 실행취소 토스트로 되돌린다 */
+  const BM_SKIP_KEY = 'ih.bmSkip';
+  let bmSkipped = [];
+  try { const v = JSON.parse(localStorage.getItem(BM_SKIP_KEY) || '[]'); bmSkipped = Array.isArray(v) ? v : []; } catch (e) { bmSkipped = []; }
+  function saveBmSkipped() { try { localStorage.setItem(BM_SKIP_KEY, JSON.stringify(bmSkipped)); } catch (e) {} }
+  function bmToast(text, action) { if (window.ihToast) window.ihToast(text, action); }
+
+  function dismissBm(id) {
+    if (bmSkipped.indexOf(id) >= 0) return;
+    const it = items.find(x => x.id === id);
+    bmSkipped.push(id);
+    saveBmSkipped();
+    render();
+    bmToast(it ? `벤치마킹 항목을 숨겼습니다 — ${it.title}` : '벤치마킹 항목을 숨겼습니다', {
+      label: '실행취소', ms: 6000,
+      run: () => {
+        bmSkipped = bmSkipped.filter(x => x !== id);
+        saveBmSkipped();
+        render();
+        bmToast('벤치마킹 항목을 되돌렸습니다.');
+      }
+    });
+  }
 
   function cardHTML(it) {
     const tools = (it.tools || []).map(t => `<span class="bm-tool">${esc(t)}</span>`).join('');
@@ -2452,9 +2423,59 @@ blockquote{
   }
 
   function render() {
-    const list = area === '전체' ? items : items.filter(it => it.area === area);
+    const shown = items.filter(it => bmSkipped.indexOf(it.id) < 0);
+    const list = area === '전체' ? shown : shown.filter(it => it.area === area);
     grid.innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="bm-msg">해당 영역의 항목이 없습니다.</p>';
     $('#bmCount').textContent = `${list.length}개`;
+    grid.querySelectorAll('.bm-card').forEach(bindBmSwipe);
+  }
+
+  /* 벤치마킹 카드를 오른쪽에서 왼쪽으로 밀면 숨김 */
+  function bindBmSwipe(card) {
+    let sx = 0, sy = 0, dx = 0, pid = null, watching = false, active = false;
+    card.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest('button, a, input, textarea, select')) return;
+      sx = e.clientX; sy = e.clientY; dx = 0; pid = e.pointerId;
+      watching = true; active = false;
+    });
+    card.addEventListener('dragstart', e => { if (watching || active) e.preventDefault(); });
+    card.addEventListener('pointermove', e => {
+      if (!watching) return;
+      dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      if (!active) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (Math.abs(dx) <= Math.abs(dy) || dx >= 0) { watching = false; return; }  /* 왼쪽 수평 이동만 */
+        active = true;
+        card.classList.add('swiping');
+        try { card.setPointerCapture(pid); } catch {}
+      }
+      card.style.transform = `translateX(${Math.min(0, dx)}px)`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const end = () => {
+      if (!watching) return;
+      watching = false;
+      if (!active) return;
+      active = false;
+      const width = card.offsetWidth || 320;
+      const passed = -dx > Math.min(88, width * 0.28);
+      card.classList.remove('swiping');
+      if (passed) {
+        card.classList.add('swipe-out');
+        card.style.transform = 'translateX(-108%)';
+        card.style.opacity = '0';
+        const id = card.dataset.id;
+        setTimeout(() => dismissBm(id), 170);
+      } else {
+        card.style.transition = 'transform .16s cubic-bezier(.2,0,0,1)';
+        card.style.transform = '';
+        setTimeout(() => { card.style.transition = ''; }, 180);
+      }
+    };
+    card.addEventListener('pointerup', end);
+    card.addEventListener('pointercancel', end);
   }
 
   function copyTip(text) {
@@ -2497,7 +2518,7 @@ blockquote{
 
   (async function load() {
     try {
-      const res = await fetch('benchmarks.json?v=2026-12-16', { cache: 'no-store' });
+      const res = await fetch('benchmarks.json?v=2026-12-18', { cache: 'no-store' });
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       items = Array.isArray(data.items) ? data.items : [];
