@@ -4,7 +4,16 @@
 GitHub Pages 정적 사이트 (HTML 1장 + `insights.json`), 서버·로그인·PIN 없음.
 
 - 라이브: <https://newrangx.github.io/insight-hub/>
-- 데이터: `insights.json` (주제 컬렉션 · 카드 22건), `benchmarks.json` (벤치마킹 인사이트 20건)
+- 데이터: `insights.json` (주제 컬렉션 · 카드 22건), `benchmarks.json` (벤치마킹 인사이트 20건), `data/playbook.json` (AI 활용법 & GitHub 추천 33건)
+
+## 2026-12-19 변경
+- **AI 활용법 & GitHub 추천 하단 통합** — 별도 사이트 `ai-playbook-hub`(뮤즈 안)의 내용을 페이지 맨 아래 `#aiplaybook` 섹션으로 합침. 옛 URL(`ai-playbook-hub`)은 이 앵커로 리다이렉트.
+  - 분야 칩(글반장·뉴랑마켓·외주·디자인·구직·포트폴리오·일상 자동화·업무 시스템) + 유형(전체/SNS/블로그/GitHub) + 검색 + 정렬(기본·별 수·최근 날짜).
+  - 카드마다 **담기 · 건너뛰기**(왼쪽 스와이프, 6초 실행취소) → `나란히 비교`(최대 3개, 썸네일·출처·지표·라이선스·최근 날짜·적용 분야·활용 방법).
+  - 담기·건너뛰기는 `dsync.js`(`insight` 앱 `playbook` 키)로 폰·PC 동기화. `새 글 수집 요청` 버튼은 피클용 요청 문구를 복사.
+- **썸네일 추가** — 썸네일이 없던 인사이트 카드 4건(`gems-to-skills` · `brandvoice` · `publy-annual-review` · `speckit` — 404였던 X 카드 포함)과 `AI 활용법 & GitHub 추천` 33건에 800×450 WebP 썸네일(`assets/thumbs/`, 합계 약 330KB)을 넣음.
+  - 외부 AI 이미지 없이 도형·글자만 그리는 담백한 에디토리얼/다이어그램 톤. 항목마다 다른 모티프, 분야별 저채도 강조색.
+  - 다시 만들기: `python3 scripts/gen_thumbs.py` (Pretendard가 `/workspace/.fonts`에 있어야 함 — `THUMB_FONT_DIR`로 바꿀 수 있음).
 
 ## 2026-12-18 변경
 - **SNS 화제 글 섹션 제거** — 실제 화제·반응(조회수·좋아요)을 검증할 수 없어 화면에서 내렸습니다. 기존 7건은 `data/parked-sns-2026-12-18.json`에 보존.
@@ -79,6 +88,8 @@ Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니�
 - `index.html` — 화면 전체 (스타일·스크립트 포함, 외부 의존은 Pretendard CDN 하나)
 - `insights.json` — 주제 컬렉션 · 카드 데이터 (22건)
 - `benchmarks.json` — 벤치마킹 인사이트 20건
+- `data/playbook.json` — AI 활용법 & GitHub 추천 33건 (SNS·블로그 14 · GitHub 19)
+- `assets/thumbs/` — 카드 썸네일 WebP 37장 (`ins-*` 4장, `pb-*` 33장), `scripts/gen_thumbs.py`로 생성
 - `data/parked-insights-2026-12-11.json` — 2026-12-11 엄선 정비로 화면에서 뺀 카드 20건 보존본(관리자 모드 import로 되살릴 수 있음)
 - `data/parked-sns-2026-12-18.json` — 2026-12-18 화면에서 내린 SNS 화제 글 7건 보존본
 - `preview/` — 라이트·다크·상세·모바일 스크린샷, v3·v4·v5·v6 화면(`v3_`, `v4_`, `v5_`, `v6_`)

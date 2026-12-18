@@ -600,6 +600,103 @@ blockquote{
   .bm-title{font-size:15.5px}
   .bm-block p{font-size:13.5px}
 }
+/* ── AI 활용법 & GitHub 추천 (하단 통합) ─── */
+.pbwrap{margin-top:46px;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:74px}
+.pb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pb-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.024em}
+.pb-count{font-size:12.5px;color:var(--mute);font-weight:600}
+.pb-head .sp{flex:1}
+.pb-refresh{height:32px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.pb-sub{margin:8px 0 14px;font-size:14px;line-height:1.7;color:var(--sub);max-width:84ch}
+.pb-sub .pb-meta{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);font-weight:600}
+.pb-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.pb-areas{display:flex;gap:6px;flex-wrap:wrap}
+.pb-tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pb-tools .seg button{height:30px;font-size:12.5px;padding:0 10px}
+.pb-search{position:relative}
+.pb-search input{width:196px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px 0 31px;font-size:13px}
+.pb-search input::placeholder{color:var(--mute)}
+.pb-search input:focus{outline:none;border-color:var(--accent)}
+.pb-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--mute)}
+.pb-select{height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;padding:0 10px}
+.pb-select:focus{outline:none;border-color:var(--accent)}
+.pb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;align-items:stretch}
+.pb-card{
+  position:relative;display:flex;flex-direction:column;gap:9px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 17px 14px;box-shadow:var(--shadow);touch-action:pan-y;
+  transition:border-color .12s ease,transform .12s ease,opacity .18s ease;
+}
+.pb-card:hover{border-color:var(--line-hover);transform:translateY(-1px)}
+.pb-card.picked{border-color:var(--line-hover);background:linear-gradient(180deg,var(--accent-weak),var(--card) 42%)}
+.pb-card.swiping{cursor:grabbing;transition:none!important;user-select:none;-webkit-user-select:none}
+.pb-card.swipe-out{opacity:0;transform:translateX(-16%) scale(.98);transition:opacity .18s ease,transform .18s ease}
+.pb-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);font-weight:600;min-height:22px}
+.pb-type{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--accent-weak);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+.pb-type[data-t="github"]{background:var(--alt);color:var(--sub);border:1px solid var(--line)}
+.pb-src{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.pb-date{color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+.pb-metric{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.pb-title{margin:0;font-size:16.5px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.pb-title a{color:inherit;text-decoration:none}
+.pb-title a:hover{color:var(--accent);text-decoration:underline}
+.pb-sum{margin:0;font-size:14px;line-height:1.64;color:var(--sub)}
+.pb-apply{padding:10px 0 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--sub)}
+.pb-apply b{display:block;margin-bottom:3px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent)}
+.pb-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pb-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--mute)}
+.pb-acts{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.pb-origin{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none}
+.pb-origin:hover{text-decoration:underline}
+.pb-skip{height:38px;padding:0 11px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.pb-skip:hover{background:var(--alt);color:var(--ink);border-color:var(--line-hover)}
+.pb-skip svg{width:14px;height:14px}
+.pb-pick{margin-left:auto;height:38px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:700;transition:background .12s ease,border-color .12s ease,color .12s ease}
+.pb-pick:hover{border-color:var(--line-hover);background:var(--alt)}
+.pb-pick[aria-pressed="true"]{background:var(--accent-weak);border-color:transparent;color:var(--accent)}
+.pb-card.swiping .pb-thumb img{-webkit-user-drag:none}
+.pb-empty{margin:22px 0 0;padding:26px 4px;font-size:13.5px;color:var(--mute);text-align:center;border:1px dashed var(--line);border-radius:var(--radius)}
+.pb-note{margin:14px 0 0;font-size:12px;color:var(--mute);line-height:1.6}
+.pb-tray{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:55;
+  display:flex;align-items:center;gap:8px;padding:9px 10px 9px 18px;border-radius:16px;
+  border:1px solid var(--line-hover);background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.18);
+  transition:transform .24s cubic-bezier(.22,.7,.25,1);min-width:min(440px,92vw);max-width:calc(100vw - 24px)
+}
+.pb-tray.show{transform:translate(-50%,0)}
+.pb-tray .txt{font-size:13.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.pb-tray .txt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pb-tray .sp{flex:1}
+.pb-tray .btn{height:40px;padding:0 14px;font-size:13px}
+.btn.soft{background:var(--accent-weak);border-color:transparent;color:var(--accent)}
+.btn.soft:hover{background:var(--accent-weak);filter:brightness(.98)}
+.pb-cmp-panel{width:min(760px,100vw)}
+.pb-cmp-head h3{margin:14px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.pb-cmp-head p{margin:6px 0 0;font-size:13.5px;line-height:1.65;color:var(--sub)}
+.pb-cmp-wrap{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.pb-cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+.pb-cmp td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55;color:var(--sub)}
+.pb-cmp tr:last-child td{border-bottom:0}
+.pb-cmp .k{width:82px;background:var(--alt);color:var(--mute);font-weight:800;font-size:11.5px;white-space:nowrap}
+.pb-cmp .v b{color:var(--ink);font-weight:700}
+.pb-cmp .pb-cmp-img{width:100%;max-width:190px;border-radius:8px;border:1px solid var(--line);display:block}
+.pb-cmp .pb-unpick{height:30px;padding:0 11px;font-size:12px;border-radius:8px}
+.pb-cmp-note{margin:12px 0 0;font-size:12px;color:var(--mute);line-height:1.6}
+@media (max-width:1100px){
+  .pb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .pbwrap{margin-top:36px;padding-top:18px}
+  .pb-head h2{font-size:18px}
+  .pb-sub{font-size:13.5px;line-height:1.65}
+  .pb-grid{grid-template-columns:1fr;gap:12px}
+  .pb-tools{margin-left:0;width:100%}
+  .pb-search{flex:1;min-width:150px}
+  .pb-search input{width:100%}
+  .pb-card{padding:14px 15px 13px}
+  .pb-card .thumb{margin:-14px -15px 4px}
+  .pb-tray{min-width:calc(100vw - 24px);padding-left:16px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -712,13 +809,42 @@ blockquote{
     <div class="bm-grid" id="bmGrid"></div>
   </section>
 
+  <!-- ── AI 활용법 & GitHub 추천 (하단 통합) ── -->
+  <section class="pbwrap" id="aiplaybook" aria-label="AI 활용법 &amp; GitHub 추천">
+    <div class="pb-head">
+      <h2>AI 활용법 &amp; GitHub 추천</h2>
+      <span class="pb-count num" id="pbCount"></span>
+      <span class="sp"></span>
+      <button class="btn sm pb-refresh" id="pbRefresh" type="button">새 글 수집 요청</button>
+    </div>
+    <p class="pb-sub" id="pbSub">무엇에 쓸 건지 고르면 그 일에 붙는 것만 남습니다. 담아 두면 아래에서 나란히 비교할 수 있습니다.<span class="pb-meta" id="pbMeta"></span></p>
+    <div class="pb-bar">
+      <div class="pb-areas" id="pbAreas" role="group" aria-label="적용 분야"></div>
+      <div class="pb-tools">
+        <div class="seg" id="pbTypes" role="group" aria-label="유형"></div>
+        <div class="pb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="pbQ" type="search" placeholder="이 목록에서 검색" aria-label="AI 활용법 검색">
+        </div>
+        <select class="pb-select" id="pbSort" aria-label="정렬">
+          <option value="default">기본</option>
+          <option value="stars">별 수 높은 순</option>
+          <option value="date">최근 날짜 순</option>
+        </select>
+      </div>
+    </div>
+    <div class="pb-grid" id="pbGrid"></div>
+    <p class="pb-empty" id="pbEmpty" hidden></p>
+    <p class="pb-note">SNS·블로그는 원문을 확인한 요약이고, GitHub는 별 수·최근 푸시·라이선스를 직접 조회한 값입니다. 카드를 왼쪽으로 밀면 건너뛰기, <b>담기</b>를 누른 항목은 아래에서 나란히 비교합니다. 담기·건너뛰기는 폰·PC에 함께 저장됩니다.</p>
+  </section>
+
   <footer>
     <div><b>오늘의 인사이트 허브</b> · 성공 · AI · 디자인 · 사업 · 마케팅 · 브랜딩 · 뜨는 영상</div>
     <div>단축키 <kbd>T</kbd> 테마 · <kbd>A</kbd> 관리자 · <kbd>/</kbd> 검색 · <kbd>J</kbd><kbd>K</kbd> 이동 · <kbd>Enter</kbd> 상세 · <kbd>M</kbd> 읽음 · <kbd>L</kbd> 좋아요 · <kbd>B</kbd> 북마크 · <kbd>S</kbd> 관심 없음 · <kbd>Esc</kbd> 닫기</div>
     <div>상세·관리자 패널은 오른쪽으로 밀어 닫을 수 있습니다. 상세에서 <b>관심 없음</b>을 누르면 6초 안에 <b>실행취소</b>, ‘관심 없음’에서 언제든 되살릴 수 있습니다. 기본 화면은 ‘안 읽은 글’이고 읽으면 목록에서 바로 사라지며, 읽은 글은 ‘읽은 글’에서 다시 볼 수 있습니다.</div>
     <div>카드나 벤치마킹 항목을 <b>왼쪽으로 밀면</b> 관심 없음·숨김 처리되고 <b>실행취소</b> 토스트가 뜹니다.</div>
     <div>Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 관리자 모드(<kbd>A</kbd>)에서 링크를 붙여넣으면 바로 카드가 됩니다.</div>
-    <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라, 실무 적용과 실행 팁으로 정리한 목록입니다.</div>
+    <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라 실무 적용과 실행 팁으로 정리한 목록이고, <b>AI 활용법 &amp; GitHub 추천</b>은 SNS·블로그 14건과 GitHub 19건을 담아 나란히 비교하는 목록입니다.</div>
     <div>마지막 업데이트 <span class="num" id="footUpdated">—</span></div>
   </footer>
 </main>
@@ -783,6 +909,26 @@ blockquote{
     </div>
     <div class="d-foot" id="dFoot"></div>
   </div>
+</div>
+
+<!-- ── AI 활용법 나란히 비교 ── -->
+<div class="detail" id="pbCmp" role="dialog" aria-modal="true" aria-label="AI 활용법 나란히 비교">
+  <div class="detail-bg" data-pbclose></div>
+  <div class="detail-panel pb-cmp-panel" id="pbCmpPanel">
+    <span class="swipe-bar"></span>
+    <div class="d-head">
+      <div class="grow"><div class="d-meta" id="pbCmpMeta"></div></div>
+      <button class="icon-btn" type="button" data-pbclose>닫기 (Esc)</button>
+    </div>
+    <div id="pbCmpBody"></div>
+  </div>
+</div>
+
+<div class="pb-tray" id="pbTray" aria-live="polite">
+  <span class="txt"><b id="pbTrayN">0</b>개 담음</span>
+  <span class="sp"></span>
+  <button class="btn" id="pbTrayClear" type="button">비우기</button>
+  <button class="btn soft" id="pbTrayCmp" type="button">나란히 비교</button>
 </div>
 
 <!-- ── 관리자 모드 ── -->
@@ -1014,6 +1160,8 @@ blockquote{
   function initSync() {
     if (!window.DSync) return;
     sync = DSync.open(SYNC_APP);
+    window.__ihSync = sync;   /* 하단 AI 활용법 섹션도 같은 연결로 담기·건너뛰기를 동기화한다 */
+    window.dispatchEvent(new Event('ih-sync-ready'));
     sync.on((key, value) => { if (key === 'flags') applyRemoteFlags(value); });
     sync.start().then((ok) => {
       /* 서버에 기록이 없으면 이 기기의 기존 표시를 올린다 */
@@ -2534,6 +2682,321 @@ blockquote{
       if (sec) sec.scrollIntoView({ block: 'start' });
     }
   })();
+})();
+</script>
+<script>
+/* AI 활용법 & GitHub 추천 — data/playbook.json (하단 통합 섹션) */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const grid = $('#pbGrid');
+  if (!grid) return;
+
+  const LS = { picked: 'ih.pbPicked', skipped: 'ih.pbSkipped', flags: 'ih.pbFlags' };
+  const TYPE_ORDER = [ ['all', '전체'], ['sns', 'SNS'], ['blog', '블로그'], ['github', 'GitHub'] ];
+
+  let items = [], areas = [], intro = '';
+  let area = '전체', type = 'all', sort = 'default', q = '';
+  let picked = readArr(LS.picked), skipped = readArr(LS.skipped);
+  let sync = null, flagsReady = false, cmpOpen = false;
+
+  function readArr(k) { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
+  function saveArr() { try { localStorage.setItem(LS.picked, JSON.stringify(picked)); localStorage.setItem(LS.skipped, JSON.stringify(skipped)); } catch {} }
+  function ihToast(text, action) { if (window.ihToast) window.ihToast(text, action); }
+
+  /* ── 폰·PC 동기화 (담기·건너뛰기) — 인사이트 허브 본문과 같은 DSync 연결을 쓴다 ── */
+  function loadFlags() { try { const v = JSON.parse(localStorage.getItem(LS.flags) || 'null'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
+  function saveFlags(f) { try { localStorage.setItem(LS.flags, JSON.stringify(f)); } catch {} }
+  function flagsFromState(now) {
+    const flags = loadFlags(); const out = {};
+    [['picked', picked], ['skipped', skipped]].forEach(([kind, arr]) => {
+      const cur = flags[kind] || {}; const next = {};
+      arr.forEach(id => { const prev = cur[String(id)]; next[String(id)] = { v: 1, t: prev && prev.t ? prev.t : (now || 0) }; });
+      Object.keys(cur).forEach(id => { if (next[id]) return; next[id] = cur[id] && cur[id].v ? { v: 0, t: now || Date.now() } : cur[id]; });
+      out[kind] = next;
+    });
+    saveFlags(out); return out;
+  }
+  function pushFlags(now) { if (!sync || !flagsReady) return; sync.put('playbook', flagsFromState(now || Date.now())); }
+  function applyRemoteFlags(remote) {
+    if (!remote || typeof remote !== 'object' || !window.DSync) return;
+    const local = loadFlags();
+    const merged = { picked: DSync.mergeFlags(local.picked, remote.picked), skipped: DSync.mergeFlags(local.skipped, remote.skipped) };
+    saveFlags(merged);
+    const np = DSync.listFlags(merged.picked), ns = DSync.listFlags(merged.skipped);
+    const changed = JSON.stringify(np) !== JSON.stringify(picked) || JSON.stringify(ns) !== JSON.stringify(skipped);
+    picked = np; skipped = ns; saveArr();
+    if (changed && flagsReady) render();
+    if (sync && !DSync.sameJSON(merged, remote)) sync.put('playbook', merged);
+  }
+  function initSync() {
+    flagsFromState(0); flagsReady = true;
+    if (!window.DSync) return;
+    const attach = (s) => {
+      if (!s || sync) return;
+      sync = s;
+      sync.on((key, value) => { if (key === 'playbook') applyRemoteFlags(value); });
+      sync.start().then(ok => { if (ok && sync.value('playbook') === undefined) sync.put('playbook', loadFlags()); });
+    };
+    if (window.__ihSync) attach(window.__ihSync);
+    else window.addEventListener('ih-sync-ready', () => attach(window.__ihSync), { once: true });
+  }
+
+  /* ── 카드 ─────────────────────────── */
+  function srcParts(it) {
+    const p = String(it.source || '').split(' · ');
+    return { name: p.length > 1 ? p.slice(1).join(' · ') : (it.source || '') };
+  }
+  function typeBadge(it) {
+    if (it.type === 'github') return 'GitHub';
+    if (it.type === 'sns') return /x\.com/.test(it.url || '') ? 'X' : 'SNS';
+    return '블로그';
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function metric(it) {
+    if (it.type === 'github') return it.stars ? '★ ' + fmt(it.stars) : '';
+    if (typeof it.likes === 'number') return '♥ ' + fmt(it.likes) + (typeof it.replies === 'number' ? ' · ↻ ' + fmt(it.replies) : '');
+    return '';
+  }
+  function fmtDate(d) { return String(d || '').replace(/-/g, '.'); }
+
+  function cardHTML(it) {
+    const on = picked.indexOf(it.id) > -1;
+    const m = metric(it);
+    return `<article class="pb-card${on ? ' picked' : ''}" data-id="${esc(it.id)}">
+      <div class="thumb"><img src="${esc(it.thumb || '')}" alt="" loading="lazy" decoding="async"></div>
+      <div class="pb-top">
+        <span class="pb-type" data-t="${esc(it.type)}">${esc(typeBadge(it))}</span>
+        <span class="pb-src" title="${esc(it.source)}">${esc(srcParts(it).name)}</span>
+        <span class="pb-date num">${esc(fmtDate(it.date))}</span>
+        ${m ? `<span class="pb-metric">${esc(m)}</span>` : ''}
+      </div>
+      <h3 class="pb-title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+      <p class="pb-sum">${esc(it.summary)}</p>
+      <div class="pb-apply"><b>활용 방법</b>${esc(it.apply)}</div>
+      <div class="pb-tags">${(it.area || []).map(a => `<span class="pb-tag">${esc(a)}</span>`).join('')}</div>
+      <div class="pb-acts">
+        <button class="pb-skip" type="button" data-pb-skip="${esc(it.id)}" aria-label="건너뛰기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+          <span>건너뛰기</span>
+        </button>
+        <a class="pb-origin" href="${esc(it.url)}" target="_blank" rel="noopener">원문 ↗</a>
+        <button class="pb-pick" type="button" data-pb-pick="${esc(it.id)}" aria-pressed="${on}">${on ? '담음 ✓' : '담기'}</button>
+      </div>
+    </article>`;
+  }
+
+  /* ── 필터 · 렌더 ───────────────────── */
+  function areaCount() { const c = {}; items.forEach(it => (it.area || []).forEach(a => { c[a] = (c[a] || 0) + 1; })); return c; }
+  function renderAreas() {
+    const ac = areaCount();
+    $('#pbAreas').innerHTML = ['전체'].concat(areas).map(a => {
+      const n = a === '전체' ? items.length : (ac[a] || 0);
+      return `<button class="chip" type="button" data-area="${esc(a)}" aria-pressed="${a === area}">${esc(a)} <span class="c num">${n}</span></button>`;
+    }).join('');
+  }
+  function renderTypes() {
+    $('#pbTypes').innerHTML = TYPE_ORDER.map(([k, label]) =>
+      `<button type="button" data-type="${k}" aria-pressed="${type === k}">${label}</button>`).join('');
+  }
+  function visible() {
+    const needle = q.trim().toLowerCase();
+    let list = items.filter(it => {
+      if (skipped.indexOf(it.id) > -1) return false;
+      if (area !== '전체' && (it.area || []).indexOf(area) < 0) return false;
+      if (type !== 'all' && it.type !== type) return false;
+      if (needle) {
+        const hay = [it.title, it.summary, it.apply, it.source, (it.area || []).join(' '), it.license || ''].join(' ').toLowerCase();
+        if (!hay.includes(needle)) return false;
+      }
+      return true;
+    });
+    if (sort === 'stars') list = list.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    if (sort === 'date') list = list.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    return list;
+  }
+  function updateTray() {
+    $('#pbTrayN').textContent = picked.length;
+    $('#pbTray').classList.toggle('show', picked.length > 0 && !cmpOpen);
+  }
+  function render() {
+    document.querySelectorAll('#pbAreas button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+    document.querySelectorAll('#pbTypes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
+    const list = visible();
+    grid.innerHTML = list.map(cardHTML).join('');
+    grid.querySelectorAll('.pb-card').forEach(card => bindSwipe(card, () => skipItem(card.dataset.id)));
+    $('#pbEmpty').hidden = list.length > 0;
+    if (!list.length) $('#pbEmpty').textContent = items.length ? '조건에 맞는 항목이 없습니다. 분야를 바꾸거나 검색어를 지워 보세요.' : '목록을 불러오지 못했습니다. 새로고침해 주세요.';
+    const filtering = area !== '전체' || type !== 'all' || !!q.trim();
+    $('#pbCount').textContent = filtering ? `${list.length}개 · 전체 ${items.length}개` : `${list.length}개`;
+    updateTray();
+  }
+
+  /* ── 담기 · 건너뛰기 ─────────────── */
+  function paintPick(id) {
+    const on = picked.indexOf(id) > -1;
+    document.querySelectorAll(`.pb-card[data-id="${CSS.escape(id)}"]`).forEach(c => {
+      c.classList.toggle('picked', on);
+      const b = c.querySelector('[data-pb-pick]');
+      if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '담음 ✓' : '담기'; }
+    });
+    updateTray();
+  }
+  function togglePick(id) {
+    const i = picked.indexOf(id);
+    if (i > -1) picked.splice(i, 1); else picked.push(id);
+    saveArr(); pushFlags(); paintPick(id);
+    if (cmpOpen) openCmp();
+  }
+  function skipItem(id) {
+    const it = items.find(x => x.id === id);
+    if (skipped.indexOf(id) < 0) skipped.push(id);
+    const pi = picked.indexOf(id); if (pi > -1) picked.splice(pi, 1);
+    saveArr(); pushFlags(); render();
+    ihToast(`건너뛰었습니다${it ? ' — ' + it.title : ''}`.slice(0, 64), { label: '실행취소', ms: 6000, run: () => {
+      skipped = skipped.filter(x => x !== id); saveArr(); pushFlags(); render(); ihToast('되돌렸습니다.');
+    } });
+  }
+
+  /* 카드를 왼쪽으로 밀면 건너뛰기 */
+  function bindSwipe(card, onSwipeLeft) {
+    let sx = 0, sy = 0, dx = 0, pid = null, watching = false, active = false;
+    card.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest('button, a, input, textarea, select')) return;
+      if (document.querySelector('.detail.open, .drawer.open')) return;
+      sx = e.clientX; sy = e.clientY; dx = 0; pid = e.pointerId;
+      watching = true; active = false;
+    });
+    card.addEventListener('dragstart', e => { if (watching || active) e.preventDefault(); });
+    card.addEventListener('pointermove', e => {
+      if (!watching) return;
+      dx = e.clientX - sx; const dy = e.clientY - sy;
+      if (!active) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        if (Math.abs(dx) <= Math.abs(dy) || dx >= 0) { watching = false; return; }
+        active = true; card.classList.add('swiping');
+        try { card.setPointerCapture(pid); } catch {}
+      }
+      card.style.transform = `translateX(${Math.min(0, dx)}px)`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const end = () => {
+      if (!watching) return; watching = false;
+      if (!active) return; active = false;
+      const width = card.offsetWidth || 320;
+      const passed = -dx > Math.min(88, width * 0.28);
+      card.classList.remove('swiping');
+      if (passed) {
+        card.classList.add('swipe-out');
+        card.style.transform = 'translateX(-108%)'; card.style.opacity = '0';
+        setTimeout(onSwipeLeft, 170);
+      } else {
+        card.style.transition = 'transform .16s cubic-bezier(.2,0,0,1)';
+        card.style.transform = '';
+        setTimeout(() => { card.style.transition = ''; }, 180);
+      }
+    };
+    card.addEventListener('pointerup', end);
+    card.addEventListener('pointercancel', end);
+  }
+
+  /* ── 나란히 비교 ───────────────────── */
+  function openCmp() {
+    const list = picked.map(id => items.find(it => it.id === id)).filter(Boolean).slice(0, 3);
+    if (!list.length) { closeCmp(); return; }
+    const rows = [
+      ['썸네일', it => `<img class="pb-cmp-img" src="${esc(it.thumb || '')}" alt="">`],
+      ['항목', it => `<b>${esc(it.title)}</b>`],
+      ['출처', it => esc(it.source)],
+      ['지표', it => {
+        if (it.type === 'github') return '★ ' + fmt(it.stars);
+        if (typeof it.likes === 'number') return '♥ ' + fmt(it.likes) + ' · ↻ ' + fmt(it.replies || 0);
+        return esc(it.date || '-');
+      }],
+      ['라이선스', it => it.type === 'github' ? esc(it.license || '미확인') : '해당 없음'],
+      ['최근 날짜', it => esc(it.date || '미표기')],
+      ['적용 분야', it => (it.area || []).map(esc).join(' · ')],
+      ['활용 방법', it => esc(it.apply)],
+      ['', it => `<button class="btn pb-unpick" type="button" data-unpick="${esc(it.id)}">빼기</button>`]
+    ];
+    const table = `<table class="pb-cmp"><tbody>${rows.map(([k, fn]) =>
+      `<tr><td class="k">${k}</td>${list.map(it => `<td class="v">${fn(it)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#pbCmpMeta').innerHTML = `<span>담은 ${picked.length}개 중 ${list.length}개 비교 · 최대 3개</span>`;
+    $('#pbCmpBody').innerHTML = `<div class="pb-cmp-head"><h3>나란히 비교</h3><p>담은 항목 중 앞의 3개입니다. 별 수보다 라이선스와 최근 날짜를 먼저 봅니다.</p></div>`
+      + `<div class="pb-cmp-wrap">${table}</div>`
+      + `<p class="pb-cmp-note">담은 항목과 건너뛴 항목은 이 브라우저와 폰·PC에 함께 저장됩니다. 표는 옆으로 밀어 더 볼 수 있습니다.</p>`;
+    $('#pbCmp').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    cmpOpen = true;
+    updateTray();
+  }
+  function closeCmp() {
+    $('#pbCmp').classList.remove('open');
+    document.body.style.overflow = '';
+    cmpOpen = false;
+    updateTray();
+  }
+  document.addEventListener('keydown', e => {
+    if (!cmpOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeCmp(); return; }
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (['j','k','ArrowDown','ArrowUp','s','m','l','b','Enter','/'].includes(k)) e.stopImmediatePropagation();
+  }, true);
+
+  /* ── 이벤트 ─────────────────────────── */
+  $('#pbAreas').addEventListener('click', e => { const b = e.target.closest('button[data-area]'); if (!b) return; area = b.dataset.area; render(); });
+  $('#pbTypes').addEventListener('click', e => { const b = e.target.closest('button[data-type]'); if (!b) return; type = b.dataset.type; render(); });
+  $('#pbSort').addEventListener('change', e => { sort = e.target.value; render(); });
+  let qTimer = 0;
+  $('#pbQ').addEventListener('input', e => { clearTimeout(qTimer); const v = e.target.value; qTimer = setTimeout(() => { q = v; render(); }, 120); });
+  grid.addEventListener('click', e => {
+    const pick = e.target.closest('[data-pb-pick]'); if (pick) { togglePick(pick.dataset.pbPick); return; }
+    const skip = e.target.closest('[data-pb-skip]'); if (skip) { skipItem(skip.dataset.pbSkip); return; }
+  });
+  $('#pbTrayClear').addEventListener('click', () => { picked = []; saveArr(); pushFlags(); render(); });
+  $('#pbTrayCmp').addEventListener('click', openCmp);
+  $('#pbCmp').addEventListener('click', e => {
+    if (e.target.closest('[data-pbclose]')) { closeCmp(); return; }
+    const un = e.target.closest('[data-unpick]'); if (un) togglePick(un.dataset.unpick);
+  });
+  $('#pbRefresh').addEventListener('click', () => {
+    const text = "[AI 활용법 · GitHub 추천 새로 수집] insight-hub 하단 AI 활용법 목록을 오늘 기준으로 다시 모아 반영해 줘.\\n"
+      + "대상: X·스레드·블로그의 AI 활용 팁, GitHub 인기 저장소(별 수·최근 푸시·라이선스 실제 조회).\\n"
+      + "형식: data/playbook.json에 기존 항목은 유지하고 새 항목만 추가. 각 항목에 제목·요약·활용 방법·적용 분야·원문 URL·확인 날짜를 담고, SNS는 좋아요·답글 수를 함께 기록하고, 썸네일은 assets/thumbs/pb-<id>.webp로 만들어 연결해 줘.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => ihToast('요청 문구를 복사했습니다. 피클 채팅에 붙여넣으세요.'))
+        .catch(() => ihToast('복사하지 못했습니다. 다시 눌러 주세요.'));
+    } else ihToast('이 브라우저에서는 자동 복사가 안 됩니다.');
+  });
+
+  async function load() {
+    try {
+      const res = await fetch('data/playbook.json?v=2026-12-19', { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      items = Array.isArray(data.items) ? data.items : [];
+      areas = Array.isArray(data.areas) && data.areas.length ? data.areas : [];
+      intro = data.intro || '';
+      const gh = items.filter(i => i.type === 'github').length;
+      const sb = items.length - gh;
+      $('#pbMeta').textContent = [items.length ? `GitHub ${gh} · SNS·블로그 ${sb}` : '', data.checked ? `${data.checked} 확인` : ''].filter(Boolean).join(' · ');
+      if (intro && $('#pbSub').firstChild) $('#pbSub').firstChild.textContent = intro + ' ';
+      renderAreas(); renderTypes(); render();
+    } catch (err) {
+      grid.innerHTML = '';
+      $('#pbEmpty').hidden = false;
+      $('#pbEmpty').textContent = 'AI 활용법 목록을 불러오지 못했습니다. 새로고침해 주세요.';
+    }
+    if (location.hash === '#aiplaybook') {
+      const sec = $('#aiplaybook');
+      const go = () => { if (sec) sec.scrollIntoView({ block: 'start' }); };
+      go(); setTimeout(go, 600); setTimeout(go, 1500);
+    }
+  }
+  load();
+  initSync();
 })();
 </script>
 </body>
