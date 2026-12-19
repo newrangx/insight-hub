@@ -4,16 +4,21 @@
 GitHub Pages 정적 사이트 (HTML 1장 + `insights.json`), 서버·로그인·PIN 없음.
 
 - 라이브: <https://newrangx.github.io/insight-hub/>
-- 데이터: `insights.json` (주제 컬렉션 · 카드 22건), `benchmarks.json` (벤치마킹 인사이트 20건), `data/playbook.json` (AI 활용법 & GitHub 추천 33건)
+- 데이터: `insights.json` (주제 컬렉션 · 카드 22건), `benchmarks.json` (벤치마킹 인사이트 20건), `data/playbook.json` (쉬운 AI 활용 팁 14건)
 
 ## 2026-12-19 변경
-- **AI 활용법 & GitHub 추천 하단 통합** — 별도 사이트 `ai-playbook-hub`(뮤즈 안)의 내용을 페이지 맨 아래 `#aiplaybook` 섹션으로 합침. 옛 URL(`ai-playbook-hub`)은 이 앵커로 리다이렉트.
-  - 분야 칩(글반장·뉴랑마켓·외주·디자인·구직·포트폴리오·일상 자동화·업무 시스템) + 유형(전체/SNS/블로그/GitHub) + 검색 + 정렬(기본·별 수·최근 날짜).
-  - 카드마다 **담기 · 건너뛰기**(왼쪽 스와이프, 6초 실행취소) → `나란히 비교`(최대 3개, 썸네일·출처·지표·라이선스·최근 날짜·적용 분야·활용 방법).
+- **상단 인사이트 · 벤치마킹 · 쉬운 AI 활용 팁 카드 전체에 실제 썸네일** — 인사이트 22 · 벤치마킹 20 · 활용 팁 14장, 깨지는 이미지 0건(PC·모바일 확인).
+  - 상단 인사이트 18건: 원문 페이지 `og:image`·유튜브 썸네일을 내려받아 16:9(800×450) WebP로 잘라 로컬 저장(`assets/thumbs/ins-*.webp`). 외부 이미지가 작은 로고뿐이던 2건(`illustrator-ai`·`deep-research-canvas`)은 `gen_thumbs.py`로 그림.
+  - 벤치마킹 인사이트 20건: 로컬 썸네일(`assets/thumbs/bm-01~20.webp`) 추가. 카드 그리드를 PC 3열(≤1100px 2열, ≤760px 1열)로 통일.
+  - 다시 받기 `python3 scripts/fetch_ins_thumbs.py` · 다시 그리기 `python3 scripts/gen_thumbs.py` (Pretendard가 `/workspace/.fonts`에 있어야 함 — `THUMB_FONT_DIR`로 변경 가능).
+- **`AI 활용법 & GitHub 추천` → `쉬운 AI 활용 팁`으로 개편** — `#aiplaybook` 섹션을 개발 지식 없이 바로 쓸 수 있는 팁 14건(SNS 4 · 블로그 10)으로 정리.
+  - 코딩·명령어·서버·개발자용 GitHub 저장소 19건과 GitHub 전용 UI(유형 필터 GitHub · 별 수 정렬 · 라이선스 행)를 뺐다.
+  - 제목·요약·활용 방법을 초보자도 이해하기 쉬운 말로 다시 쓰고, 출처 표시에서 개인 핸들(`@…`)은 뺐다. 분야 칩은 글반장·뉴랑마켓·외주·디자인·일상 자동화·업무 시스템 5개.
+- **하단 통합** — 별도 사이트 `ai-playbook-hub`(뮤즈 안)의 내용을 페이지 맨 아래 `#aiplaybook` 섹션으로 합침. 옛 URL(`ai-playbook-hub`)은 이 앵커로 리다이렉트.
+  - 분야 칩 + 유형(전체/SNS/블로그) + 검색 + 정렬(기본·좋아요 많은 순·최근 날짜).
+  - 카드마다 **담기 · 건너뛰기**(왼쪽 스와이프, 6초 실행취소) → `나란히 비교`(최대 3개, 썸네일·출처·지표·최근 날짜·적용 분야·활용 방법).
   - 담기·건너뛰기는 `dsync.js`(`insight` 앱 `playbook` 키)로 폰·PC 동기화. `새 글 수집 요청` 버튼은 피클용 요청 문구를 복사.
-- **썸네일 추가** — 썸네일이 없던 인사이트 카드 4건(`gems-to-skills` · `brandvoice` · `publy-annual-review` · `speckit` — 404였던 X 카드 포함)과 `AI 활용법 & GitHub 추천` 33건에 800×450 WebP 썸네일(`assets/thumbs/`, 합계 약 330KB)을 넣음.
-  - 외부 AI 이미지 없이 도형·글자만 그리는 담백한 에디토리얼/다이어그램 톤. 항목마다 다른 모티프, 분야별 저채도 강조색.
-  - 다시 만들기: `python3 scripts/gen_thumbs.py` (Pretendard가 `/workspace/.fonts`에 있어야 함 — `THUMB_FONT_DIR`로 바꿀 수 있음).
+- **앞선 썸네일 작업** — 썸네일이 없던 인사이트 카드 4건(`gems-to-skills` · `brandvoice` · `publy-annual-review` · `speckit`)에 800×450 WebP 썸네일을 넣음. 12-19 개편으로 GitHub 19건 썸네일(`pb-gh-*`)은 제거.
 
 ## 2026-12-18 변경
 - **SNS 화제 글 섹션 제거** — 실제 화제·반응(조회수·좋아요)을 검증할 수 없어 화면에서 내렸습니다. 기존 7건은 `data/parked-sns-2026-12-18.json`에 보존.
@@ -79,7 +84,7 @@ SNS AI 벤치마킹 20선(별도 사이트 `projects/sns-ai-benchmark-board`)을
 2. 저장소까지 반영하려면 **insights.json 내려받기** → 이 폴더의 `insights.json`과 교체 → 커밋·푸시
 
 같은 화면에서 **주제 컬렉션**도 고칠 수 있습니다. 새 주제를 만들면 카드 편집에서 골라 담습니다.
-썸네일은 카드 데이터의 `image` 필드에 원문 페이지 `og:image`(또는 유튜브 썸네일) 실존 URL을 넣으면 표시되고, 로드에 실패하면 이미지 영역만 조용히 사라집니다.
+썸네일은 카드 데이터의 `image` 필드에 `assets/thumbs/…webp` 경로를 넣으면 표시됩니다(상단 인사이트 22건 모두 로컬 WebP, 외부 URL 없음). 로드에 실패하면 이미지 영역만 조용히 사라집니다.
 
 Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 링크를 붙여넣어 직접 추가하세요.
 
@@ -88,8 +93,8 @@ Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니�
 - `index.html` — 화면 전체 (스타일·스크립트 포함, 외부 의존은 Pretendard CDN 하나)
 - `insights.json` — 주제 컬렉션 · 카드 데이터 (22건)
 - `benchmarks.json` — 벤치마킹 인사이트 20건
-- `data/playbook.json` — AI 활용법 & GitHub 추천 33건 (SNS·블로그 14 · GitHub 19)
-- `assets/thumbs/` — 카드 썸네일 WebP 37장 (`ins-*` 4장, `pb-*` 33장), `scripts/gen_thumbs.py`로 생성
+- `data/playbook.json` — 쉬운 AI 활용 팁 14건 (SNS 4 · 블로그 10)
+- `assets/thumbs/` — 카드 썸네일 WebP 56장 (`ins-*` 22 · `bm-*` 20 · `pb-*` 14). 상단 인사이트 대부분은 `scripts/fetch_ins_thumbs.py`로 원문 이미지에서 내려받고, 나머지는 `scripts/gen_thumbs.py`로 그린다
 - `data/parked-insights-2026-12-11.json` — 2026-12-11 엄선 정비로 화면에서 뺀 카드 20건 보존본(관리자 모드 import로 되살릴 수 있음)
 - `data/parked-sns-2026-12-18.json` — 2026-12-18 화면에서 내린 SNS 화제 글 7건 보존본
 - `preview/` — 라이트·다크·상세·모바일 스크린샷, v3·v4·v5·v6 화면(`v3_`, `v4_`, `v5_`, `v6_`)

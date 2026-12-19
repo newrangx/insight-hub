@@ -560,11 +560,12 @@ blockquote{
 .bm-count{font-size:12.5px;color:var(--mute);font-weight:600}
 .bm-sub{margin:8px 0 16px;font-size:14px;line-height:1.7;color:var(--sub);max-width:80ch}
 .bm-areas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.bm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.bm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .bm-card{
   display:flex;flex-direction:column;gap:10px;padding:17px 18px 15px;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
 }
+.bm-card .thumb{margin:-17px -18px 4px}
 .bm-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bm-no{font-size:11.5px;font-weight:800;color:var(--mute);min-width:17px;font-variant-numeric:tabular-nums}
 .bm-tool{
@@ -592,16 +593,18 @@ blockquote{
 .bm-link{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none}
 .bm-link:hover{text-decoration:underline}
 .bm-msg{grid-column:1/-1;padding:26px 4px;font-size:13.5px;color:var(--mute);text-align:center}
-@media (max-width:1000px){ .bm-grid{grid-template-columns:1fr} }
+@media (max-width:1100px){ .bm-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px){
   .bmwrap{margin-top:36px;padding-top:18px}
   .bm-head h2{font-size:18px}
   .bm-sub{font-size:13.5px;line-height:1.65}
+  .bm-grid{grid-template-columns:1fr;gap:12px}
   .bm-card{padding:15px 15px 13px}
+  .bm-card .thumb{margin:-15px -15px 4px}
   .bm-title{font-size:15.5px}
   .bm-block p{font-size:13.5px}
 }
-/* ── AI 활용법 & GitHub 추천 (하단 통합) ─── */
+/* ── 쉬운 AI 활용 팁 (하단 통합) ─── */
 .pbwrap{margin-top:46px;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:74px}
 .pb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .pb-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.024em}
@@ -634,7 +637,6 @@ blockquote{
 .pb-card.swipe-out{opacity:0;transform:translateX(-16%) scale(.98);transition:opacity .18s ease,transform .18s ease}
 .pb-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);font-weight:600;min-height:22px}
 .pb-type{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--accent-weak);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:-.01em}
-.pb-type[data-t="github"]{background:var(--alt);color:var(--sub);border:1px solid var(--line)}
 .pb-src{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
 .pb-date{color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
 .pb-metric{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
@@ -810,10 +812,10 @@ blockquote{
     <div class="bm-grid" id="bmGrid"></div>
   </section>
 
-  <!-- ── AI 활용법 & GitHub 추천 (하단 통합) ── -->
-  <section class="pbwrap" id="aiplaybook" aria-label="AI 활용법 &amp; GitHub 추천">
+  <!-- ── 쉬운 AI 활용 팁 (하단 통합) ── -->
+  <section class="pbwrap" id="aiplaybook" aria-label="쉬운 AI 활용 팁">
     <div class="pb-head">
-      <h2>AI 활용법 &amp; GitHub 추천</h2>
+      <h2>쉬운 AI 활용 팁</h2>
       <span class="pb-count num" id="pbCount"></span>
       <span class="sp"></span>
       <button class="btn sm pb-refresh" id="pbRefresh" type="button">새 글 수집 요청</button>
@@ -825,18 +827,18 @@ blockquote{
         <div class="seg" id="pbTypes" role="group" aria-label="유형"></div>
         <div class="pb-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <input id="pbQ" type="search" placeholder="이 목록에서 검색" aria-label="AI 활용법 검색">
+          <input id="pbQ" type="search" placeholder="이 목록에서 검색" aria-label="쉬운 AI 활용 팁 검색">
         </div>
         <select class="pb-select" id="pbSort" aria-label="정렬">
           <option value="default">기본</option>
-          <option value="stars">별 수 높은 순</option>
+          <option value="likes">좋아요 많은 순</option>
           <option value="date">최근 날짜 순</option>
         </select>
       </div>
     </div>
     <div class="pb-grid" id="pbGrid"></div>
     <p class="pb-empty" id="pbEmpty" hidden></p>
-    <p class="pb-note">SNS·블로그는 원문을 확인한 요약이고, GitHub는 별 수·최근 푸시·라이선스를 직접 조회한 값입니다. 카드를 왼쪽으로 밀면 건너뛰기, <b>담기</b>를 누른 항목은 아래에서 나란히 비교합니다. 담기·건너뛰기는 폰·PC에 함께 저장됩니다.</p>
+    <p class="pb-note">SNS·블로그 원문을 확인해 초보자도 이해하기 쉬운 말로 정리했습니다. 코딩·설치가 필요한 개발자용 도구는 뺐습니다. 카드를 왼쪽으로 밀면 건너뛰기, <b>담기</b>를 누른 항목은 아래에서 나란히 비교합니다. 담기·건너뛰기는 폰·PC에 함께 저장됩니다.</p>
   </section>
 
   <footer>
@@ -845,7 +847,7 @@ blockquote{
     <div>상세·관리자 패널은 오른쪽으로 밀어 닫을 수 있습니다. 상세에서 <b>관심 없음</b>을 누르면 6초 안에 <b>실행취소</b>, ‘관심 없음’에서 언제든 되살릴 수 있습니다. 기본 화면은 ‘안 읽은 글’이고 읽으면 목록에서 바로 사라지며, 읽은 글은 ‘읽은 글’에서 다시 볼 수 있습니다.</div>
     <div>카드나 벤치마킹 항목을 <b>왼쪽으로 밀면</b> 관심 없음·숨김 처리되고 <b>실행취소</b> 토스트가 뜹니다.</div>
     <div>Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 관리자 모드(<kbd>A</kbd>)에서 링크를 붙여넣으면 바로 카드가 됩니다.</div>
-    <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라 실무 적용과 실행 팁으로 정리한 목록이고, <b>AI 활용법 &amp; GitHub 추천</b>은 SNS·블로그 14건과 GitHub 19건을 담아 나란히 비교하는 목록입니다.</div>
+    <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라 실무 적용과 실행 팁으로 정리한 목록이고, <b>쉬운 AI 활용 팁</b>은 개발 지식 없이 바로 쓸 수 있는 팁 14건을 SNS·블로그에서 골라 담아 나란히 비교하는 목록입니다.</div>
     <div>마지막 업데이트 <span class="num" id="footUpdated">—</span></div>
   </footer>
 </main>
@@ -912,8 +914,8 @@ blockquote{
   </div>
 </div>
 
-<!-- ── AI 활용법 나란히 비교 ── -->
-<div class="detail" id="pbCmp" role="dialog" aria-modal="true" aria-label="AI 활용법 나란히 비교">
+<!-- ── 쉬운 AI 활용 팁 나란히 비교 ── -->
+<div class="detail" id="pbCmp" role="dialog" aria-modal="true" aria-label="쉬운 AI 활용 팁 나란히 비교">
   <div class="detail-bg" data-pbclose></div>
   <div class="detail-panel pb-cmp-panel" id="pbCmpPanel">
     <span class="swipe-bar"></span>
@@ -1161,7 +1163,7 @@ blockquote{
   function initSync() {
     if (!window.DSync) return;
     sync = DSync.open(SYNC_APP);
-    window.__ihSync = sync;   /* 하단 AI 활용법 섹션도 같은 연결로 담기·건너뛰기를 동기화한다 */
+    window.__ihSync = sync;   /* 하단 쉬운 AI 활용 팁 섹션도 같은 연결로 담기·건너뛰기를 동기화한다 */
     window.dispatchEvent(new Event('ih-sync-ready'));
     sync.on((key, value) => { if (key === 'flags') applyRemoteFlags(value); });
     sync.start().then((ok) => {
@@ -2543,6 +2545,7 @@ blockquote{
       ? `<a class="bm-link" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkLabel || '열기')} ↗</a>`
       : '';
     return `<article class="bm-card" data-area="${esc(it.area)}" data-id="${esc(it.id)}">
+      ${it.thumb ? `<div class="thumb"><img src="${esc(it.thumb)}" alt="" loading="lazy" decoding="async"></div>` : ''}
       <div class="bm-top">
         <span class="bm-no num">${String(it.no || 0).padStart(2, '0')}</span>
         ${tools}
@@ -2667,7 +2670,7 @@ blockquote{
 
   (async function load() {
     try {
-      const res = await fetch('benchmarks.json?v=2026-12-18', { cache: 'no-store' });
+      const res = await fetch('benchmarks.json?v=2026-12-19', { cache: 'no-store' });
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       items = Array.isArray(data.items) ? data.items : [];
@@ -2686,7 +2689,7 @@ blockquote{
 })();
 </script>
 <script>
-/* AI 활용법 & GitHub 추천 — data/playbook.json (하단 통합 섹션) */
+/* 쉬운 AI 활용 팁 — data/playbook.json (하단 통합 섹션) */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -2695,7 +2698,8 @@ blockquote{
   if (!grid) return;
 
   const LS = { picked: 'ih.pbPicked', skipped: 'ih.pbSkipped', flags: 'ih.pbFlags' };
-  const TYPE_ORDER = [ ['all', '전체'], ['sns', 'SNS'], ['blog', '블로그'], ['github', 'GitHub'] ];
+  const TYPE_ORDER = [ ['all', '전체'], ['sns', 'SNS'], ['blog', '블로그'] ];
+  const TYPE_LABEL = { all: '전체', sns: 'SNS', blog: '블로그' };
 
   let items = [], areas = [], intro = '';
   let area = '전체', type = 'all', sort = 'default', q = '';
@@ -2750,13 +2754,11 @@ blockquote{
     return { name: p.length > 1 ? p.slice(1).join(' · ') : (it.source || '') };
   }
   function typeBadge(it) {
-    if (it.type === 'github') return 'GitHub';
     if (it.type === 'sns') return /x\.com/.test(it.url || '') ? 'X' : 'SNS';
     return '블로그';
   }
   function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
   function metric(it) {
-    if (it.type === 'github') return it.stars ? '★ ' + fmt(it.stars) : '';
     if (typeof it.likes === 'number') return '♥ ' + fmt(it.likes) + (typeof it.replies === 'number' ? ' · ↻ ' + fmt(it.replies) : '');
     return '';
   }
@@ -2808,12 +2810,12 @@ blockquote{
       if (area !== '전체' && (it.area || []).indexOf(area) < 0) return false;
       if (type !== 'all' && it.type !== type) return false;
       if (needle) {
-        const hay = [it.title, it.summary, it.apply, it.source, (it.area || []).join(' '), it.license || ''].join(' ').toLowerCase();
+        const hay = [it.title, it.summary, it.apply, it.source, (it.area || []).join(' ')].join(' ').toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
     });
-    if (sort === 'stars') list = list.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    if (sort === 'likes') list = list.slice().sort((a, b) => (b.likes || 0) - (a.likes || 0));
     if (sort === 'date') list = list.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     return list;
   }
@@ -2912,11 +2914,9 @@ blockquote{
       ['항목', it => `<b>${esc(it.title)}</b>`],
       ['출처', it => esc(it.source)],
       ['지표', it => {
-        if (it.type === 'github') return '★ ' + fmt(it.stars);
         if (typeof it.likes === 'number') return '♥ ' + fmt(it.likes) + ' · ↻ ' + fmt(it.replies || 0);
         return esc(it.date || '-');
       }],
-      ['라이선스', it => it.type === 'github' ? esc(it.license || '미확인') : '해당 없음'],
       ['최근 날짜', it => esc(it.date || '미표기')],
       ['적용 분야', it => (it.area || []).map(esc).join(' · ')],
       ['활용 방법', it => esc(it.apply)],
@@ -2925,7 +2925,7 @@ blockquote{
     const table = `<table class="pb-cmp"><tbody>${rows.map(([k, fn]) =>
       `<tr><td class="k">${k}</td>${list.map(it => `<td class="v">${fn(it)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     $('#pbCmpMeta').innerHTML = `<span>담은 ${picked.length}개 중 ${list.length}개 비교 · 최대 3개</span>`;
-    $('#pbCmpBody').innerHTML = `<div class="pb-cmp-head"><h3>나란히 비교</h3><p>담은 항목 중 앞의 3개입니다. 별 수보다 라이선스와 최근 날짜를 먼저 봅니다.</p></div>`
+    $('#pbCmpBody').innerHTML = `<div class="pb-cmp-head"><h3>나란히 비교</h3><p>담은 항목 중 앞의 3개입니다. 좋아요·답글 수와 최근 날짜를 함께 봅니다.</p></div>`
       + `<div class="pb-cmp-wrap">${table}</div>`
       + `<p class="pb-cmp-note">담은 항목과 건너뛴 항목은 이 브라우저와 폰·PC에 함께 저장됩니다. 표는 옆으로 밀어 더 볼 수 있습니다.</p>`;
     $('#pbCmp').classList.add('open');
@@ -2963,9 +2963,10 @@ blockquote{
     const un = e.target.closest('[data-unpick]'); if (un) togglePick(un.dataset.unpick);
   });
   $('#pbRefresh').addEventListener('click', () => {
-    const text = "[AI 활용법 · GitHub 추천 새로 수집] insight-hub 하단 AI 활용법 목록을 오늘 기준으로 다시 모아 반영해 줘.\\n"
-      + "대상: X·스레드·블로그의 AI 활용 팁, GitHub 인기 저장소(별 수·최근 푸시·라이선스 실제 조회).\\n"
-      + "형식: data/playbook.json에 기존 항목은 유지하고 새 항목만 추가. 각 항목에 제목·요약·활용 방법·적용 분야·원문 URL·확인 날짜를 담고, SNS는 좋아요·답글 수를 함께 기록하고, 썸네일은 assets/thumbs/pb-<id>.webp로 만들어 연결해 줘.";
+    const text = "[쉬운 AI 활용 팁 새로 수집] insight-hub 하단 '쉬운 AI 활용 팁' 목록을 오늘 기준으로 다시 모아 반영해 줘.\\n"
+      + "대상: SNS·블로그에서 소개하는 초보자용 AI 활용 팁, 피클이 대신 처리해 줄 수 있는 간단한 활용법.\\n"
+      + "제외: 코딩·설치·서버·명령어가 필요한 개발자용 도구와 GitHub 저장소.\\n"
+      + "형식: data/playbook.json에 기존 항목은 유지하고 새 항목만 추가. 각 항목에 쉬운 말의 제목·요약·활용 방법·적용 분야·원문 URL·확인 날짜를 담고, SNS는 좋아요·답글 수를 함께 기록하고, 썸네일은 assets/thumbs/pb-<id>.webp로 만들어 연결해 줘.";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => ihToast('요청 문구를 복사했습니다. 피클 채팅에 붙여넣으세요.'))
         .catch(() => ihToast('복사하지 못했습니다. 다시 눌러 주세요.'));
@@ -2974,21 +2975,21 @@ blockquote{
 
   async function load() {
     try {
-      const res = await fetch('data/playbook.json?v=2026-12-19', { cache: 'no-store' });
+      const res = await fetch('data/playbook.json?v=2026-12-19-2', { cache: 'no-store' });
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       items = Array.isArray(data.items) ? data.items : [];
       areas = Array.isArray(data.areas) && data.areas.length ? data.areas : [];
       intro = data.intro || '';
-      const gh = items.filter(i => i.type === 'github').length;
-      const sb = items.length - gh;
-      $('#pbMeta').textContent = [items.length ? `GitHub ${gh} · SNS·블로그 ${sb}` : '', data.checked ? `${data.checked} 확인` : ''].filter(Boolean).join(' · ');
+      const sns = items.filter(i => i.type === 'sns').length;
+      const blog = items.filter(i => i.type === 'blog').length;
+      $('#pbMeta').textContent = [items.length ? `${items.length}개 팁 · SNS ${sns} · 블로그 ${blog}` : '', data.checked ? `원문 확인 ${data.checked}` : ''].filter(Boolean).join(' · ');
       if (intro && $('#pbSub').firstChild) $('#pbSub').firstChild.textContent = intro + ' ';
       renderAreas(); renderTypes(); render();
     } catch (err) {
       grid.innerHTML = '';
       $('#pbEmpty').hidden = false;
-      $('#pbEmpty').textContent = 'AI 활용법 목록을 불러오지 못했습니다. 새로고침해 주세요.';
+      $('#pbEmpty').textContent = '쉬운 AI 활용 팁 목록을 불러오지 못했습니다. 새로고침해 주세요.';
     }
     if (location.hash === '#aiplaybook') {
       const sec = $('#aiplaybook');

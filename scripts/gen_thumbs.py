@@ -58,6 +58,7 @@ class C:
         self.soft = mix(BG, accent, .08)
         self.paper = CARD
         self.ox, self.oy = ox, oy
+        self.label = None   # render()가 모티프별 캡션을 넘겨준다 (없으면 기본 문구)
 
     def _p(self, x, y):
         return (self.ox + x, self.oy + y)
@@ -170,7 +171,7 @@ def m_voice(c):
         x += 36
     c.ln([(270, 250), (590, 250)], c.hair, 6)
     c.ring(284, 250, 10, fill=c.A)
-    c.txt(284, 560, 'brand voice', 'SemiBold', 30, MUTE, 'mm')
+    c.txt(284, 560, c.label or 'brand voice', 'SemiBold', 30, MUTE, 'mm')
 
 
 def m_deck(c):
@@ -252,7 +253,7 @@ def m_sources(c):
     c.rr(384, 348, 108, 36, 18, fill=c.tint, outline=c.A, width=6)
     c.dot(404, 366, 6, fill=c.A)
     c.ln([(424, 366), (470, 366)], c.A, 6)
-    c.txt(474, 466, '출처 600개', 'SemiBold', 28, MUTE, 'mm')
+    c.txt(474, 466, c.label or '출처 600개', 'SemiBold', 28, MUTE, 'mm')
 
 
 def m_swatch(c):
@@ -394,7 +395,7 @@ def m_vertical(c):
     for i in range(3):
         c.rr(448 + i * 16, 150 + i * 16, 128, 100, 16, fill=c.tint if i == 2 else c.paper, outline=c.A if i == 2 else c.hair, width=6)
     c.txt(528, 320, 'GIF', 'ExtraBold', 40, c.A, 'mm')
-    c.txt(318, 494, '5~10초 · 1:1 · 9:16', 'SemiBold', 27, MUTE, 'mm')
+    c.txt(318, 494, c.label or '5~10초 · 1:1 · 9:16', 'SemiBold', 27, MUTE, 'mm')
 
 
 def m_timecode(c):
@@ -559,7 +560,7 @@ def m_templates(c):
             c.ln([(x + 60, y + 40), (x + 136, y + 40)], c.A if hi else c.hair, 7)
             c.ln([(x + 22, y + 92), (x + 146, y + 92)], c.hair, 7)
             c.ln([(x + 22, y + 124), (x + 108, y + 124)], c.hair, 7)
-    c.txt(326, 534, '280+ templates', 'SemiBold', 27, MUTE, 'mm')
+    c.txt(326, 534, c.label or '280+ templates', 'SemiBold', 27, MUTE, 'mm')
 
 
 def m_rag(c):
@@ -710,6 +711,315 @@ def m_index_ai(c):
         c.ln([(262, y + 44), (590, y + 44)], c.hair, 5)
 
 
+# ── 벤치마킹 인사이트 · 새 모티프 ─────────────────────────────
+def m_three(c):
+    c.panel()
+    labs = ['결정', '담당', '기한']
+    for i, lab in enumerate(labs):
+        y = 110 + i * 126
+        c.rr(48, y, 556, 96, 22, fill=c.tint if i == 0 else c.paper, outline=c.A if i == 0 else c.ink, width=7)
+        c.ring(102, y + 48, 22, fill=c.A if i == 0 else None, outline=c.A if i == 0 else c.hair, width=6)
+        if i == 0:
+            c.ln([(92, y + 48), (100, y + 57), (114, y + 38)], BG, 7)
+        c.txt(146, y + 48, lab, 'ExtraBold', 30, c.A if i == 0 else c.ink, 'lm')
+        c.ln([(222, y + 48), (222 + [300, 240, 270][i], y + 48)], c.A if i == 0 else c.hair, 9)
+
+
+def m_timegrid(c):
+    c.panel()
+    x0, y0, cw, ch = 44, 86, 134, 82
+    for r in range(4):
+        for col in range(4):
+            x = x0 + col * cw
+            y = y0 + r * ch
+            hi = r == 0
+            c.rr(x, y, cw - 10, ch - 12, 14, fill=c.tint2 if hi else c.paper, outline=c.A if hi else c.hair, width=6)
+            wid = [76, 52, 52, 40][col] * (1.0 if hi else 0.72)
+            c.ln([(x + 20, y + (ch - 12) / 2), (x + 20 + wid, y + (ch - 12) / 2)], c.A if hi else c.hair, 7)
+    c.ring(112, 508, 40, fill=c.paper, outline=c.ink, width=8)
+    c.ln([(112, 508), (112, 482)], c.A, 8)
+    c.ln([(112, 508), (134, 520)], c.ink, 8)
+    c.dot(112, 508, 6, fill=c.ink)
+    c.txt(176, 508, '작업명 · 시작 · 종료 · 수정', 'SemiBold', 28, MUTE, 'lm')
+
+
+def m_calc(c):
+    c.panel()
+    c.rr(40, 92, 300, 392, 22, fill=c.paper, outline=c.ink, width=8)
+    c.rr(60, 112, 260, 54, 12, fill=c.tint2)
+    c.txt(80, 139, '견적서', 'ExtraBold', 26, c.ink, 'lm')
+    for i in range(4):
+        y = 204 + i * 50
+        c.ln([(68, y), (68 + [150, 118, 166, 96][i], y)], c.hair, 8)
+        c.ln([(250, y), (300, y)], c.ink if i == 0 else c.hair, 8)
+    c.rr(60, 410, 260, 56, 14, fill=c.tint, outline=c.A, width=6)
+    c.txt(80, 438, '₩ 2,400,000', 'ExtraBold', 28, c.A, 'lm')
+    c.arrow_r(356, 288, 400, c.ink, 8, 20)
+    c.rr(412, 196, 188, 184, 26, fill=c.paper, outline=c.ink, width=8)
+    c.ln([(438, 240), (574, 240)], c.ink, 9)
+    c.ln([(438, 278), (556, 278)], c.hair, 8)
+    c.ln([(438, 314), (574, 314)], c.hair, 8)
+    c.ln([(438, 346), (508, 346)], c.hair, 8)
+    c.spark(596, 158, 30, c.A)
+    c.spark(558, 126, 14, c.tint2)
+
+
+def m_grid4(c):
+    c.panel()
+    labs = ['문제', '제약', '한 일', '결과']
+    for i, lab in enumerate(labs):
+        x = 52 + (i % 2) * 276
+        y = 100 + (i // 2) * 236
+        hi = i == 3
+        c.rr(x, y, 252, 208, 22, fill=c.tint2 if hi else c.paper, outline=c.A if hi else c.ink, width=8)
+        c.txt(x + 24, y + 48, '0%d' % (i + 1), 'ExtraBold', 26, c.A, 'lm')
+        c.txt(x + 76, y + 48, lab, 'ExtraBold', 34, c.A if hi else c.ink, 'lm')
+        for k in range(3):
+            c.ln([(x + 26, y + 106 + k * 30), (x + 26 + [180, 140, 160][k], y + 106 + k * 30)], c.A if hi and k == 0 else c.hair, 7)
+
+
+def m_search(c):
+    c.panel()
+    c.rr(40, 88, 574, 96, 48, fill=c.paper, outline=c.ink, width=8)
+    c.ring(94, 136, 20, outline=c.A, width=7)
+    c.ln([(109, 151), (128, 170)], c.A, 8)
+    c.ln([(158, 136), (420, 136)], c.ink, 10)
+    c.rr(458, 112, 132, 48, 24, fill=c.A)
+    c.txt(524, 136, '검색', 'ExtraBold', 24, BG, 'mm')
+    chips = [('1위', '가방 정리함', 286, True), ('2위', '책상 수납함', 226, False),
+             ('3위', '미니 정리함', 200, False), ('4위', '데스크 정리', 180, False)]
+    for i, (rk, word, w, hi) in enumerate(chips):
+        y = 250 + i * 78
+        c.rr(40, y - 30, w, 62, 18, fill=c.tint if hi else c.paper, outline=c.A if hi else c.hair, width=6)
+        c.txt(72, y, rk, 'ExtraBold', 24, c.A, 'lm')
+        c.txt(132, y, word, 'SemiBold', 28, c.ink, 'lm')
+
+
+def m_detail6(c):
+    c.panel()
+    for i in range(6):
+        col, row = i % 3, i // 3
+        x = 52 + col * 190
+        y = 76 + row * 234
+        hi = i == 2
+        c.rr(x, y, 168, 214, 18, fill=c.tint if hi else c.paper, outline=c.A if hi else c.ink, width=7)
+        c.rr(x + 16, y + 18, 136, 92, 10, fill=c.A if hi else c.tint2)
+        c.txt(x + 16, y + 134, '0%d' % (i + 1), 'ExtraBold', 22, c.A, 'lm')
+        c.ln([(x + 16, y + 168), (x + 140, y + 168)], c.ink if hi else c.hair, 7)
+        c.ln([(x + 16, y + 192), (x + 100, y + 192)], c.hair, 6)
+
+
+def m_chat5(c):
+    c.panel()
+    labels = ['가격', '배송', '재고', '교환', '제작기간']
+    for i, lab in enumerate(labels):
+        y = 84 + i * 98
+        c.rr(44, y, 566, 72, 20, fill=c.paper, outline=c.A if i == 0 else c.ink, width=7)
+        c.rr(64, y + 16, 116, 40, 20, fill=c.A if i == 0 else c.tint2)
+        c.txt(122, y + 36, lab, 'ExtraBold', 20, BG if i == 0 else c.ink, 'mm')
+        c.ln([(204, y + 36), (204 + [270, 250, 282, 230, 258][i], y + 36)], c.A if i == 0 else c.hair, 7)
+
+
+def m_table4(c):
+    c.panel()
+    heads = ['주문일', '운송장', '상태', '할 일']
+    cw = [128, 150, 150, 150]
+    x0, y0, rh = 40, 96, 74
+    c.rr(x0, y0, sum(cw), 48, 12, fill=c.tint)
+    x = x0
+    for i, h in enumerate(heads):
+        c.txt(x + 20, y0 + 24, h, 'ExtraBold', 21, c.A, 'lm')
+        x += cw[i]
+    for r in range(4):
+        y = y0 + 48 + r * rh
+        x = x0
+        c.ln([(x0, y + rh), (x0 + sum(cw), y + rh)], c.hair, 4, cap=False)
+        for i in range(4):
+            if i == 2:
+                c.rr(x + 16, y + 18, 104, 38, 19, fill=c.A if r == 0 else c.tint2)
+                c.txt(x + 68, y + 37, ['제작중', '발송', '배송중', '완료'][r], 'Bold', 19, BG if r == 0 else c.ink, 'mm')
+            elif i == 3:
+                c.dot(x + 26, y + 39, 8, fill=c.A if r == 0 else c.hair)
+                c.ln([(x + 46, y + 39), (x + 46 + [86, 70, 80, 60][r], y + 39)], c.ink if r == 0 else c.hair, 7)
+            else:
+                c.ln([(x + 16, y + 39), (x + 16 + [82, 96, 60, 80][r], y + 39)], c.hair, 7)
+            x += cw[i]
+
+
+def _star(c, cx, cy, r, fill):
+    import math
+    pts = []
+    for k in range(10):
+        ang = -math.pi / 2 + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * 0.45
+        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    c.poly(pts, fill=fill)
+
+
+def m_rating(c):
+    c.panel()
+    c.rr(44, 92, 560, 424, 28, fill=c.paper, outline=c.ink, width=8)
+    c.txt(92, 214, '4.9', 'ExtraBold', 150, c.ink, 'lm')
+    for i in range(5):
+        _star(c, 390 + i * 44, 162, 20, c.A)
+    c.ln([(92, 312), (556, 312)], c.hair, 6)
+    c.rr(88, 350, 220, 96, 22, fill=c.tint, outline=c.A, width=6)
+    c.txt(198, 398, '리뷰 189', 'ExtraBold', 36, c.A, 'mm')
+    c.rr(336, 350, 220, 96, 22, fill=None, outline=c.hair, width=6)
+    c.txt(446, 398, '거래 210', 'ExtraBold', 36, c.ink, 'mm')
+
+
+def m_quote3(c):
+    c.panel()
+    for i in range(3):
+        y = 88 + i * 136
+        hi = i == 1
+        c.rr(40, y, 270, 112, 18, fill=c.tint if hi else c.paper, outline=c.A if hi else c.ink, width=7)
+        c.txt(78, y + 56, '“', 'Black', 76, c.A, 'mm')
+        c.ln([(118, y + 42), (280, y + 42)], c.A if hi else c.ink, 8)
+        c.ln([(118, y + 76), (236, y + 76)], c.hair, 7)
+    c.arrow_r(328, 292, 372, c.ink, 8, 20)
+    c.rr(390, 84, 222, 444, 20, fill=c.paper, outline=c.ink, width=8)
+    c.ln([(414, 130), (560, 130)], c.ink, 11)
+    c.ln([(414, 166), (532, 166)], c.hair, 7)
+    for i in range(5):
+        c.ln([(414, 222 + i * 34), (414 + [168, 148, 178, 138, 162][i], 222 + i * 34)], c.hair, 7)
+    c.rr(414, 430, 154, 46, 23, fill=c.tint, outline=c.A, width=6)
+    c.ln([(434, 453), (548, 453)], c.A, 7)
+
+
+def m_kanban3(c):
+    c.panel()
+    cols = ['후보', '검수', '게시']
+    for i, lab in enumerate(cols):
+        x = 40 + i * 196
+        hi = i == 2
+        c.rr(x, 84, 178, 48, 14, fill=c.A if hi else c.tint2)
+        c.txt(x + 89, 108, lab, 'ExtraBold', 24, BG if hi else c.ink, 'mm')
+        for r in range(3):
+            y = 152 + r * 130
+            fill = c.tint if (hi and r < 2) else c.paper
+            c.rr(x, y, 178, 108, 16, fill=fill, outline=c.A if hi and r < 2 else c.hair, width=6)
+            c.ln([(x + 20, y + 38), (x + 150, y + 38)], c.ink if hi and r == 0 else c.hair, 7)
+            c.ln([(x + 20, y + 68), (x + 112, y + 68)], c.hair, 6)
+
+
+def m_news(c):
+    c.panel()
+    for i in range(3):
+        y = 96 + i * 122
+        c.rr(40, y, 266, 96, 18, fill=c.tint if i == 1 else c.paper, outline=c.A if i == 1 else c.ink, width=7)
+        c.rr(60, y + 24, 48, 36, 8, fill=c.A if i == 1 else c.tint2)
+        c.ln([(60, y + 28), (84, y + 48), (108, y + 28)], BG if i == 1 else c.A, 5)
+        c.ln([(126, y + 36), (280, y + 36)], c.ink, 8)
+        c.ln([(126, y + 64), (232, y + 64)], c.hair, 6)
+    c.arrow_r(320, 296, 368, c.ink, 8, 20)
+    c.rr(384, 84, 228, 440, 20, fill=c.paper, outline=c.ink, width=8)
+    c.txt(408, 138, '노션 · 소재', 'ExtraBold', 26, c.A, 'lm')
+    c.ln([(408, 166), (588, 166)], c.hair, 5)
+    for i in range(4):
+        y = 214 + i * 70
+        c.dot(420, y, 8, fill=c.A if i == 0 else c.hair)
+        c.ln([(442, y), (442 + [120, 150, 98, 134][i], y)], c.ink if i == 0 else c.hair, 7)
+        c.ln([(442, y + 22), (442 + [86, 110, 70, 94][i], y + 22)], c.hair, 5)
+
+
+def m_score(c):
+    c.panel()
+    c.rr(40, 90, 566, 52, 12, fill=c.tint)
+    c.txt(64, 116, '공고', 'ExtraBold', 22, c.A, 'lm')
+    c.txt(300, 116, '점수', 'ExtraBold', 22, c.A, 'lm')
+    c.txt(570, 116, '판정', 'ExtraBold', 22, c.A, 'mm')
+    vals = [82, 68, 44, 30]
+    for r in range(4):
+        y = 168 + r * 96
+        c.ln([(40, y + 72), (606, y + 72)], c.hair, 4, cap=False)
+        c.ln([(64, y + 34), (64 + [190, 150, 210, 170][r], y + 34)], c.ink if r < 2 else c.hair, 8)
+        c.rr(300, y + 20, 190, 28, 14, fill=c.hair)
+        c.rr(300, y + 20, int(190 * vals[r] / 100), 28, 14, fill=c.A if r < 2 else c.hair)
+        if r < 2:
+            c.ring(570, y + 34, 22, fill=c.tint, outline=c.A, width=6)
+            c.ln([(560, y + 34), (568, y + 42), (582, y + 26)], c.A, 6)
+        else:
+            c.ring(570, y + 34, 22, outline=c.hair, width=6)
+            c.ln([(561, y + 25), (579, y + 43)], c.hair, 6)
+            c.ln([(579, y + 25), (561, y + 43)], c.hair, 6)
+    c.txt(64, 552, '조건 미달은 점수 대신 제외', 'SemiBold', 24, MUTE, 'lm')
+
+
+def m_result(c):
+    c.panel()
+    c.rr(40, 110, 286, 360, 22, fill=c.paper, outline=c.ink, width=8)
+    for i in range(5):
+        y = 172 + i * 50
+        c.ln([(70, y), (70 + [200, 156, 222, 146, 190][i], y)], c.hair if i else c.ink, 8)
+    c.arrow_r(342, 290, 398, c.ink, 8, 22)
+    c.rr(414, 130, 196, 340, 24, fill=c.tint, outline=c.A, width=8)
+    c.txt(512, 238, '결과', 'ExtraBold', 28, c.A, 'mm')
+    c.txt(512, 330, '32%', 'ExtraBold', 70, c.ink, 'mm')
+    c.ln([(456, 404), (568, 404)], c.hair, 6)
+    c.txt(512, 448, '숫자로 끝내기', 'SemiBold', 24, MUTE, 'mm')
+
+
+def m_qa(c):
+    c.panel()
+    for i in range(4):
+        y = 86 + i * 118
+        hi = i == 0
+        c.rr(46, y, 76, 76, 20, fill=c.A if hi else c.tint, outline=c.A if hi else c.hair, width=6)
+        c.txt(84, y + 38, 'Q', 'ExtraBold', 38, BG if hi else c.A, 'mm')
+        c.ln([(144, y + 24), (144 + [300, 250, 320, 210][i], y + 24)], c.ink if hi else c.hair, 9)
+        c.ln([(144, y + 56), (144 + [230, 300, 190, 260][i], y + 56)], c.A if hi else c.hair, 7)
+        if i < 3:
+            c.ln([(84, y + 98), (580, y + 98)], c.hair, 4, cap=False)
+
+
+def m_preflight(c):
+    c.panel()
+    c.rr(40, 96, 372, 306, 20, fill=c.paper, outline=c.ink, width=8)
+    pts = [(88, 330), (174, 186), (292, 300), (368, 170)]
+    c.ln(pts, c.A, 9)
+    for px, py in pts:
+        c.ring(px, py, 13, fill=BG, outline=c.A, width=6)
+    c.ring(500, 126, 46, fill=c.A, outline=c.A, width=8)
+    c.ln([(480, 126), (495, 142), (522, 110)], BG, 10)
+    c.rr(432, 396, 184, 150, 24, fill=c.tint, outline=c.A, width=7)
+    c.ln([(460, 436), (588, 436)], c.A, 8)
+    c.ln([(460, 472), (566, 472)], c.ink, 7)
+    c.ln([(460, 508), (588, 508)], c.ink, 7)
+    c.txt(40, 470, '인쇄 사전점검', 'ExtraBold', 30, c.ink, 'lm')
+    c.txt(40, 514, '대화로 확인하는 베타 기능', 'SemiBold', 24, MUTE, 'lm')
+
+
+def m_research(c):
+    c.panel()
+    c.rr(40, 108, 234, 332, 20, fill=c.paper, outline=c.ink, width=8)
+    c.ln([(66, 158), (214, 158)], c.ink, 10)
+    for i in range(5):
+        c.ln([(66, 208 + i * 38), (66 + [148, 118, 170, 128, 90][i], 208 + i * 38)], c.hair, 7)
+    c.ring(126, 410, 26, outline=c.A, width=8)
+    c.ln([(145, 429), (166, 450)], c.A, 8)
+    c.arrow_r(288, 280, 338, c.ink, 8, 20)
+    outs = [('인포그래픽', 72), ('퀴즈', 230), ('웹페이지', 388)]
+    for i, (lab, y) in enumerate(outs):
+        hi = i == 0
+        c.rr(354, y, 248, 142, 20, fill=c.tint if hi else c.paper, outline=c.A if hi else c.ink, width=7)
+        c.txt(378, y + 32, lab, 'ExtraBold', 24, c.A if hi else c.ink, 'lm')
+        if i == 0:
+            for k, h in enumerate([34, 58, 44]):
+                c.rr(392 + k * 38, y + 118 - h, 26, h, 6, fill=c.A if k == 1 else c.tint2)
+            c.ln([(378, y + 118), (578, y + 118)], c.hair, 5)
+        elif i == 1:
+            c.ring(414, y + 96, 22, fill=c.tint2, outline=c.A, width=6)
+            c.txt(414, y + 96, 'Q', 'ExtraBold', 24, c.A, 'mm')
+            c.ln([(448, y + 84), (570, y + 84)], c.ink, 8)
+            c.ln([(448, y + 112), (540, y + 112)], c.hair, 7)
+        else:
+            c.rr(378, y + 58, 128, 20, 6, fill=c.tint2)
+            c.ln([(378, y + 100), (566, y + 100)], c.hair, 7)
+            c.ln([(378, y + 122), (506, y + 122)], c.hair, 7)
+
+
 MOTIFS = {
     'gem': m_gem, 'voice': m_voice, 'deck': m_deck, 'spec': m_spec, 'slash': m_slash,
     'comic': m_comic, 'sources': m_sources, 'swatch': m_swatch, 'calendar': m_calendar,
@@ -720,55 +1030,60 @@ MOTIFS = {
     'nodes': m_nodes, 'templates': m_templates, 'rag': m_rag, 'terminal_gemini': m_terminal_gemini,
     'terminal_claude': m_terminal_claude, 'book': m_book, 'layers': m_layers, 'plug': m_plug,
     'graph': m_graph, 'apps': m_apps, 'browser': m_browser, 'index_ai': m_index_ai,
+    'three': m_three, 'timegrid': m_timegrid, 'calc': m_calc, 'grid4': m_grid4, 'search': m_search,
+    'detail6': m_detail6, 'chat5': m_chat5, 'table4': m_table4, 'rating': m_rating, 'quote3': m_quote3,
+    'kanban3': m_kanban3, 'news': m_news, 'score': m_score, 'result': m_result, 'qa': m_qa,
+    'preflight': m_preflight, 'research': m_research,
 }
 
-# 파일명 → (시리즈, kicker, 제목, 부제, meta, 강조색 키, 모티프)
+# 파일명 → (시리즈, kicker, 제목, 부제, meta, 강조색 키, 모티프 [, 모티프 캡션])
 INS_SERIES = '오늘의 인사이트 허브'
-PB_SERIES = 'AI 활용법 · GitHub 추천'
+PB_SERIES = '쉬운 AI 활용 팁'
+BM_SERIES = '벤치마킹 인사이트'
+SERIES = {'ins': INS_SERIES, 'pb': PB_SERIES, 'bm': BM_SERIES}
 
 THUMBS = {
-    # ── 오늘의 인사이트 허브 (썸네일 없던 카드 4건) ──
-    'ins-gems-to-skills': ('ins', 'GOOGLE 공식 · AI', 'Gems가 스킬로 바뀐다', '지시문은 미리 옮겨 두고, 캔버스에서는 아직', 'AI · 2026.11.19', 'AI', 'gem'),
-    'ins-brandvoice': ('ins', 'AI · 브랜딩', '로고가 없어도 알아보는 말투', '브랜드 보이스가 아이덴티티가 된다', '브랜딩 · 2026.12.09', '브랜딩', 'voice'),
-    'ins-publy-annual-review': ('ins', '퍼블리 · 뉴스레터', '메일·회의록을 성과 발표 PPT로', '올해 뭐 했냐는 질문에 답하는 법', '사업 · 2026.12.02', '사업', 'deck'),
-    'ins-speckit': ('ins', 'GITHUB · SPEC KIT', '‘만들어 줘’ 대신 명세부터', 'constitution → spec → plan → tasks', 'AI · 2026.12.09', 'AI', 'spec'),
+    # ── 오늘의 인사이트 허브 (외부 대표 이미지를 쓰지 않고 그리는 카드 2건) ──
+    'ins-illustrator-ai': ('ins', 'ADOBE 공식 · 디자인', '인쇄 점검을 대화로', '일러스트레이터 AI 어시스턴트(베타)', '디자인 · 2026.12.09', '디자인', 'preflight'),
+    'ins-deep-research-canvas': ('ins', 'GOOGLE · AI', '딥리서치 보고서를 캔버스로', '인포그래픽 · 퀴즈 · 웹페이지로 바꾼다', 'AI · 2026.09.30', 'AI', 'research'),
 
-    # ── AI 활용법 · GitHub 추천 (SNS·블로그 14) ──
-    'pb-x-gemini-chrome-skill': ('pb', 'X · @smartzgh', '크롬 안 Gemini 스킬 3가지', '대화로 만들고, 첨부하고, 자동 적용', 'SNS · 2026.12.11', '외주·디자인', 'slash'),
-    'pb-x-notebooklm-comic': ('pb', 'X · @665162', 'PDF·노트를 멀티컷 만화로', 'NotebookLM Studio → Comic', 'SNS · 2026.12.11', '글반장', 'comic'),
-    'pb-x-notebooklm-g4': ('pb', 'X · @xwbbb8', 'NotebookLM이 Gemini 4로', '출처 600개 · 환각 감소 주장(검증 필요)', 'SNS · 2026.12.11', '업무 시스템', 'sources'),
-    'pb-x-prompt-reference': ('pb', 'X · @Andrew_Blumson', '‘예쁘게 해줘’는 통하지 않는다', '레퍼런스와 정확한 단어, 그리고 반복', 'SNS · 2026.12.11', '외주·디자인', 'swatch'),
-    'pb-blog-pickle-month': ('pb', '블로그 · 니스럭키데이즈', '한 달 쓰면 생기는 발행 흐름', '새벽 4시 쇼츠 예약 · 티스토리 하루 3편', '블로그 · 2026.12.04', '글반장', 'calendar'),
-    'pb-blog-pickle-7days': ('pb', '블로그 · bysoohanmoo', '7일 써본 피클 5기능', '경쟁사 모니터링이 제일 실무적', '블로그 · 2026.11.13', '뉴랑마켓', 'monitor'),
-    'pb-blog-pickle-check': ('pb', '블로그 · datapopcorn', '첫 일 맡기기 — 결과는 검산', '캘린더 하나부터, 출처는 직접 누른다', '블로그 · 2026.10.26', '업무 시스템', 'checklist'),
-    'pb-blog-pickle-5': ('pb', '블로그 · jjung3.tistory', '브리핑은 형식으로 고정한다', '한 번 정해 두면 매일 같은 순서로', '블로그 · 2026.11.27', '일상 자동화', 'brief'),
-    'pb-blog-pickle-10days': ('pb', '블로그 · mamal1.tistory', '한도는 운영 규칙으로 관리한다', '확인 · 초안 · 되돌리기 어려운 실행', '블로그 · 2026.11.20', '일상 자동화', 'gauge'),
-    'pb-note-muse-mv': ('pb', 'note · hana_etc', '영상·곡·가사를 말로 완성', '8초 영상 + SUNO + Muse 편집', '블로그 · 2026.11.08', '뉴랑마켓', 'timeline'),
-    'pb-note-muse-halloween': ('pb', 'note · kouchun888', '아이디어 5개, 번호로 고르기', '‘3번으로 만들어줘’ — 9:16 재제작', '블로그 · 2026.10.31', '글반장', 'picks5'),
-    'pb-blog-muse-clip': ('pb', '블로그 · 조각보', '10초 클립과 GIF를 한 번에', '5~10초 영상, 채팅으로 자르고 붙이고', '블로그 · 2026.12.10', '뉴랑마켓', 'vertical'),
-    'pb-note-muse-43': ('pb', 'note · noel_ai_lab', '초 단위 지시가 결과를 가른다', '레퍼런스 이미지 + 10초를 5구간으로', '블로그 · 2026.10.24', '뉴랑마켓', 'timecode'),
-    'pb-velog-muse-avatar': ('pb', 'velog · @mimic1995', '아바타, 아직은 일관성이 흔들', '생성은 되지만 외형과 동작이 번갈아', '블로그 · 날짜 미표기', '뉴랑마켓', 'avatar'),
+    # ── 쉬운 AI 활용 팁 (SNS·블로그 14) ──
+    'pb-x-gemini-chrome-skill': ('pb', 'X · 제미나이 활용', '자주 쓰는 지시문은 스킬로 저장한다', '크롬 제미나이 · /이름으로 불러오기', 'SNS · 2026.12.11', '외주·디자인', 'slash'),
+    'pb-x-notebooklm-comic': ('pb', 'X · 노트북LM 활용', '자료를 여러 컷 만화로 바꾸기', '노트북LM · 화풍·길이를 고르고 컷 수정', 'SNS · 2026.12.11', '글반장', 'comic'),
+    'pb-x-notebooklm-g4': ('pb', 'X · 노트북LM 활용', 'AI 답은 출처 목록 먼저, 결론은 그다음', '출처 600개 · 확인 순서를 먼저', 'SNS · 2026.12.11', '업무 시스템', 'sources'),
+    'pb-x-prompt-reference': ('pb', 'X · 이미지·영상 팁', '‘예쁘게 해 줘’는 통하지 않는다', '레퍼런스 이미지 + 정확한 단어 + 반복', 'SNS · 2026.12.11', '외주·디자인', 'swatch'),
+    'pb-blog-pickle-month': ('pb', '블로그 · 피클 후기', '한 달 쓰면 생기는 발행 흐름', '새벽 4시 쇼츠 예약 · 아침 9시·12시·6시 글', '블로그 · 2026.12.04', '글반장', 'calendar'),
+    'pb-blog-pickle-7days': ('pb', '블로그 · 피클 후기', '7일 써본 피클 5가지', '경쟁사 상세페이지 지켜보기가 제일 실무적', '블로그 · 2026.11.13', '뉴랑마켓', 'monitor'),
+    'pb-blog-pickle-check': ('pb', '블로그 · 피클 후기', '첫 일은 캘린더 하나부터, 결과는 확인', '조사 결과는 출처를 직접 눌러 검산', '블로그 · 2026.10.26', '업무 시스템', 'checklist'),
+    'pb-blog-pickle-5': ('pb', '블로그 · 피클 후기', '브리핑은 형식으로 고정해 둔다', '한 번 정해 두면 매일 같은 순서로', '블로그 · 2026.11.27', '일상 자동화', 'brief'),
+    'pb-blog-pickle-10days': ('pb', '블로그 · 피클 후기', '사용량 한도는 규칙으로 관리한다', '확인 · 초안 · 되돌리기 어려운 실행', '블로그 · 2026.11.20', '일상 자동화', 'gauge'),
+    'pb-note-muse-mv': ('pb', '노트 · 뮤즈 활용', '영상·노래·가사를 말로 완성', '8초 영상 + 노래 + 가사로 뮤직비디오', '블로그 · 2026.11.08', '뉴랑마켓', 'timeline'),
+    'pb-note-muse-halloween': ('pb', '노트 · 뮤즈 활용', '아이디어 5개 중 번호로 고르기', '‘3번으로 만들어 줘’ — 세로로 다시 만들기', '블로그 · 2026.10.31', '글반장', 'picks5'),
+    'pb-blog-muse-clip': ('pb', '블로그 · 뮤즈 활용', '10초 클립과 GIF를 한 번에', '5~10초 영상, 채팅으로 자르고 붙이기', '블로그 · 2026.12.10', '뉴랑마켓', 'vertical'),
+    'pb-note-muse-43': ('pb', '노트 · 뮤즈 활용', '레퍼런스 이미지와 초 단위 지시가 갈랐다', '10초를 5구간으로 나눠 동작을 적기', '블로그 · 2026.10.24', '뉴랑마켓', 'timecode'),
+    'pb-velog-muse-avatar': ('pb', '블로그 · 뮤즈 후기', '아바타, 아직은 얼굴이 바뀐다', '생성은 되지만 외형과 동작이 번갈아', '블로그 · 날짜 미표기', '뉴랑마켓', 'avatar'),
 
-    # ── AI 활용법 · GitHub 추천 (GitHub 19) ──
-    'pb-gh-uiux': ('pb', 'GITHUB · MIT', 'ui-ux-pro-max-skill', '여러 플랫폼 UI/UX 설계 스킬', '★ 162,484', '외주·디자인', 'wireframe'),
-    'pb-gh-pptx': ('pb', 'GITHUB · MIT', 'ppt-master', '문서와 주제를 네이티브 PPT로', '★ 83,953', '외주·디자인', 'slide'),
-    'pb-gh-guizang-ppt': ('pb', 'GITHUB · AGPL-3.0', 'guizang-ppt-skill', '매거진·스위스 레이아웃 HTML 슬라이드', '★ 31,218', '글반장', 'magazine'),
-    'pb-gh-figma-mcp': ('pb', 'GITHUB · MIT', 'Figma-Context-MCP', 'Figma 레이아웃을 AI 코딩 도구로', '★ 16,430', '외주·디자인', 'figma2code'),
-    'pb-gh-design-extract': ('pb', 'GITHUB · MIT', 'design-extract', '사이트에서 디자인 토큰·WCAG 점검', '★ 5,312', '외주·디자인', 'tokens'),
-    'pb-gh-s2c': ('pb', 'GITHUB · MIT', 'screenshot-to-code', '스크린샷을 HTML·React 코드로', '★ 81,749', '외주·디자인', 'shot2code'),
-    'pb-gh-remotion': ('pb', 'GITHUB', 'remotion', 'React로 영상 — 같은 포맷, 다른 문장', '★ 78,965', '글반장', 'film'),
-    'pb-gh-n8n': ('pb', 'GITHUB', 'n8n', '400개 서비스를 잇는 워크플로 자동화', '★ 213,846', '업무 시스템', 'nodes'),
-    'pb-gh-n8n-templates': ('pb', 'GITHUB', 'awesome-n8n-templates', 'n8n 템플릿 280여 개', '★ 26,784', '업무 시스템', 'templates'),
-    'pb-gh-dify': ('pb', 'GITHUB', 'dify', '에이전트·RAG 파이프라인을 한 화면에', '★ 162,855', '글반장', 'rag'),
-    'pb-gh-gemini-cli': ('pb', 'GITHUB · Apache-2.0', 'gemini-cli', '터미널 속 Gemini 에이전트', '★ 109,908', '업무 시스템', 'terminal_gemini'),
-    'pb-gh-gemini-cookbook': ('pb', 'GITHUB · Apache-2.0', 'gemini cookbook', 'Gemini API 예제·가이드', '★ 18,191', '업무 시스템', 'book'),
-    'pb-gh-claude-code': ('pb', 'GITHUB', 'claude-code', '터미널에서 저장소를 고치는 에이전트', '★ 158,984', '업무 시스템', 'terminal_claude'),
-    'pb-gh-prompt-guide': ('pb', 'GITHUB · MIT', 'Prompt-Engineering-Guide', '프롬프트·컨텍스트 엔지니어링 가이드', '★ 80,693', '업무 시스템', 'layers'),
-    'pb-gh-mcp-servers': ('pb', 'GITHUB · MIT', 'awesome-mcp-servers', 'MCP 서버 카탈로그', '★ 99,051', '업무 시스템', 'plug'),
-    'pb-gh-comfyui': ('pb', 'GITHUB · GPL-3.0', 'ComfyUI', '노드 그래프 이미지 파이프라인', '★ 150,898', '뉴랑마켓', 'graph'),
-    'pb-gh-llm-apps': ('pb', 'GITHUB · Apache-2.0', 'awesome-llm-apps', '돌려볼 수 있는 AI 앱 100여 개', '★ 147,638', '업무 시스템', 'apps'),
-    'pb-gh-browser-use': ('pb', 'GITHUB · MIT', 'browser-use', '에이전트가 브라우저를 직접 조작', '★ 123,240', '업무 시스템', 'browser'),
-    'pb-gh-ai-guide': ('pb', 'GITHUB', 'ai-guide', '중문 AI 자료·프롬프트·RAG 정리', '★ 22,819', '업무 시스템', 'index_ai'),
+    # ── 벤치마킹 인사이트 20 ──
+    'bm-01': ('bm', '벤치마킹 · 01', '자료 더미에서 인용해 답한다', '제미나이 노트북 · 근거를 표시하게', '공통 · 20분', '업무 시스템', 'sources', '자료에만 근거'),
+    'bm-02': ('bm', '벤치마킹 · 02', '카피 톤과 금지어를 파일 하나로 고정한다', '노션 한 페이지 + 제미나이 잼', '공통 · 30분', '업무 시스템', 'voice', '금지어 목록'),
+    'bm-03': ('bm', '벤치마킹 · 03', '회의·통화는 3줄로 남긴다', '결정 · 담당 · 기한', '공통 · 10분', '업무 시스템', 'three'),
+    'bm-04': ('bm', '벤치마킹 · 04', '일한 시간을 적어 다음 단가를 정한다', '작업명 · 시작 · 종료 · 수정 횟수', '공통 · 15분', '업무 시스템', 'timegrid'),
+    'bm-05': ('bm', '벤치마킹 · 05', '견적은 시트가 계산하고 문장만 AI가 쓴다', '숫자는 시트에서, 설명은 AI로', '뉴랑 디자인 · 30분', '외주·디자인', 'calc'),
+    'bm-06': ('bm', '벤치마킹 · 06', '제안서는 1장 요약을 먼저 만든다', '무엇을 · 얼마에 · 언제까지', '뉴랑 디자인 · 20분', '외주·디자인', 'deck'),
+    'bm-07': ('bm', '벤치마킹 · 07', '포트폴리오 1건은 1페이지, 네 칸으로', '문제 · 제약 · 한 일 · 결과', '뉴랑 디자인 · 40분/건', '외주·디자인', 'grid4'),
+    'bm-08': ('bm', '벤치마킹 · 08', '상품명은 실제 검색어로 만든다', '네이버 검색광고 · 스마트스토어 검색어', '뉴랑마켓 · 20분', '뉴랑마켓', 'search'),
+    'bm-09': ('bm', '벤치마킹 · 09', '상세페이지는 모바일 6장으로 나눈다', '한 장에 한 가지만 · 글씨 28px 이상', '뉴랑마켓 · 1시간', '뉴랑마켓', 'detail6'),
+    'bm-10': ('bm', '벤치마킹 · 10', '문의 답변 다섯 종을 미리 써 둔다', '가격 · 배송 · 재고 · 교환 · 제작기간', '뉴랑마켓 · 1시간', '뉴랑마켓', 'chat5'),
+    'bm-11': ('bm', '벤치마킹 · 11', '주문·배송은 4열 표 하나로 본다', '주문일 · 운송장 · 상태 · 다음 할 일', '뉴랑마켓 · 20분', '뉴랑마켓', 'table4'),
+    'bm-12': ('bm', '벤치마킹 · 12', '거래·리뷰 숫자를 소개 첫 줄에 둔다', '리뷰 4.9 · 거래 210 · 크몽 실측', '뉴랑마켓 · 10분', '뉴랑마켓', 'rating'),
+    'bm-13': ('bm', '벤치마킹 · 13', '카드뉴스 10장은 템플릿 3종으로', '표지 1장 + 본문 8장 + 마무리 1장', '글반장 · 1시간 30분', '글반장', 'templates', '템플릿 3종'),
+    'bm-14': ('bm', '벤치마킹 · 14', '문장 3개로 블로그 1편', '인용은 원문 그대로, 감상은 최소로', '글반장 · 20분', '글반장', 'quote3'),
+    'bm-15': ('bm', '벤치마킹 · 15', '후보 문장은 3상태 보드에서 검수한다', '후보 → 검수 → 게시', '글반장 · 30분', '글반장', 'kanban3'),
+    'bm-16': ('bm', '벤치마킹 · 16', '자막은 자동으로, 컷만 직접', '세로 1080×1920 · 첫 3초가 결론', '글반장 · 30분', '글반장', 'vertical', '세로 1080×1920 · 자막 아래 1/4'),
+    'bm-17': ('bm', '벤치마킹 · 17', '국내 뉴스레터를 소재로 쓴다', '캐릿 · 뉴닉 → 노션 한 줄 메모', '글반장 · 15분/일', '글반장', 'news'),
+    'bm-18': ('bm', '벤치마킹 · 18', '공고는 판정표로 거른다', '통근 · 연봉 · 재택 · 필수 스택', '구직 · 30분', '구직·포트폴리오', 'score'),
+    'bm-19': ('bm', '벤치마킹 · 19', '경력기술서 항목은 결과 숫자로 끝낸다', '상황 - 한 일 - 결과', '구직 · 40분', '구직·포트폴리오', 'result'),
+    'bm-20': ('bm', '벤치마킹 · 20', '면접 예상질문 15개와 답변 뼈대', '질문마다 답변 첫 문장 하나', '구직 · 30분', '구직·포트폴리오', 'qa'),
 }
 
 
@@ -807,13 +1122,16 @@ def fit_head(draw, text, max_w=768, max_lines=3, start=84, floor=46):
 
 
 def render(name, spec, out_dir=OUT, preview_scale=1.0):
-    series, kicker, head, sub, meta, acc_key, motif = spec
+    series, kicker, head, sub, meta, acc_key, motif = spec[:7]
     accent = ACC.get(acc_key, ACC['업무 시스템'])
     img = Image.new('RGB', (W, H), BG)
     d = ImageDraw.Draw(img)
 
     # 오른쪽 모티프
-    MOTIFS[motif](C(img, d, accent))
+    c = C(img, d, accent)
+    if len(spec) > 7:
+        c.label = spec[7]
+    MOTIFS[motif](c)
 
     # 왼쪽 텍스트
     x = 96
@@ -835,7 +1153,7 @@ def render(name, spec, out_dir=OUT, preview_scale=1.0):
 
     # 하단 꼬리말
     d.line([(x, 792), (W - 96, 792)], fill=HAIR, width=2)
-    d.text((x, 836), INS_SERIES if series == 'ins' else PB_SERIES, font=F('Medium', 24), fill=MUTE, anchor='lm')
+    d.text((x, 836), SERIES.get(series, INS_SERIES), font=F('Medium', 24), fill=MUTE, anchor='lm')
     d.text((W - 96, 836), meta, font=F('Medium', 24), fill=MUTE, anchor='rm')
 
     out = img.resize((800, 450), Image.LANCZOS)
