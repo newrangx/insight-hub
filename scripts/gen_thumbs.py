@@ -1037,7 +1037,7 @@ MOTIFS = {
 }
 
 # 파일명 → (시리즈, kicker, 제목, 부제, meta, 강조색 키, 모티프 [, 모티프 캡션])
-INS_SERIES = '오늘의 인사이트 허브'
+INS_SERIES = '오늘의 인사이트'
 PB_SERIES = '쉬운 AI 활용 팁'
 BM_SERIES = '벤치마킹 인사이트'
 SERIES = {'ins': INS_SERIES, 'pb': PB_SERIES, 'bm': BM_SERIES}
@@ -1046,6 +1046,7 @@ THUMBS = {
     # ── 오늘의 인사이트 허브 (외부 대표 이미지를 쓰지 않고 그리는 카드 2건) ──
     'ins-illustrator-ai': ('ins', 'ADOBE 공식 · 디자인', '인쇄 점검을 대화로', '일러스트레이터 AI 어시스턴트(베타)', '디자인 · 2026.12.09', '디자인', 'preflight'),
     'ins-deep-research-canvas': ('ins', 'GOOGLE · AI', '딥리서치 보고서를 캔버스로', '인포그래픽 · 퀴즈 · 웹페이지로 바꾼다', 'AI · 2026.09.30', 'AI', 'research'),
+    'ins-unfold': ('ins', '이지스자산운용 · UNFOLD', '자산운용사가 직접 만든 콘텐츠 플랫폼', '공간 · 금융 · IGIS 세 축으로 읽는 도시와 자본', '인사이트 · 2026.12.24', '브랜딩', 'magazine'),
 
     # ── 쉬운 AI 활용 팁 (SNS·블로그 14) ──
     'pb-x-gemini-chrome-skill': ('pb', 'X · 제미나이 활용', '자주 쓰는 지시문은 스킬로 저장한다', '크롬 제미나이 · /이름으로 불러오기', 'SNS · 2026.12.11', '외주·디자인', 'slash'),
