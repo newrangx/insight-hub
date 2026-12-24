@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "collections": [
   {
    "id": "c-ai",
@@ -736,6 +736,1053 @@
     "면접 준비에 옮기면 이렇게 쓸 수 있다. 'AI 시대에 왜 나인가'라는 질문에 툴 목록을 늘어놓는 대신, 판단과 검수 사례 3개를 준비하는 것이다. 무엇을 반려했고 왜 다시 만들게 했는지가 근거가 된다."
    ],
    "image": "assets/thumbs/ins-johnkoba.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑마켓",
+   "readMinutes": 2,
+   "id": "sns-x-mattberman-2026-09-17",
+   "date": "2026-09-17",
+   "channel": "X",
+   "source": "@TheMattBerman",
+   "keywords": [
+    "마케팅",
+    "AI",
+    "SNS"
+   ],
+   "title": "매튜 버먼 : 라이브 광고 724개를 40초에 뜯는 AI — 훅·포맷·CTA·랜딩 불일치까지",
+   "summary": "AI 제품 분석 계정 @TheMattBerman이 라이브 광고 724개(37개 브랜드)를 40초 만에 분석했다고 공유한 글. 훅·포맷·오퍼·CTA·인지 단계·랜딩페이지 불일치까지 뽑아냈다고 하며, 토큰 비용은 9센트였다고 적었다. 조회 110만·좋아요 6,800·북마크 9,400(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "37개 브랜드 라이브 광고 724개를 한 번에 분석",
+    "항목: 훅 · 포맷 · 오퍼 · CTA · 인지 단계 · 랜딩 불일치",
+    "토큰 비용 9센트·40초 소요(작성자 소개 내용)",
+    "조회 1.1M · 좋아요 6.8K · 리포스트 459 · 북마크 9.4K · 아웃라이어 4,422× (xoutlier, 2026-12-25)"
+   ],
+   "quote": "jev is INSANE. in 40 seconds it broke down 724 live ads from 37 brands. every hook. every format. offer. cta. awareness stage. landing page mismatch. used 9 cents of tokens.",
+   "body": [
+    "매튜 버먼(@TheMattBerman)은 X에서 AI 모델과 도구를 다루는 계정이다. 이 글은 자기 분석 도구(jev)로 라이브 광고 724개를 40초에 뜯었다고 소개한다. 훅·포맷·오퍼·CTA·인지 단계별 분류와 랜딩페이지와의 불일치를 뽑았다고 적었다.",
+    "xoutlier 공개 집계로 조회 110만, 좋아요 6,800, 리포스트 459, 북마크 9,400. 팔로워 대비 아웃라이어 4,422배로, 이 계정의 최상위 글로 집계됐다(2026-12-25 확인). 좋아요보다 북마크가 많은 ‘도구·방법’ 성격의 글이다.",
+    "뉴랑마켓에 바로 쓸 수 있는 대목은 경쟁사 광고를 항목별로 나눠 보는 일을 AI로 반복할 수 있다는 점이다. 다만 수치와 분석은 작성자와 도구 집계이므로, 국내 광고에 적용할 때는 표본을 직접 확인한다."
+   ],
+   "url": "https://x.com/TheMattBerman/status/2100654891756589230",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@TheMattBerman",
+    "name": "Matthew Berman",
+    "postedAt": "2026-09-17",
+    "metrics": {
+     "views": "1.1M",
+     "likes": "6.8K",
+     "reposts": "459",
+     "bookmarks": "9.4K",
+     "outlier": "4,422×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "경쟁사 광고와 내 광고를 같은 항목(훅·CTA·랜딩 일치)으로 나눠 표로 비교하는 형식."
+   },
+   "image": "assets/thumbs/ins-sns-mattberman.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "글반장",
+   "readMinutes": 2,
+   "id": "sns-x-capcut-hook-2026-11-03",
+   "date": "2026-11-03",
+   "channel": "X",
+   "source": "@capcutapp",
+   "keywords": [
+    "뜨는 영상",
+    "디자인",
+    "SNS"
+   ],
+   "title": "캡컷 : 첫 3초 훅으로 쓰는 ‘종이 잡아당기기’ 효과 — 컷아웃·리무버 한 번에",
+   "summary": "CapCut 공식 계정이 Video Studio의 Custom Cutout·Custom Removal로 이미지를 잘라 영상 위에 얹는 ‘paper grab effect’ 사용법을 올린 글. 종이를 잡아당기는 듯한 전환으로 첫 3초 시선을 붙잡는 훅 예시로 쓴다. 조회 280만·좋아요 8,400·북마크 2,700(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "Video Studio의 Custom Cutout + Custom Removal 조합",
+    "이미지를 잘라 영상 위에 얹는 3초 훅 예시",
+    "조회 2.8M · 좋아요 8.4K · 리포스트 408 · 북마크 2.7K · 아웃라이어 568× (xoutlier, 2026-12-25)"
+   ],
+   "quote": "Here’s your next hook on CapCut ⬇️ The paper grab effect uses the Custom Cutout and Custom Removal tools in Video Studio to crop and overlay an image onto your footage.",
+   "body": [
+    "CapCut 공식 X 계정이 다음 편집에 쓸 수 있는 훅 하나를 짧은 튜토리얼로 올렸다. Video Studio에서 이미지를 컷아웃하고 불필요한 부분을 지운 뒤, 영상 위에 겹쳐 종이가 잡아당겨지는 듯한 전환을 만드는 방식이다. 마지막에 다음에 보고 싶은 꿀팁을 묻는 문장으로 댓글을 붙이도록 했다.",
+    "xoutlier 공개 집계로 조회 280만, 좋아요 8,400, 리포스트 408, 북마크 2,700(2026-12-25 확인). 같은 계정의 다른 릴스들도 150만~280만 조회 구간에 올라 있다.",
+    "글반장 카드뉴스·릴스 첫 장에 같은 방식의 ‘집어 드는’ 전환을 쓰면 훅을 짧게 만들 수 있다. 도구는 CapCut이 아니어도 된다 — 컷아웃한 사진을 살짝 밀어 넣는 움직임이면 같은 역할을 한다."
+   ],
+   "url": "https://x.com/capcutapp/status/2117324850817896647",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@capcutapp",
+    "name": "CapCut",
+    "postedAt": "2026-11-03",
+    "metrics": {
+     "views": "2.8M",
+     "likes": "8.4K",
+     "reposts": "408",
+     "bookmarks": "2.7K",
+     "outlier": "568×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "카드뉴스·릴스 첫 3초에 사진 한 장을 ‘잡아당겨 넣는’ 전환으로 시선을 잡는다."
+   },
+   "image": "assets/thumbs/ins-sns-capcut.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 2,
+   "id": "sns-x-thexeffect-posters-2026-11-14",
+   "date": "2026-11-14",
+   "channel": "X",
+   "source": "@TheXEffect_",
+   "keywords": [
+    "디자인",
+    "SNS"
+   ],
+   "title": "더 엑스 이펙트 : 스포츠 포스터 20장이 만든 240만 조회 — 100일 시리즈의 힘",
+   "summary": "디자이너 @TheXEffect_가 스포츠를 주제로 만든 창작 포스터 20장을 묶어 올린 글. 앞서 100일간 매일 브랜드 포스터를 만든 시리즈를 다시 묶어 보여 주는 방식이다. 조회 240만·좋아요 5.4만·북마크 1만(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "스포츠 주제 창작 포스터 20장 묶음",
+    "앞서 100일간 매일 다른 브랜드 포스터를 만든 시리즈의 연장",
+    "조회 2.4M · 좋아요 54K · 리포스트 3.7K · 북마크 10K · 아웃라이어 2,034× (xoutlier, 2026-12-25)"
+   ],
+   "quote": "Easy. 20 creative posters I designed for the love of the sport.",
+   "body": [
+    "디자이너 @TheXEffect_는 2025년 5월 ‘100일 동안 매일 다른 브랜드의 창작 광고 포스터 만들기’를 시작해 시리즈로 쌓았다. 이 글은 그 흐름의 연장으로, 스포츠를 주제로 만든 포스터 20장을 한 묶음으로 올린 것이다. 답글에는 ‘나머지 80장은 Behance에 있다’고 적었다.",
+    "xoutlier 공개 집계로 조회 240만, 좋아요 5.4만, 리포스트 3,700, 북마크 1만을 기록해 이 계정의 최상위 글이 됐다(2026-12-25 확인).",
+    "뉴랑디자인이 포트폴리오를 낼 때 참고할 점: 한 장짜리 결과물보다 같은 규칙으로 계속 만드는 시리즈가 공유와 저장을 만든다. 시리즈 끝에 전체를 Behance 같은 포트폴리오로 연결해 두는 것도 그대로 쓸 수 있다."
+   ],
+   "url": "https://x.com/TheXEffect_/status/2121274464688300512",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@TheXEffect_",
+    "name": "THE X EFFECT",
+    "postedAt": "2026-11-14",
+    "metrics": {
+     "views": "2.4M",
+     "likes": "54K",
+     "reposts": "3.7K",
+     "bookmarks": "10K",
+     "outlier": "2,034×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "하루 한 장 시리즈를 쌓고, 잘 나온 것 20장을 묶어 다시 공개하는 2차 활용."
+   },
+   "image": "assets/thumbs/ins-sns-thexeffect.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 2,
+   "id": "sns-x-heydamir-20years-2026-11-15",
+   "date": "2026-11-15",
+   "channel": "X",
+   "source": "@heydamir",
+   "keywords": [
+    "디자인",
+    "AI",
+    "SNS"
+   ],
+   "title": "다미르 소콜로프스키 : 디자인 20년을 한 장에 압축 — ‘20 years of design in 1 tweet’",
+   "summary": "디자이너·창업자 @heydamir가 디자인 20년의 흐름을 이미지 한 장으로 요약해 올린 글. 긴 글 대신 한 장의 시각화로 ‘압축형 인사이트’를 만든 사례다. 조회 490만·좋아요 3.5만·북마크 1.3만(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "디자인 20년 흐름을 이미지 한 장으로 정리",
+    "조회 4.9M · 좋아요 35K · 리포스트 3.8K · 북마크 13K · 아웃라이어 464× (xoutlier, 2026-12-25)",
+    "같은 계정의 ‘바이브코딩된 대시보드 안 촌스럽게 고치기’ 글도 210만 조회"
+   ],
+   "quote": "20 years of design in 1 tweet",
+   "body": [
+    "디자이너이자 ‘Unslopping the internet’을 표방하는 @heydamir가 과거 20년 디자인 흐름을 한 장 이미지로 요약해 올렸다. 짧은 문장 하나에 주제를 담고, 내용은 이미지가 맡는 형식이다.",
+    "xoutlier 공개 집계로 조회 490만, 좋아요 3.5만, 리포스트 3,800, 북마크 1.3만(2026-12-25 확인). 같은 계정은 ‘Unslopping a vibecoded dashboard’(2026-10-27)로도 210만 조회를 냈다.",
+    "뉴랑디자인이 인사이트를 낼 때 참고할 점: 버전별 변천사나 연도별 흐름은 문단보다 한 장 표·타임라인으로 그려야 저장된다. 카드뉴스로 만들면 첫 장은 결론 한 줄, 다음 장은 시간순 정리로 나눈다."
+   ],
+   "url": "https://x.com/heydamir/status/2121912270678884831",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@heydamir",
+    "name": "Damir Sokolovsky",
+    "postedAt": "2026-11-15",
+    "metrics": {
+     "views": "4.9M",
+     "likes": "35K",
+     "reposts": "3.8K",
+     "bookmarks": "13K",
+     "outlier": "464×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "연도별 변천은 한 장 타임라인으로 압축해 ‘저장하고 싶은 표’로 만든다."
+   },
+   "image": "assets/thumbs/ins-sns-heydamir.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 2,
+   "id": "sns-x-allanpeters-brandfix-2026-09-06",
+   "date": "2026-09-06",
+   "channel": "X",
+   "source": "@AllanPeters",
+   "keywords": [
+    "브랜딩",
+    "디자인",
+    "SNS"
+   ],
+   "title": "앨런 피터스 : 큰 브랜드 3곳을 직접 고쳐 본 ‘리디자인 제안’ — 950만 조회",
+   "summary": "로고 디자이너 앨런 피터스가 디즈니+, 47 브랜드, 카인드 세 브랜드의 로고를 어떻게 고쳐 봤는지 비교하며 어느 것이 마음에 드는지 묻는 글. 선택지보다 왜 바꿨는지를 설명한 비교형 브랜딩 콘텐츠다. 조회 950만·좋아요 4만·북마크 9,400(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "Disney+ · 47 Brand · Kind 세 브랜드 리디자인 비교",
+    "조회 9.5M · 좋아요 40K · 리포스트 1.5K · 북마크 9.4K · 아웃라이어 389× (xoutlier, 2026-12-25)",
+    "로고 디자이너이자 ‘Logos That Last’ 저자"
+   ],
+   "quote": "Let’s fix 3 major brands. Which is your favorite fix? Disney+, 47 Brand or Kind? Which major logo should I fix next?",
+   "body": [
+    "로고 디자이너 앨런 피터스가 널리 알려진 브랜드 세 곳(디즈니+, 47 브랜드, 카인드)의 로고를 직접 손 보고 고친 안을 나란히 놓고 어느 것이 마음에 드는지 묻는 글을 올렸다. 다음에 고쳐 보면 좋을 브랜드를 댓글로 받으며 시리즈처럼 이어 간다.",
+    "xoutlier 공개 집계로 조회 950만, 좋아요 4만, 리포스트 1,500, 북마크 9,400(2026-12-25 확인).",
+    "뉴랑디자인이 브랜딩 콘텐츠를 낼 때 참고할 점: 실제 브랜드를 예시로 개선안을 내고 비교하게 만드는 형식이 댓글과 저장을 함께 부른다. 카드뉴스는 현행 → 문제 → 고친 안 3장으로 정리하면 된다."
+   ],
+   "url": "https://x.com/AllanPeters/status/2096422307593851278",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@AllanPeters",
+    "name": "Allan Peters",
+    "postedAt": "2026-09-06",
+    "metrics": {
+     "views": "9.5M",
+     "likes": "40K",
+     "reposts": "1.5K",
+     "bookmarks": "9.4K",
+     "outlier": "389×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "현행 로고와 개선안을 나란히 놓고 선택을 묻는 비교형 카드뉴스."
+   },
+   "image": "assets/thumbs/ins-sns-allanpeters.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑마켓",
+   "readMinutes": 2,
+   "id": "sns-x-motion-launchvideo-2026-08-31",
+   "date": "2026-08-31",
+   "channel": "X",
+   "source": "@motion_so",
+   "keywords": [
+    "AI",
+    "뜨는 영상",
+    "SNS"
+   ],
+   "title": "모션 : 웹사이트 주소 하나로 런칭 영상 — 모션그래픽·보이스오버·캡션까지",
+   "summary": "모션 디자인 AI 도구 Motion이 상품 페이지 URL을 넣으면 런칭 영상(모션그래픽·음성·음악·캡션)을 만들어 준다고 소개한 글. 광고 영상 제작의 진입 비용이 얼마나 내려갔는지 보여 주는 사례다. 조회 370만·북마크 6,700(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "URL 입력 → 런칭 영상(모션그래픽·보이스오버·음악·캡션) 생성",
+    "조회 3.7M · 좋아요 4K · 리포스트 123 · 북마크 6.7K · 아웃라이어 694× (xoutlier, 2026-12-25)",
+    "모션 디자인 특화 AI(Mosaic 제작)"
+   ],
+   "quote": "Introducing Apple for product launches. Paste your website URL. Motion turns it into a launch video with motion graphics, voiceover, music and captions.",
+   "body": [
+    "Motion(@motion_so)은 모션 디자인 특화 AI 도구다. 이 글은 제품 웹사이트 URL을 붙여 넣으면 런칭 영상을 모션그래픽·보이스오버·음악·캡션까지 붙여 만들어 준다고 소개한다.",
+    "xoutlier 공개 집계로 조회 370만, 좋아요 4,000, 리포스트 123, 북마크 6,700(2026-12-25 확인). 좋아요보다 북마크가 약 1.7배 많은 ‘나중에 써 볼 도구’ 성격의 글이다.",
+    "뉴랑마켓·뉴랑디자인에 적용: 상세페이지나 새 상품이 나올 때, 완성도 높은 모션그래픽이 아니어도 움직이는 첫 화면을 빠르게 뽑아 릴스·상세 상단에 쓸 수 있다. 외부 AI 결과물의 저작권·상표 사용 여부는 직접 확인한다."
+   ],
+   "url": "https://x.com/motion_so/status/2094123213735305359",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@motion_so",
+    "name": "Motion",
+    "postedAt": "2026-08-31",
+    "metrics": {
+     "views": "3.7M",
+     "likes": "4K",
+     "reposts": "123",
+     "bookmarks": "6.7K",
+     "outlier": "694×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "상품 URL 하나로 런칭·상세 상단 영상을 뽑아 릴스와 스토어 첫 화면에 먼저 쓴다."
+   },
+   "image": "assets/thumbs/ins-sns-motion.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "공통",
+   "readMinutes": 2,
+   "id": "sns-x-maximlevoshin-regrow-2026-12-19",
+   "date": "2026-12-19",
+   "channel": "X",
+   "source": "@MaximLevoshin",
+   "keywords": [
+    "마케팅",
+    "성공",
+    "SNS"
+   ],
+   "title": "맥스 레보신 : 같은 글을 9일 뒤 다시 올렸더니 1,868 → 176,602 — X 성장법",
+   "summary": "창업자 맥스 레보신이 ‘아무도 나를 모를 때 X에서 성장하는 법’이라는 글로, 같은 네 줄을 10월 17일과 9일 뒤에 다시 올렸을 때 조회가 1,868에서 176,602로 바뀐 경험을 공유했다. 조회 420만·좋아요 7,600·북마크 3만(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "같은 네 줄·같은 순서로 재게시 → 1,868 → 176,602 조회",
+    "조회 4.2M · 좋아요 7.6K · 리포스트 728 · 북마크 30K · 아웃라이어 1,446× (xoutlier, 2026-12-25)",
+    "43세 1인 창업자·아이 4명 아빠라는 자기소개로 시작"
+   ],
+   "quote": "On October 17, I posted four lines about myself on X. They got 1,868 views. Nine days later I posted the same four lines. Same words, same order, same dead account. They got 176,602.",
+   "body": [
+    "맥스 레보신은 ‘아무도 나를 모르는 X에서 성장하는 법’이라는 제목으로 자기 계정의 실험을 공유했다. 10월 17일 자기소개 네 줄을 올렸을 때 1,868회 조회에 그쳤지만, 9일 뒤 같은 문장을 같은 순서로 다시 올렸더니 176,602회가 나왔다고 적었다.",
+    "이 글 자체도 조회 420만, 좋아요 7,600, 리포스트 728, 북마크 3만을 기록했다(xoutlier, 2026-12-25 확인).",
+    "공통 적용 — 같은 내용이 안 먹혔다고 버리지 말고, 다르게 다시 올려 보는 것이 SNS 운영의 기본 실험이 된다. 글반장 카드뉴스나 블로그 글을 SNS에 올릴 때도 첫 시도가 낮게 나왔다고 바로 폐기하지 않는다."
+   ],
+   "url": "https://x.com/MaximLevoshin/status/2134111191274328459",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@MaximLevoshin",
+    "name": "Maxim Levoshin",
+    "postedAt": "2026-12-19",
+    "metrics": {
+     "views": "4.2M",
+     "likes": "7.6K",
+     "reposts": "728",
+     "bookmarks": "30K",
+     "outlier": "1,446×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "한 번 안 터진 글은 문장을 바꾸거나 다른 시점에 다시 올려 반응을 비교해 본다."
+   },
+   "image": "assets/thumbs/ins-sns-maxim.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "공통",
+   "readMinutes": 2,
+   "id": "sns-x-writestoprofit-faceless-2026-12-09",
+   "date": "2026-12-09",
+   "channel": "X",
+   "source": "@WritesToProfit",
+   "keywords": [
+    "마케팅",
+    "사업",
+    "SNS"
+   ],
+   "title": "라이언 : 잘 터진 계정 30개를 역설계해 얼굴 없는 X 계정 키우기",
+   "summary": "퍼스널 브랜드 운영을 맡는 @WritesToProfit이 얼굴 없는 X 계정을 키우는 순서를 한 줄씩 정리한 글. 같은 분야에서 잘 터진 30개 계정을 찾아 베스트 글을 역설계하고, 하루 3~5번 올려 50만 노출·유료 구독을 만든다는 흐름이다. 조회 40.3만·북마크 6,700(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "잘 터진 계정 30개 → 베스트 글 역설계 → 하루 3~5회 게시",
+    "조회 403K · 좋아요 3.3K · 리포스트 185 · 북마크 6.7K · 아웃라이어 617× (xoutlier, 2026-12-25)",
+    "결과를 스폰서십·대행 제안으로 이어 간다는 설명(작성자 주장)"
+   ],
+   "quote": "Have it find 30 accounts in my niche going viral → Reverse-engineer their best-performing posts → Post 3-5 times a day → Be early to breaking news/trending formats in your niche",
+   "body": [
+    "@WritesToProfit은 마케팅·유통·사업 글을 쓰는 계정이다. 이 글은 얼굴을 드러내지 않는 X 계정을 키우는 단계를 한 줄 단위로 정리한다. 관심 분야에서 잘 터진 계정 30개를 찾고, 가장 성적이 좋았던 글을 역설계해 하루 3~5회 올리라는 식이다.",
+    "xoutlier 공개 집계로 조회 40만 3,000, 좋아요 3,300, 리포스트 185, 북마크 6,700(2026-12-25 확인).",
+    "공통 적용 — 글반장 SNS 인기글 큐레이터처럼 잘 된 글을 모아 보는 작업을, 자기 분야의 잘 된 계정을 역설계하는 쪽으로도 옮겨 쓸 수 있다. 글에 적힌 수익 금액은 작성자 주장이므로 검증 없이 인용하지 않는다."
+   ],
+   "url": "https://x.com/WritesToProfit/status/2130650419999252895",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@WritesToProfit",
+    "name": "Ryan",
+    "postedAt": "2026-12-09",
+    "metrics": {
+     "views": "403K",
+     "likes": "3.3K",
+     "reposts": "185",
+     "bookmarks": "6.7K",
+     "outlier": "617×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "경쟁 계정 30곳의 베스트 글을 모아 같은 형식으로 반복 실험해 본다."
+   },
+   "image": "assets/thumbs/ins-sns-writes.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "공통",
+   "readMinutes": 2,
+   "id": "sns-x-aprilwangtong-playbook-2026-12-06",
+   "date": "2026-12-06",
+   "channel": "X",
+   "source": "@April_Wangtong",
+   "keywords": [
+    "마케팅",
+    "성공",
+    "SNS"
+   ],
+   "title": "에이프릴 왕 : 팔로워 2천 계정이 4일 만에 20배·140배 성장한 X 플레이북",
+   "summary": "팔로워 2,900여 명의 솔로 창업자 @April_Wangtong이 X 시스템 전문을 공개한다고 올린 글. 팔로워 2천 미만 계정을 4일 만에 20배·140배로 키운 방법이라고 소개한다. 조회 17.4만·북마크 2,900(xoutlier, 2026-12-25 확인).",
+   "points": [
+    "팔로워 2천 계정 → 4일 만에 팔로워 20배·조회 140배(작성자 주장)",
+    "조회 174K · 좋아요 1.2K · 리포스트 48 · 북마크 2.9K · 아웃라이어 170× (xoutlier, 2026-12-25)",
+    "같은 주의 글 ‘How to Write Posts People Can’t Afford to Scroll Past’도 18.6만 조회"
+   ],
+   "quote": "I probably shouldn’t be sharing my whole X system but whatever... this is the exact playbook that got my <2K account 20x and 140x my follower count in 4 days",
+   "body": [
+    "중국 출신 솔로 창업자 에이프릴 왕이 X 계정을 키운 방식을 전문으로 공개한 글이다. 팔로워 2천 미만 계정을 4일 만에 팔로워 20배, 140배로 키운 정확한 플레이북이라고 소개했다.",
+    "xoutlier 공개 집계로 조회 17만 4,000, 좋아요 1,200, 리포스트 48, 북마크 2,900(2026-12-25 확인). 같은 계정은 ‘사람들이 스크롤을 멈출 수 없는 글 쓰는 법’(2026-12-05)으로도 18.6만 조회를 냈다.",
+    "공통 적용 — 팔로워가 적어도 게시 형식과 순서를 처음부터 끝까지 시스템으로 정해 반복하는 것이 핵심이라는 주장. 글반장·뉴랑마켓 계정도 계정 소개부터 게시 순서까지 정해 두고 반복한다."
+   ],
+   "url": "https://x.com/April_Wangtong/status/2129382585742807107",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@April_Wangtong",
+    "name": "April Wang",
+    "postedAt": "2026-12-06",
+    "metrics": {
+     "views": "174K",
+     "likes": "1.2K",
+     "reposts": "48",
+     "bookmarks": "2.9K",
+     "outlier": "170×"
+    },
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "xoutlier 공개 집계 · 2026-12-25 확인",
+    "takeaway": "팔로워 수보다 게시 형식·순서를 정해 반복하는 운영 시스템을 먼저 만든다."
+   },
+   "image": "assets/thumbs/ins-sns-april.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "공통",
+   "readMinutes": 1,
+   "id": "sns-x-mws-mosseri-algorithm-2026-10-29",
+   "date": "2026-10-29",
+   "channel": "X",
+   "source": "@mws",
+   "keywords": [
+    "마케팅",
+    "SNS"
+   ],
+   "title": "인스타그램 알고리즘의 세 신호 : DM 전송률 · 좋아요율 · 평균 시청시간",
+   "summary": "인스타그램 수장이 ‘알고리즘에서 실제로 중요한 것’을 요약한 내용을 @mws가 정리한 글. 1순위는 도달 대비 DM 전송(sends per reach), 2순위는 도달 대비 좋아요, 3순위는 평균 시청시간이며, ‘친구에게 보내고 싶은 것을 만들라’고 요약했다. 이 게시물의 반응 지표는 미공개(2026-12-25 확인).",
+   "points": [
+    "1. Sends per reach — 본 사람 중 친구에게 DM으로 보낸 비율",
+    "2. Likes per reach — 본 사람 중 좋아요를 누른 비율",
+    "3. Average watch time — 스크롤 전까지 실제로 본 시간",
+    "요약: ‘친구에게 보내고 싶은 콘텐츠를 만들라’",
+    "조회·좋아요·리포스트 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "In short: make stuff people would wanna send to their friends",
+   "body": [
+    "@mws는 인스타그램 책임자가 말한 알고리즘의 핵심 신호를 세 가지로 정리했다. 첫째는 Sends per reach로, 글을 본 사람 중 몇 명이 친구에게 DM으로 보냈는지를 본다. 둘째는 Likes per reach, 셋째는 Average watch time으로, 인스타그램은 이 신호를 다른 플랫폼보다 덜 본다고 적었다.",
+    "결론으로 ‘친구에게 보내고 싶은 것을 만들라’고 요약했다. 이 게시물의 조회·좋아요·리포스트 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "공통 적용 — 글반장·뉴랑마켓 콘텐츠를 만들 때 좋아요보다 ‘누군가에게 보내고 싶은가’를 기준으로 제목과 첫 줄을 고른다. 댓글보다 DM 공유를 부르는 정보형·공감형 문장이 유리하다."
+   ],
+   "url": "https://x.com/mws/status/2115459756802416978",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@mws",
+    "name": "mws",
+    "postedAt": "2026-10-29",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "조회·좋아요보다 ‘친구에게 보내고 싶은 글’인지를 먼저 기준으로 삼는다."
+   },
+   "image": "assets/thumbs/ins-sns-mosseri.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑마켓",
+   "readMinutes": 1,
+   "id": "sns-x-jh-marketing-loop-2026-12-22",
+   "date": "2026-12-22",
+   "channel": "X",
+   "source": "@Jh1187761671990",
+   "keywords": [
+    "마케팅",
+    "사업",
+    "SNS"
+   ],
+   "title": "브랜드 런칭 마케팅은 채널을 나누지 말고 순환구조로 — 스레드·X·숏폼·블로그",
+   "summary": "브랜드를 막 런칭한 지인에게 마케팅 조언을 해 준 내용을 정리한 국내 X 글. 스레드·X·숏폼·블로그를 따로 운영하지 말고 서로 순환하도록 연결 구조를 만들라고 권했다. 조회·좋아요 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "채널: 스레드 · X · 숏폼 · 블로그",
+    "따로 하지 말고 순환구조로 연결",
+    "조회·좋아요·리포스트 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "스레드, x, 숏폼, 블로그 전체적으로 순환구조가 잘 작동하게끔 연결구조를 만들라고 조언해줬습니다",
+   "body": [
+    "국내 X 계정 @Jh1187761671990가 브랜드를 런칭한 지인의 마케팅 질문에 답한 내용을 올렸다. 스레드, X, 숏폼, 블로그를 각각 따로 굴리지 말고 전체적으로 순환구조가 작동하도록 연결하라고 조언했다.",
+    "조회·좋아요·리포스트 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "뉴랑마켓 적용 — 상세페이지·블로그 글을 숏폼으로 자르고, 그 숏폼을 스레드·X에서 짧게 다시 풀고, 반응이 좋은 문장은 블로그 제목으로 되돌리는 식의 한 바퀴 구조를 정해 둔다."
+   ],
+   "url": "https://x.com/Jh1187761671990/status/2135187863868469634",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@Jh1187761671990",
+    "name": "",
+    "postedAt": "2026-12-22",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "블로그·숏폼·스레드·X를 한 바퀴 도는 순환 구조로 묶어 같은 소재를 다시 쓴다."
+   },
+   "image": "assets/thumbs/ins-sns-marketingloop.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 1,
+   "id": "sns-x-theladylearner-2027trends-2026-11-30",
+   "date": "2026-11-30",
+   "channel": "X",
+   "source": "@theladylearner",
+   "keywords": [
+    "디자인",
+    "브랜딩",
+    "SNS"
+   ],
+   "title": "2027 디자인 트렌드 다섯 가지 — 움직임 · 감정 · 그래픽 · 굵은 활자 · 비현실적 색",
+   "summary": "디자인 계정 @theladylearner가 정리한 2027 디자인 트렌드 5가지. Pre-Digital Craft(움직임), Not so Serious(감정), Intentionally Digital(그래픽), Friendly Boldness(타이포), Unreal Vivid(색)로 묶었다. 조회·좋아요 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "Pre-Digital Craft — 손으로 만진 듯한 움직임",
+    "Not so Serious — 감정을 드러내는 톤",
+    "Intentionally Digital — 디지털 질감을 드러내는 그래픽",
+    "Friendly Boldness — 굵고 친근한 타이포",
+    "Unreal Vivid — 비현실적으로 선명한 색",
+    "조회·좋아요 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "2027 디자인 트렌드 5가지 — Pre-Digital Craft(움직임), Not so Serious(감정), Intentionally Digital(그래픽), Friendly Boldness(타이포), Unreal Vivid(색).",
+   "body": [
+    "X 계정 @theladylearner가 2027년 디자인 트렌드 다섯 가지를 키워드로 정리했다. Pre-Digital Craft(움직임), Not so Serious(감정), Intentionally Digital(그래픽), Friendly Boldness(타이포), Unreal Vivid(색) 순이다.",
+    "조회·좋아요 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "뉴랑디자인 적용 — 2027년 제안서·카드뉴스의 키워드로 쓸 수 있다. AI가 만든 듯한 매끈한 결과물 대신 손맛(움직임)·굵은 활자·선명한 색으로 방향을 잡는 근거가 된다."
+   ],
+   "url": "https://x.com/theladylearner/status/2127190880973107681",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@theladylearner",
+    "name": "",
+    "postedAt": "2026-11-30",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "2027 제안서 키워드로 ‘손맛·굵은 활자·선명한 색’을 먼저 적용해 본다."
+   },
+   "image": "assets/thumbs/ins-sns-2027trends.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 1,
+   "id": "sns-x-yulmu-gestalt-2026-12-03",
+   "date": "2026-12-03",
+   "channel": "X",
+   "source": "@yulmu_coffee",
+   "keywords": [
+    "AI",
+    "디자인",
+    "SNS"
+   ],
+   "title": "게슈탈트 디자인 1위의 정체 : 베리언트가 만들고, 외부 코딩 모델에 맡긴 구조",
+   "summary": "디자인 AI 순위에서 1위로 공개된 게슈탈트의 정체를 공개된 단서로 추적한 글. 디자인 툴 스타트업 베리언트가 만들었고 구현은 외부 코딩 모델에 맡기는 구조라, 다른 모델과 같은 조건의 비교가 아니라는 해석이다. 조회·좋아요 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "게슈탈트를 만든 곳은 디자인 툴 스타트업 베리언트",
+    "구현은 외부 코딩 모델에 맡기는 구조",
+    "같은 조건의 모델 비교가 아니라는 지적",
+    "조회·좋아요 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "디자인 1위로 공개된 게슈탈트의 정체를 공개된 단서로 추적. 만든 곳은 디자인 툴 스타트업 베리언트이고, 구현은 외부 코딩 모델에 맡기는 구조라 다른 모델과 같은 조건의 비교가 아니라는 해석.",
+   "body": [
+    "X 계정 @yulmu_coffee가 디자인 1위로 공개된 게슈탈트의 정체를 공개된 단서로 추적했다. 만든 곳은 디자인 툴 스타트업 베리언트이고, 구현은 외부 코딩 모델에 맡기는 구조라 다른 모델과 같은 조건에서 비교한 것이 아니라는 해석이다.",
+    "조회·좋아요 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "뉴랑디자인 적용 — AI 디자인 1위라는 발표를 볼 때는 무엇을 누가 만들었고 어떤 조건에서 비교했는지 먼저 본다. 비교 결과를 제안서에 인용할 때도 조건을 함께 적는다."
+   ],
+   "url": "https://x.com/yulmu_coffee/status/2128312728788123935",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@yulmu_coffee",
+    "name": "",
+    "postedAt": "2026-12-03",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "‘AI 디자인 1위’ 벤치마크는 만든 곳과 비교 조건부터 확인하고 인용한다."
+   },
+   "image": "assets/thumbs/ins-sns-gestalt.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 1,
+   "id": "sns-x-cifr-juice1-2026-12-05",
+   "date": "2026-12-05",
+   "channel": "X",
+   "source": "@cifr_jin",
+   "keywords": [
+    "AI",
+    "디자인",
+    "SNS"
+   ],
+   "title": "매직패스 Juice-1 : ‘디자인 취향’ 모델 — 프롬프트 한 줄로 랜딩·웹앱까지",
+   "summary": "매직패스가 디자인 취향 모델 Juice-1을 공개했다는 소식을 정리한 글. 프롬프트 한 줄로 이미지를 넣은 랜딩페이지·웹앱을 만들고, 회사 자체 벤치마크에서 뻔하지 않은 페이지 92%라고 주장한다고 적었다. 리서치 프리뷰이고 벤치마크는 회사가 직접 만든 것이라 외부 검증은 아직 없다는 단서를 붙였다. 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "매직패스의 디자인 취향 모델 Juice-1 공개(리서치 프리뷰)",
+    "프롬프트 한 줄로 이미지 포함 랜딩페이지·웹앱 생성(회사 주장)",
+    "‘뻔하지 않은 페이지 92%’는 회사 자체 벤치마크 — 외부 검증 없음",
+    "조회·좋아요 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "매직패스가 ‘디자인 취향’ 모델 Juice-1을 공개. 프롬프트 한 줄로 이미지까지 들어간 랜딩 페이지·웹앱을 만들고, 회사 자체 벤치마크에서 뻔하지 않은 페이지 92%라고 주장. 리서치 프리뷰이고 외부 검증은 아직 없다.",
+   "body": [
+    "X 계정 @cifr_jin이 매직패스의 디자인 취향 모델 Juice-1 공개 소식을 정리했다. 프롬프트 한 줄로 이미지까지 들어간 랜딩페이지·웹앱을 만들고, 회사 자체 벤치마크에서 뻔하지 않은 페이지가 92%라고 주장한다는 내용이다.",
+    "작성자는 리서치 프리뷰이고 벤치마크도 회사가 직접 만든 것이라 외부 검증은 아직 없다는 단서를 붙였다. 조회·좋아요 수치는 미공개다(2026-12-25 확인).",
+    "뉴랑디자인 적용 — AI가 랜딩페이지 초안을 내는 속도는 빨라졌지만, 취향은 아직 회사 주장 단계다. 클라이언트 제안에는 초안 생성 시간 단축으로만 쓰고, 최종 판단은 직접 한다."
+   ],
+   "url": "https://x.com/cifr_jin/status/2129139893528129941",
+   "sns": {
+    "platform": "X",
+    "via": "X",
+    "handle": "@cifr_jin",
+    "name": "",
+    "postedAt": "2026-12-05",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "AI 랜딩 초안은 속도용으로만 쓰고, 최종 디자인 판단은 직접 내린다."
+   },
+   "image": "assets/thumbs/ins-sns-juice1.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "글반장",
+   "readMinutes": 1,
+   "id": "sns-th-ambae-one-line-2026-12-23",
+   "date": "2026-12-23",
+   "channel": "Threads",
+   "source": "@amhaengeosa.kr",
+   "keywords": [
+    "마케팅",
+    "SNS"
+   ],
+   "title": "한 줄 위로 ‘미안해 하지마 고마워 사랑해’ — 조회 45.9만이 말한 것",
+   "summary": "Threads 계정 @amhaengeosa.kr이 2026-12-23 ‘미안해 하지마 고마워 사랑해’ 한 줄을 올렸다. 2026-12-24 게시물 페이지에서 확인한 수치로 좋아요 3만 8,300, 조회 45만 9,000. 긴 설명 없이 짧은 문장 하나가 스레드 추천을 타고 퍼진 사례다.",
+   "points": [
+    "2026-12-23 게시 · 한 줄 위로 문장",
+    "좋아요 38.3K · 조회 459K (2026-12-24 게시물 페이지 확인)",
+    "좋아요율 약 8.3% (좋아요 ÷ 조회)"
+   ],
+   "quote": "미안해 하지마 고마워 사랑해",
+   "body": [
+    "Threads 계정 @amhaengeosa.kr이 2026-12-23에 ‘미안해 하지마 고마워 사랑해’라는 한 줄을 올렸다. 게시물 페이지에서 확인한 수치로 좋아요 3만 8,300, 조회 45만 9,000을 기록했다(2026-12-24 확인).",
+    "내용은 위로의 말 한 줄이 전부다. 설명도 링크도 없다. 좋아요율은 조회 대비 약 8.3%다.",
+    "글반장 적용 — 30자 안팎의 짧은 위로 문장이 SNS에서 가장 멀리 간다. 카드뉴스 문장을 고를 때 설명 없이도 통하는 한 줄을 먼저 본다."
+   ],
+   "url": "https://www.threads.com/@amhaengeosa.kr/post/DhSiPRBEeG8",
+   "sns": {
+    "platform": "Threads",
+    "via": "Threads",
+    "handle": "@amhaengeosa.kr",
+    "name": "",
+    "postedAt": "2026-12-23",
+    "metrics": {
+     "likes": "38.3K",
+     "views": "459K"
+    },
+    "metricsAsOf": "2026-12-24",
+    "metricsSource": "Threads 게시물 페이지 직접 확인 · 2026-12-24",
+    "takeaway": "설명 없이도 통하는 30자 안팎의 위로 문장을 카드뉴스 첫 장에 둔다."
+   },
+   "image": "assets/thumbs/ins-sns-oneline.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑마켓",
+   "readMinutes": 1,
+   "id": "sns-th-iboss-beauty-2026-07-21",
+   "date": "2026-07-21",
+   "channel": "Threads",
+   "source": "@iboss_official",
+   "keywords": [
+    "마케팅",
+    "사업",
+    "SNS"
+   ],
+   "title": "뷰티 브랜드, 3~4만 원 화장품을 스레드로 바이럴 — “SNS는 젊은 사람에게 맡겨라”",
+   "summary": "Threads 계정 @iboss_official이 공유한 사례. 3~4만 원대 화장품 브랜드가 스레드를 통해 바이럴에 성공한 사례와, SNS 운영은 젊은 사람에게 맡겨야 한다는 조언을 짧게 정리했다. 게시물 자체의 반응 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "3~4만 원대 화장품 브랜드의 스레드 바이럴 사례 공유",
+    "“SNS 운영은 젊은 사람에게 맡겨야 한다”는 팁",
+    "게시물 반응 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "3. 뷰티 브랜드 스레드로 대박쳤다 — 3~4만원대 화장품을 스레드를 통해 바이럴하여 큰 성과를 거둔 사례가 공유됐어. 덧붙여 SNS를 성공적으로 운영하려면 “젊은 사람에게 맡겨야 한다”는 재밌는 팁도 나왔어",
+   "body": [
+    "Threads 계정 @iboss_official이 2026-07-21 올린 글이다. 3~4만 원대 화장품 브랜드가 스레드를 통해 바이럴해 큰 성과를 거둔 사례가 공유됐다고 전한다. 덧붙여 SNS를 성공적으로 운영하려면 젊은 사람에게 맡겨야 한다는 재미있는 팁도 나왔다고 적었다.",
+    "이 게시물 자체의 조회·좋아요 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "뉴랑마켓 적용 — 저가 화장품·굿즈처럼 가격이 낮은 상품은 스레드에서 사용자 말투로 가볍게 던지는 글이 유료 광고보다 먼저 반응을 만든다는 사례. 상품 가격대별로 채널을 나눠 본다."
+   ],
+   "url": "https://www.threads.com/@iboss_official/post/DbC0Xg4iRvk",
+   "sns": {
+    "platform": "Threads",
+    "via": "Threads",
+    "handle": "@iboss_official",
+    "name": "",
+    "postedAt": "2026-07-21",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "3~4만 원대 저가 상품은 스레드에 사용자 말투로 먼저 던져 반응을 본다."
+   },
+   "image": "assets/thumbs/ins-sns-beauty.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "공통",
+   "readMinutes": 1,
+   "id": "sns-th-decadence-2026-10-02",
+   "date": "2026-10-02",
+   "channel": "Threads",
+   "source": "@decadence_in_london",
+   "keywords": [
+    "마케팅",
+    "SNS"
+   ],
+   "title": "스레드 1년, 글 하나 13만·30일 300만 조회 — “제일 어려운 건 댓글 1등”",
+   "summary": "Threads 계정 @decadence_in_london이 1년 운영 경험을 정리한 글. 글 하나 13만 조회, 30일 총조회 300만을 넘겨 봤지만 ‘댓글장원’(댓글 1등)은 몇 번 못 해 봤다고 적었다. 게시물 자체의 반응 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "글 하나 13만 조회 · 30일 총조회 300만+(작성자 경험)",
+    "스레드 1년간 가장 어려운 것은 ‘댓글장원’",
+    "게시물 반응 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "바이럴타서 글 하나 조회수 13만도 나와보고 30일 총조회수 300만도 넘게 나와봤는데, 스레드 생활 약 1년간 몇번 못해본게 있으니, 바로 댓글장원이다...",
+   "body": [
+    "Threads 계정 @decadence_in_london이 2026-10-02 스레드 생활 약 1년을 정리했다. 바이럴 타서 글 하나 조회수 13만, 30일 총조회수 300만도 넘게 나와 봤지만 댓글장원은 몇 번 못 해 봤다는 내용이다.",
+    "이 게시물 자체의 반응 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "공통 적용 — 스레드는 본문 조회수보다 댓글 경쟁이 어렵다는 운영자 경험. 글반장·뉴랑마켓 계정이 댓글을 달 때는 짧고 구체적으로, 남의 글에 먼저 말을 거는 쪽을 일과로 잡는다."
+   ],
+   "url": "https://www.threads.com/@decadence_in_london/post/Dd_MpsWiOH3",
+   "sns": {
+    "platform": "Threads",
+    "via": "Threads",
+    "handle": "@decadence_in_london",
+    "name": "",
+    "postedAt": "2026-10-02",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "스레드는 내 글만 올리지 말고 남의 글에 먼저 댓글로 들어가 말을 거는 일을 일과로 둔다."
+   },
+   "image": "assets/thumbs/ins-sns-threadsyear.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 2,
+   "id": "sns-ig-apple-diwali-2026-11-05",
+   "date": "2026-11-05",
+   "channel": "Instagram",
+   "source": "@apple",
+   "keywords": [
+    "브랜딩",
+    "뜨는 영상",
+    "SNS"
+   ],
+   "title": "애플 디왈리 릴스 : 5억 1,400만 조회 — 2026년 브랜드 릴스 최다",
+   "summary": "Apple 공식 인스타그램이 2026-11-05 올린 ‘Diwali in dance, colour and candlelight’ 릴스. 2026년 15개 브랜드 1,964개 릴스를 집계한 Head of Content에서 5억 1,400만 조회로 연간 최다를 기록했다. 댓글 2만 2,900, 좋아요율은 1,000회당 6.2(2026-12-01 집계).",
+   "points": [
+    "2026-11-05 게시 · 조회 514M (2026년 브랜드 릴스 1위)",
+    "댓글 22.9K · 좋아요 1,000회당 6.2",
+    "팔로워 3,820만 대비 바이럴리티 ×13",
+    "Head of Content 집계 · 2026-12-01"
+   ],
+   "quote": "Diwali in dance, colour and candlelight",
+   "body": [
+    "Apple 공식 인스타그램이 2026-11-05 디왈리를 맞아 ‘Diwali in dance, colour and candlelight’ 릴스를 올렸다. 브랜드 15곳의 2026년 릴스 1,964개를 집계한 Head of Content(2026-12-01)에서 5억 1,400만 조회로 연간 1위에 올랐다.",
+    "댓글 2만 2,900개, 좋아요는 1,000회당 6.2, 팔로워 3,820만 대비 바이럴리티는 13배다. 좋아요율은 높지 않지만 절대 조회가 워낙 크다.",
+    "뉴랑디자인 적용 — 명절·문화 소재를 글로벌 톤의 고품질 영상으로 만들면 브랜드 계정의 연간 대표 콘텐츠가 된다. 다만 ‘많이 본 영상 ≠ 많이 좋아한 영상’이라는 점도 함께 본다."
+   ],
+   "url": "https://www.instagram.com/reel/DfXhEy8ssE9/",
+   "sns": {
+    "platform": "Instagram",
+    "via": "Instagram",
+    "handle": "@apple",
+    "name": "Apple",
+    "postedAt": "2026-11-05",
+    "metrics": {
+     "views": "514M",
+     "comments": "22.9K",
+     "likesPer1k": "6.2",
+     "virality": "×13 · 팔로워 38.2M"
+    },
+    "metricsAsOf": "2026-12-01",
+    "metricsSource": "Head of Content 집계 · 2026-12-01 확인",
+    "takeaway": "명절·문화 소재를 고품질 영상 한 편으로 만들어 브랜드 대표 콘텐츠로 둔다."
+   },
+   "image": "assets/thumbs/ins-sns-apple.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "글반장",
+   "readMinutes": 2,
+   "id": "sns-ig-webflow-conf-2026-09-03",
+   "date": "2026-09-03",
+   "channel": "Instagram",
+   "source": "@webflow",
+   "keywords": [
+    "마케팅",
+    "뜨는 영상",
+    "SNS"
+   ],
+   "title": "웹플로우 컨퍼런스 릴스 : 1,800만 조회인데 좋아요 1,200 — 도달과 공감은 다르다",
+   "summary": "Webflow가 2026-09-03 컨퍼런스 하이라이트와 신제품 Source 발표를 담아 올린 릴스. 팔로워(16.5만)의 109배인 1,800만 조회를 기록했지만 좋아요는 1,200개(1,000회당 0.1)에 그쳤다. 도달과 좋아요가 따로 움직인다는 것을 보여 주는 사례(Head of Content, 2026-12-01).",
+   "points": [
+    "2026-09-03 게시 · 조회 18M · 좋아요 1.2K · 댓글 14",
+    "팔로워 165K 대비 바이럴리티 ×109 (15개 브랜드 중 1위)",
+    "좋아요 1,000회당 0.1",
+    "Head of Content 집계 · 2026-12-01"
+   ],
+   "quote": "Webflow Conf takeaways and the launch of Source",
+   "body": [
+    "Webflow 공식 인스타그램이 2026-09-03 Webflow Conf 하이라이트와 신제품 Source 출시를 담은 릴스를 올렸다. Head of Content 집계에서 조회 1,800만(팔로워의 109배)으로 브랜드 릴스 중 바이럴리티 1위에 올랐다.",
+    "그런데 좋아요는 1,200개, 댓글은 14개뿐이다. 좋아요율은 1,000회당 0.1이다. 같은 집계는 상위 6개 릴스가 1,000회당 0.3개 이하의 좋아요를 받았거나 좋아요 수를 숨겼다고 적었다.",
+    "글반장·뉴랑마켓 적용 — 조회수가 높다고 콘텐츠가 인정받은 것은 아니다. 성과를 볼 때는 조회·저장·댓글을 따로 본다. 반대로 도달만 목표라면 컨퍼런스·발표 현장 영상이 유리하다."
+   ],
+   "url": "https://www.instagram.com/reel/Dc1g3cBq6q4/",
+   "sns": {
+    "platform": "Instagram",
+    "via": "Instagram",
+    "handle": "@webflow",
+    "name": "Webflow",
+    "postedAt": "2026-09-03",
+    "metrics": {
+     "views": "18M",
+     "likes": "1.2K",
+     "comments": "14",
+     "virality": "×109 · 팔로워 165K"
+    },
+    "metricsAsOf": "2026-12-01",
+    "metricsSource": "Head of Content 집계 · 2026-12-01 확인",
+    "takeaway": "조회수만 보고 성과를 판단하지 말고 저장·댓글을 따로 확인한다."
+   },
+   "image": "assets/thumbs/ins-sns-webflowconf.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "공통",
+   "readMinutes": 1,
+   "id": "sns-ig-webflow-stunt-2026-09-09",
+   "date": "2026-09-09",
+   "channel": "Instagram",
+   "source": "@webflow",
+   "keywords": [
+    "마케팅",
+    "브랜딩",
+    "SNS"
+   ],
+   "title": "웹플로우 : 컨퍼런스에서 실패한 마케팅 스턴트를 그 자리에서 홍보 소재로",
+   "summary": "Webflow가 컨퍼런스에서 실패로 끝난 마케팅 스턴트를 그대로 소재로 삼아 올린 릴스. 1,030만 조회(팔로워의 62배), 댓글 32개를 기록했다(Head of Content, 2026-12-01). 실수를 공개적으로 웃음거리로 바꾸는 대응 사례다.",
+   "points": [
+    "2026-09-09 게시 · 조회 10.3M · 댓글 32",
+    "팔로워 165K 대비 바이럴리티 ×62",
+    "Head of Content 집계 · 2026-12-01"
+   ],
+   "quote": "A failed marketing stunt turned into a Webflow plug, at its conference",
+   "body": [
+    "Webflow가 2026-09-09 컨퍼런스에서 실패로 끝난 마케팅 스턴트를 ‘실패한 스턴트가 웹플로우 광고로 바뀐 이야기’로 묶어 릴스로 올렸다. 조회 1,030만(팔로워의 62배), 댓글 32개(Head of Content, 2026-12-01).",
+    "실패 자체를 숨기지 않고 유머 소재로 다시 쓰는 방식은 브랜드가 사람처럼 말할 때 통하는 전형적인 대응이다.",
+    "공통 적용 — 뉴랑마켓·글반장이 이벤트나 게시물에서 실수를 했을 때 지우고 조용히 넘기기보다, 짧게 인정하고 다음 콘텐츠 소재로 바꾸는 편이 반응을 만든다."
+   ],
+   "url": "https://www.instagram.com/reel/DdDHg26OOoL/",
+   "sns": {
+    "platform": "Instagram",
+    "via": "Instagram",
+    "handle": "@webflow",
+    "name": "Webflow",
+    "postedAt": "2026-09-09",
+    "metrics": {
+     "views": "10.3M",
+     "comments": "32",
+     "virality": "×62 · 팔로워 165K"
+    },
+    "metricsAsOf": "2026-12-01",
+    "metricsSource": "Head of Content 집계 · 2026-12-01 확인",
+    "takeaway": "실수를 지우기보다 짧게 인정하고 다음 콘텐츠의 소재로 바꾼다."
+   },
+   "image": "assets/thumbs/ins-sns-webflowstunt.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑마켓",
+   "readMinutes": 2,
+   "id": "sns-li-sarahlemoine-lofi-2026-10-01",
+   "date": "2026-10-01",
+   "channel": "LinkedIn",
+   "source": "Sarah LeMoine",
+   "keywords": [
+    "마케팅",
+    "뜨는 영상",
+    "SNS"
+   ],
+   "title": "사라 르무안 : ‘사고처럼 찍힌’ 로파이 영상이 100만 조회 — 도달의 95.5%가 비팔로워",
+   "summary": "Psycho Bunny 소셜팀의 Sarah LeMoine이 캠페인 촬영 현장에서 ‘지하철에서 몰래 찍은 듯한’ 로파이 영상을 계획적으로 만들어 올린 사례를 공유했다. 100만 조회·공유 1.2만·좋아요 2.13만, 도달의 95.5%가 비팔로워였다. ‘로파이는 적은 노력이 아니라 전략’이라는 주장이다.",
+   "points": [
+    "1M views · 12K shares · 21.3K likes",
+    "도달의 95.5%가 비팔로워 (ESPN에서 리포스트 제안)",
+    "촬영 전 ‘무조건 건질 컷’ 목록을 만들어 현장에서 확보",
+    "LinkedIn 게시글 · 2026-10-01"
+   ],
+   "quote": "The most strategic video we’ve made this year looks like an accident and it went viral! Lo-fi content is not low effort. 1M views, 12K shares, 21.3K likes, 95.5% non-follower reach",
+   "body": [
+    "Psycho Bunny 소셜팀의 Sarah LeMoine이 LinkedIn에 올린 글이다. Lane Hutson과의 브랜드 캠페인 촬영에 소셜팀이 따라가, 촬영 전에 ‘어떤 상황이든 건질 수 있는 컷’ 목록을 만들어 두고 지하철에서 몰래 찍은 듯한 영상을 계획적으로 찍었다고 적었다.",
+    "결과는 100만 조회, 공유 1.2만, 좋아요 2.13만, 도달의 95.5%가 비팔로워. ESPN에서 리포스트 문의까지 왔다고 한다. 작성자는 로파이는 결과물이 허술해 보여도 적은 노력이 아니라 전략이라고 강조했다.",
+    "뉴랑마켓 적용 — 완성도 높은 광고 영상보다 현장감 있는 세로 영상이 처음 보는 사람에게 닿는다. 촬영 나갈 때 ‘사고처럼 보이는 컷’ 목록을 미리 정해 둔다."
+   ],
+   "url": "https://www.linkedin.com/posts/sarahlemoine_the-most-strategic-video-weve-made-this-activity-7511553286005592065-l65B",
+   "sns": {
+    "platform": "기타",
+    "via": "LinkedIn",
+    "handle": "Sarah LeMoine",
+    "name": "Psycho Bunny 소셜팀",
+    "postedAt": "2026-10-01",
+    "metrics": {
+     "views": "1M",
+     "shares": "12K",
+     "likes": "21.3K",
+     "nonFollower": "95.5%"
+    },
+    "metricsAsOf": "2026-10-01",
+    "metricsSource": "LinkedIn 게시글 본문 · 2026-10-01",
+    "takeaway": "촬영 전에 ‘사고처럼 보이는 컷’ 목록을 정해 로파이 영상으로 신규 도달을 만든다."
+   },
+   "image": "assets/thumbs/ins-sns-lofi.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 2,
+   "id": "sns-li-lindsay-brand-2026-08-04",
+   "date": "2026-08-04",
+   "channel": "LinkedIn",
+   "source": "Lindsay Slipacoff Cournoyer",
+   "keywords": [
+    "브랜딩",
+    "마케팅",
+    "SNS"
+   ],
+   "title": "린지 슬리파코프 : 브랜드 마케팅에 40만 달러 — 첫 바이럴 글과 ‘브랜드가 해자’",
+   "summary": "LinkedIn 계정 Lindsay Slipacoff Cournoyer가 Anthropic·Netflix가 브랜드·콘텐츠·이벤트 역할에 최대 40만 달러를 제시했다는 소식을 다룬 글. 좋아요 1,000+·노출 37.5만으로 첫 바이럴을 기록했고, AI 글이 범람할수록 ‘진짜 브랜드 목소리’가 해자가 된다는 반응을 적었다.",
+   "points": [
+    "1,000+ likes · 375,000+ impressions (LinkedIn)",
+    "Anthropic·Netflix 브랜드·콘텐츠·이벤트 역할 최대 $400K 제시 소식",
+    "AI가 만든 글이 비슷해질수록 브랜드 목소리가 해자라는 주장",
+    "LinkedIn 게시글 · 2026-08-04"
+   ],
+   "quote": "As AI slop proliferates and everything starts sounding the same, a real brand with a real voice, one that creates content and event experiences that make people feel things, becomes the moat.",
+   "body": [
+    "브랜드 마케팅 전문가 Lindsay Slipacoff Cournoyer가 LinkedIn에 올린 글이다. Anthropic과 Netflix가 브랜드·콘텐츠·이벤트 역할에 최대 40만 달러를 제시했다는 소식을 다뤘다. 노출 37.5만·좋아요 1,000+로 첫 바이럴을 기록했다고 적었다.",
+    "작성자는 AI가 만든 글이 범람하고 모든 것이 비슷하게 들리기 시작할수록, 진짜 목소리를 가진 브랜드가 해자가 된다고 정리했다.",
+    "뉴랑디자인 적용 — 로고·템플릿보다 브랜드 목소리(말투·관점)가 가격을 받는다. 제안서와 카드뉴스에서 ‘이 브랜드는 이렇게 말한다’는 한 줄을 먼저 정한다."
+   ],
+   "url": "https://www.linkedin.com/posts/lindsay-slipacoff-cournoyer-6963258_1000-likes-over-375000-impressions-my-activity-7490387323126185984-4cdE",
+   "sns": {
+    "platform": "기타",
+    "via": "LinkedIn",
+    "handle": "Lindsay Slipacoff Cournoyer",
+    "name": "",
+    "postedAt": "2026-08-04",
+    "metrics": {
+     "likes": "1,000+",
+     "impressions": "375,000+"
+    },
+    "metricsAsOf": "2026-08-04",
+    "metricsSource": "LinkedIn 게시글 본문 · 2026-08-04",
+    "takeaway": "로고보다 브랜드의 말투와 관점을 먼저 정하고, 그것을 ‘해자’로 제안한다."
+   },
+   "image": "assets/thumbs/ins-sns-brandmoat.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 2,
+   "id": "sns-yt-successai-design-2026-12-03",
+   "date": "2026-12-03",
+   "channel": "YouTube",
+   "source": "성공지식백과",
+   "keywords": [
+    "AI",
+    "디자인"
+   ],
+   "title": "성공지식백과 : AI 디자인 1위의 정체 — 게슈탈트 1,941점 vs 사람 1,746점",
+   "summary": "유튜브 채널 성공지식백과가 6분 53초로 AI 디자인 순위를 정리한 영상. 게슈탈트 1,941점, 사람 디자이너 1,746점, AI 티 점수는 사람 0.9·게슈탈트 1.2라는 수치와 디자이너가 꼽은 AI 티 패턴을 다룬다. 조회·좋아요 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "게슈탈트 1,941점 · 사람 디자이너 1,746점",
+    "AI 티 점수: 사람 0.9 · 게슈탈트 1.2",
+    "디자이너가 꼽은 AI 티 패턴과 모델별 화살표 버릇",
+    "조회·좋아요 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "AI 디자인 1위의 정체를 6분 53초로 정리 — 게슈탈트 1,941점, 사람 디자이너 1,746점, AI 티 점수는 사람 0.9·게슈탈트 1.2.",
+   "body": [
+    "유튜브 채널 성공지식백과가 AI 디자인 순위를 6분 53초로 정리한 영상이다. 게슈탈트가 1,941점으로 사람 디자이너(1,746점)보다 높게 나왔다는 순위와 함께, AI 티 점수는 사람 0.9·게슈탈트 1.2로 제시한다.",
+    "영상은 디자이너들이 꼽은 AI 티 패턴과 모델별 화살표 버릇까지 짚는다. 조회·좋아요 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "뉴랑디자인 적용 — AI가 만든 결과물에서 AI 티를 빼는 체크리스트로 쓸 수 있다. 카드뉴스·상세페이지 점검 때 같은 패턴(과한 화살표·기본 아이콘·뻔한 그라데이션)을 먼저 지운다."
+   ],
+   "url": "https://www.youtube.com/watch?v=F1PKfbB_e7s",
+   "sns": {
+    "platform": "기타",
+    "via": "YouTube",
+    "handle": "성공지식백과",
+    "name": "YouTube",
+    "postedAt": "2026-12-03",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "AI 결과물 점검표로 ‘AI 티’ 패턴(과한 화살표·기본 아이콘)을 먼저 지운다."
+   },
+   "image": "assets/thumbs/ins-sns-aidesign1.webp"
+  },
+  {
+   "kind": "sns",
+   "target": "뉴랑디자인",
+   "readMinutes": 1,
+   "id": "sns-yt-johnkoba-design-2026-12-04",
+   "date": "2026-12-04",
+   "channel": "YouTube",
+   "source": "JohnKOBA Design",
+   "keywords": [
+    "AI",
+    "디자인",
+    "성공"
+   ],
+   "title": "존코바 : AI가 다 해주는데 디자인·영상을 왜 배워야 할까 — 11개 질문",
+   "summary": "유튜브 채널 JohnKOBA Design이 교수·학생·취준생에게 ‘AI가 다 해주는데 디자인·영상을 왜 배워야 하는지’를 11개 질문으로 물은 영상. 조회·좋아요 수치는 미공개(2026-12-25 확인).",
+   "points": [
+    "교수·학생·취준생에게 던진 11개 질문",
+    "AI 시대에 디자인·영상을 배우는 이유",
+    "조회·좋아요 수치 미공개 (2026-12-25 확인)"
+   ],
+   "quote": "AI가 다 해주는데 디자인·영상을 왜 배워야 하는지, 교수·학생·취준생에게 11개 질문으로 물은 영상.",
+   "body": [
+    "유튜브 채널 JohnKOBA Design이 ‘AI가 다 해주는데 디자인·영상을 왜 배워야 하는지’를 주제로 교수·학생·취준생에게 11개 질문을 던진 영상이다.",
+    "조회·좋아요 수치는 확인하지 못해 미공개로 둔다(2026-12-25 확인).",
+    "뉴랑디자인 적용 — 15년 차 디자이너의 포트폴리오·면접 답변에서 AI로 대체되지 않는 판단을 설명하는 근거로 쓸 수 있다. 무엇을 만들지 고르는 일, 왜 그렇게 만들었는지 말하는 일이 남는다."
+   ],
+   "url": "https://www.youtube.com/watch?v=80ZRQViPSUQ",
+   "sns": {
+    "platform": "기타",
+    "via": "YouTube",
+    "handle": "JohnKOBA Design",
+    "name": "YouTube",
+    "postedAt": "2026-12-04",
+    "metrics": {},
+    "metricsAsOf": "2026-12-25",
+    "metricsSource": "미공개 · 2026-12-25 확인",
+    "takeaway": "‘무엇을 왜 만들지 고르는 일’을 15년 차 디자이너의 차별점으로 정리한다."
+   },
+   "image": "assets/thumbs/ins-sns-why-design.webp"
   }
  ]
 }
