@@ -356,6 +356,7 @@ input,select,textarea{font-family:inherit}
 .sns-take{padding-top:8px;border-top:1px solid var(--line);font-size:12.8px;line-height:1.55;color:var(--ink)}
 .sns-take b{display:block;margin-bottom:2px;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--accent)}
 .sns-take span{display:block}
+.sns-by{margin-left:5px;font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap}
 .d-sns{margin:0 0 16px;display:flex;flex-direction:column;gap:8px}
 .d-sns-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--sub)}
 .d-sns-top .sns-origin{margin-left:auto;font-weight:700;color:var(--accent);text-decoration:none}
@@ -1141,7 +1142,7 @@ blockquote{
 <script>
 (() => {
   "use strict";
-  const SCHEMA = 9;
+  const SCHEMA = 10;
   const KEY = { theme:'ih.theme', items:'ih.items', colls:'ih.collections', read:'ih.read', mark:'ih.bookmarks', like:'ih.like', kw:'ih.keywords', ch:'ih.channels', schema:'ih.schema', updated:'ih.updated', skip:'ih.skip', del:'ih.deleted', dislike:'ih.dislikedLog', cand:'ih.excludedCandidates', sort:'ih.sort', catOpen:'ih.catOpen' };
   const DEFAULT_KW = ['성공','AI','디자인','사업','마케팅','브랜딩','뜨는 영상'];
   const DEFAULT_CH = ['YouTube','X','Threads','Facebook','Web'];
@@ -1771,7 +1772,8 @@ blockquote{
     return `<span class="sns-metric-list">${body}</span>${asof}`;
   }
   function snsSrcHtml(it) {
-    return `<span class="src"><span class="srck" data-k="SNS">SNS</span><span class="srcname">${esc(snsVia(it))}</span></span>`;
+    const by = it.sns && it.sns.collectedBy ? `<span class="sns-by">수집 ${esc(it.sns.collectedBy)}</span>` : '';
+    return `<span class="src"><span class="srck" data-k="SNS">SNS</span><span class="srcname">${esc(snsVia(it))}</span>${by}</span>`;
   }
   function snsMetaHtml(it) {
     const s = it.sns || {};
@@ -2229,6 +2231,7 @@ blockquote{
         <div class="d-sns-top">
           <span class="sns-pf" data-p="${esc(snsPlatform(it))}">${esc(snsVia(it))}</span>
           ${snsMetaHtml(it)}
+          ${s.collectedBy ? `<span class="sns-by">수집 ${esc(s.collectedBy)}</span>` : ''}
           <a class="sns-origin" href="${esc(it.url || '#')}" target="_blank" rel="noopener">원문 게시물 ↗</a>
         </div>
         <div class="sns-metrics">${snsMetricsHtml(it)}</div>

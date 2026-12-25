@@ -4,7 +4,7 @@
 GitHub Pages 정적 사이트 (HTML 1장 + `insights.json`), 서버·로그인·PIN 없음.
 
 - 라이브: <https://newrangx.github.io/insight-hub/>
-- 데이터: `insights.json` (주제 컬렉션 · 카드 47건 = 일반 인사이트 23 + SNS 인기글 24), `benchmarks.json` (벤치마킹 인사이트 20건), `data/playbook.json` (쉬운 AI 활용 팁 14건)
+- 데이터: `insights.json` (주제 컬렉션 · 카드 56건 = 일반 인사이트 23 + SNS 인기글 33), `benchmarks.json` (벤치마킹 인사이트 20건), `data/playbook.json` (쉬운 AI 활용 팁 14건)
 
 ## 2026-12-25 변경
 - **상단 `SNS 인기글` 탭 · 플랫폼 필터 추가** — 상단 읽음 상태 바에 `안 읽은 글 / 읽은 글 / SNS 인기글` 세 번째 탭. 선택하면 날짜·관심 카테고리 바 대신 플랫폼 필터(`전체 / X / Threads / Instagram / 기타`)를 보여 준다. 검색·보관(`dsync` flags.mark)·읽음·좋아요·관심 없음·삭제는 일반 카드와 같은 id·같은 동기화를 그대로 쓴다.
@@ -15,6 +15,10 @@ GitHub Pages 정적 사이트 (HTML 1장 + `insights.json`), 서버·로그인·
   - 썸네일 24장은 `scripts/gen_sns_thumbs.py`로 생성(`assets/thumbs/ins-sns-*.webp`).
   - `SCHEMA` 8 → 9 (로컬 캐시 `ih.items`를 비우고 새 `insights.json`을 다시 읽게 함). 기존 인사이트 23건·컬렉션 7개·UNFOLD는 그대로다.
   - 상단 `SNS 인기글` 목록은 `안 읽은 글 / 읽은 글` 목록과 섞지 않는다. `보관 / 좋아요 / 관심 없음 / 삭제` 목록에는 SNS 글도 함께 나온다.
+- **AI팀(지과장·뮤대리) 회수분 9건 추가** (`kind: "sns"`, 20:31~20:32 요청 → 21:00 회수·검수) — YouTube 2(지과장) · Threads 2(뮤대리) · Instagram 5(뮤대리). 게시일 2026-11-30 ~ 2026-12-22.
+  - 원문 페이지를 브라우저로 직접 열어 제목·계정·게시일·지표를 다시 확인한 것만 넣었다(2026-12-25 확인). 조회·좋아요가 낮은 글(YouTube 조회 1,395 이하 5건, Instagram 좋아요 24 이하·Threads 조회 212 등)은 제외했다.
+  - 카드·상세 하단에 `수집 지과장` / `수집 뮤대리` 표시(`sns.collectedBy`).
+  - 썸네일 9장 추가(`gen_sns_thumbs.py`, `ins-sns-*.webp`). `SCHEMA` 9 → 10.
 
 ## 2026-12-24 변경
 - **사이트 이름 `오늘의 인사이트 허브` → `오늘의 인사이트`** — `<title>`, 헤더 브랜드, 푸터, README.
@@ -68,7 +72,7 @@ SNS AI 벤치마킹 20선(별도 사이트 `projects/sns-ai-benchmark-board`)을
 | 취향 리포트 | 읽음(+1)·좋아요(+2)·북마크(+1.5)·관심 없음(−2)으로 쌓은 선호/비선호 키워드·분야·출처·채널. JSON 복사·내려받기·초기화 |
 
 카드 필드: 썸네일 · 키워드(관심 카테고리) · 읽기 시간 · 제목(`대상 : 부제`) · 요약(카드 본문 4~6문장, 8줄까지 노출) · 본문(상세, 3문단) · 핵심 포인트 · 출처/날짜 · 원문.
-SNS 인기글 카드(`kind: "sns"`)는 여기에 `sns: {platform, via, handle, name, takeaway, metrics, metricsAsOf, metricsSource}`가 더해져 플랫폼 배지 · 계정 · 지표 · 적용 포인트를 보여 줍니다.
+SNS 인기글 카드(`kind: "sns"`)는 여기에 `sns: {platform, via, handle, name, takeaway, metrics, metricsAsOf, metricsSource, collectedBy}`가 더해져 플랫폼 배지 · 계정 · 지표 · 적용 포인트를 보여 줍니다. `collectedBy`는 수집한 AI팀(지과장·뮤대리) 표기용입니다.
 카드 상단에는 **관심 카테고리만** 표시합니다(`AI`, `사업`, `국내 노트` …). 채널 약어(WEB·YT)와 적용 분야 배지(뉴랑디자인·뉴랑마켓)는 화면에서 뺐고, 적용 분야는 관리자 모드와 취향 점수에만 남아 있습니다.
 
 **출처 표기**: 매체를 알아볼 수 있는 곳만 이름을 보여 주고 성격을 배지로 구분한다.
@@ -106,7 +110,7 @@ SNS 인기글 카드(`kind: "sns"`)는 여기에 `sns: {platform, via, handle, n
 2. 저장소까지 반영하려면 **insights.json 내려받기** → 이 폴더의 `insights.json`과 교체 → 커밋·푸시
 
 같은 화면에서 **주제 컬렉션**도 고칠 수 있습니다. 새 주제를 만들면 카드 편집에서 골라 담습니다.
-썸네일은 카드 데이터의 `image` 필드에 `assets/thumbs/…webp` 경로를 넣으면 표시됩니다(상단 인사이트 23건 + SNS 인기글 24건 모두 로컬 WebP, 외부 URL 없음). 로드에 실패하면 이미지 영역만 조용히 사라집니다.
+썸네일은 카드 데이터의 `image` 필드에 `assets/thumbs/…webp` 경로를 넣으면 표시됩니다(상단 인사이트 23건 + SNS 인기글 33건 모두 로컬 WebP, 외부 URL 없음). 로드에 실패하면 이미지 영역만 조용히 사라집니다.
 SNS 인기글 썸네일은 `python3 scripts/gen_sns_thumbs.py`로 다시 그립니다(`gen_thumbs.py`의 render를 그대로 씀).
 
 Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 링크를 붙여넣어 직접 추가하세요.
@@ -114,11 +118,11 @@ Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니�
 ## 파일
 
 - `index.html` — 화면 전체 (스타일·스크립트 포함, 외부 의존은 Pretendard CDN 하나)
-- `insights.json` — 주제 컬렉션 · 카드 데이터 47건 (일반 23 · SNS 인기글 24)
+- `insights.json` — 주제 컬렉션 · 카드 데이터 56건 (일반 23 · SNS 인기글 33)
 - `benchmarks.json` — 벤치마킹 인사이트 20건
 - `data/playbook.json` — 쉬운 AI 활용 팁 14건 (SNS 4 · 블로그 10)
-- `assets/thumbs/` — 카드 썸네일 WebP 81장 (`ins-*` 47 · `bm-*` 20 · `pb-*` 14). 상단 인사이트 대부분은 `scripts/fetch_ins_thumbs.py`로 원문 이미지에서 내려받고, 나머지는 `scripts/gen_thumbs.py`·`scripts/gen_sns_thumbs.py`로 그린다
-- `scripts/gen_sns_thumbs.py` — SNS 인기글 썸네일 24장 생성기(`ins-sns-*.webp`)
+- `assets/thumbs/` — 카드 썸네일 WebP 90장 (`ins-*` 56 · `bm-*` 20 · `pb-*` 14). 상단 인사이트 대부분은 `scripts/fetch_ins_thumbs.py`로 원문 이미지에서 내려받고, 나머지는 `scripts/gen_thumbs.py`·`scripts/gen_sns_thumbs.py`로 그린다
+- `scripts/gen_sns_thumbs.py` — SNS 인기글 썸네일 33장 생성기(`ins-sns-*.webp`)
 - `data/parked-insights-2026-12-11.json` — 2026-12-11 엄선 정비로 화면에서 뺀 카드 20건 보존본(관리자 모드 import로 되살릴 수 있음)
 - `data/parked-sns-2026-12-18.json` — 2026-12-18 화면에서 내린 SNS 화제 글 7건 보존본
 - `preview/` — 라이트·다크·상세·모바일 스크린샷, v3·v4·v5·v6 화면(`v3_`, `v4_`, `v5_`, `v6_`)
