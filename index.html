@@ -256,7 +256,7 @@ input,select,textarea{font-family:inherit}
 }
 
 /* ── archive / filters ────────────────── */
-.archive{margin-top:40px}
+.archive{margin-top:40px;scroll-margin-top:72px}
 .arch-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .arch-head h2{font-size:19px;font-weight:800;letter-spacing:-.024em;margin:0}
 .arch-count{font-size:12.5px;color:var(--mute);font-weight:600}
@@ -363,6 +363,16 @@ input,select,textarea{font-family:inherit}
 .d-sns-top .sns-origin:hover{text-decoration:underline}
 .d-sns .sns-metrics{font-size:13px}
 .d-sns .sns-take{font-size:13.4px}
+/* NEW 배지 · 오늘 신규 요약 줄 · SNS 정렬 */
+.sns-new{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.newline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);text-align:left;font-size:13px;font-weight:700;color:var(--sub)}
+.newline:hover{border-color:var(--line-hover)}
+.newline .newline-t{color:var(--ink)}
+.newline .newline-go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+.newline:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.snshead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.snshead .snsbar{margin-top:0;flex:1 1 auto;min-width:0}
+.snshead .sortseg{margin-left:auto;flex:none}
 
 .btn{
   height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);
@@ -618,6 +628,8 @@ blockquote{
   .stat-toggles{flex:1 1 100%}
   .stat-toggles .mini-btn{flex:1;justify-content:center;height:32px;font-size:12.5px}
   .statsbar .mini-btn{height:32px;font-size:12.5px}
+  .newline{font-size:12.5px;padding:8px 11px;gap:6px}
+  .newline .newline-go{font-size:12px}
   #dTitle{font-size:19px}
   .drawer-panel{width:100vw;border-left:0}
   .frow-label{display:none}
@@ -816,6 +828,12 @@ blockquote{
     <button class="mini-btn" id="tasteBtn" type="button" title="내 취향 리포트">취향</button>
   </div>
 
+  <button class="newline" id="snsNewLine" type="button" hidden>
+    <span class="sns-new">NEW</span>
+    <span class="newline-t" id="snsNewText"></span>
+    <span class="newline-go" id="snsNewGo">SNS 인기글에서 보기 →</span>
+  </button>
+
   <!-- ── 관심 카테고리 (접기) ── -->
   <div class="catwrap" id="catWrap">
     <button class="cathead" id="catToggle" type="button" aria-expanded="true">
@@ -844,8 +862,14 @@ blockquote{
         <span>필터</span>
       </button>
     </div>
-    <p class="sns-note" id="snsNote" hidden>SNS에서 실제로 반응이 컸던 글만 모았습니다. 조회·좋아요·리포스트 수치는 확인한 날짜와 함께 적었고, 확인하지 못한 값은 ‘미공개’로 둡니다.</p>
-    <div class="snsbar" id="snsBar" role="group" aria-label="SNS 플랫폼" hidden></div>
+    <p class="sns-note" id="snsNote" hidden>SNS에서 실제로 반응이 컸던 글만 모았습니다. 최근에 수집한 글부터 보여 주고, 오른쪽에서 <b>수집일순 ↔ 게시일순</b>으로 바꿀 수 있습니다. 조회·좋아요·리포스트 수치는 확인한 날짜와 함께 적었고, 확인하지 못한 값은 ‘미공개’로 둡니다.</p>
+    <div class="snshead" id="snsHead" hidden>
+      <div class="snsbar" id="snsBar" role="group" aria-label="SNS 플랫폼"></div>
+      <div class="sortseg" id="snsSortSeg" role="group" aria-label="SNS 인기글 정렬 방식">
+        <button type="button" data-sns-sort="collected" aria-pressed="true" title="최근에 수집한 글부터 (신규 먼저)">수집일순</button>
+        <button type="button" data-sns-sort="posted" aria-pressed="false" title="게시일 최신순">게시일순</button>
+      </div>
+    </div>
     <div class="filters" id="filters" hidden>
       <div class="frow" id="kwRow"><span class="frow-label">키워드</span></div>
       <div class="frow" id="chRow"><span class="frow-label">채널</span></div>
@@ -923,7 +947,7 @@ blockquote{
     <div>단축키 <kbd>T</kbd> 테마 · <kbd>A</kbd> 관리자 · <kbd>/</kbd> 검색 · <kbd>J</kbd><kbd>K</kbd> 이동 · <kbd>Enter</kbd> 상세 · <kbd>M</kbd> 읽음 · <kbd>L</kbd> 좋아요 · <kbd>B</kbd> 보관 · <kbd>S</kbd> 관심 없음 · <kbd>Delete</kbd> 삭제 · <kbd>Esc</kbd> 닫기</div>
     <div>상세·관리자 패널은 오른쪽으로 밀어 닫을 수 있습니다. 상세에서 <b>관심 없음</b>이나 <b>삭제</b>를 누르면 6초 안에 <b>실행취소</b>, ‘관심 없음’·‘삭제’ 목록에서 언제든 되살릴 수 있습니다. 기본 화면은 ‘안 읽은 글’이고 읽으면 목록에서 바로 사라지며, 읽은 글은 ‘읽은 글’에서 다시 볼 수 있습니다.</div>
     <div>카드나 벤치마킹 항목을 <b>왼쪽으로 밀면</b> 관심 없음·숨김 처리되고 <b>실행취소</b> 토스트가 뜹니다.</div>
-    <div>상단 <b>SNS 인기글</b> 탭은 X·Threads·Instagram·LinkedIn·유튜브에 실제로 올라온 글을 모은 곳입니다. 수치는 확인한 날짜를 함께 적고, 확인하지 못한 값은 <b>미공개</b>로 둡니다. 플랫폼 필터·검색·보관도 그대로 쓸 수 있습니다.</div>
+    <div>상단 <b>SNS 인기글</b> 탭은 X·Threads·Instagram·LinkedIn·유튜브에 실제로 올라온 글을 모은 곳입니다. 기본은 <b>수집일순</b>이라 가장 최근에 수집한 글(상단 요약 줄의 <b>NEW</b>)이 맨 위에 오고, <b>수집일순 ↔ 게시일순</b> 버튼으로 바꿔 볼 수 있습니다. 수치는 확인한 날짜를 함께 적고, 확인하지 못한 값은 <b>미공개</b>로 둡니다. 플랫폼 필터·검색·보관도 그대로 쓸 수 있습니다.</div>
     <div>Threads·Facebook은 공개 검색 API가 없어 자동 수집하지 않습니다. 관리자 모드(<kbd>A</kbd>)에서 링크를 붙여넣으면 바로 카드가 됩니다.</div>
     <div>맨 아래 <b>벤치마킹 인사이트</b>는 SNS 사례를 지금 쓰는 툴 기준으로 다시 골라 실무 적용과 실행 팁으로 정리한 목록이고, <b>쉬운 AI 활용 팁</b>은 개발 지식 없이 바로 쓸 수 있는 팁 14건을 SNS·블로그에서 골라 담아 나란히 비교하는 목록입니다.</div>
     <div>마지막 업데이트 <span class="num" id="footUpdated">—</span></div>
@@ -1142,8 +1166,8 @@ blockquote{
 <script>
 (() => {
   "use strict";
-  const SCHEMA = 10;
-  const KEY = { theme:'ih.theme', items:'ih.items', colls:'ih.collections', read:'ih.read', mark:'ih.bookmarks', like:'ih.like', kw:'ih.keywords', ch:'ih.channels', schema:'ih.schema', updated:'ih.updated', skip:'ih.skip', del:'ih.deleted', dislike:'ih.dislikedLog', cand:'ih.excludedCandidates', sort:'ih.sort', catOpen:'ih.catOpen' };
+  const SCHEMA = 11;
+  const KEY = { theme:'ih.theme', items:'ih.items', colls:'ih.collections', read:'ih.read', mark:'ih.bookmarks', like:'ih.like', kw:'ih.keywords', ch:'ih.channels', schema:'ih.schema', updated:'ih.updated', skip:'ih.skip', del:'ih.deleted', dislike:'ih.dislikedLog', cand:'ih.excludedCandidates', sort:'ih.sort', snsSort:'ih.snsSort', catOpen:'ih.catOpen' };
   const DEFAULT_KW = ['성공','AI','디자인','사업','마케팅','브랜딩','뜨는 영상'];
   const DEFAULT_CH = ['YouTube','X','Threads','Facebook','Web'];
   const DEFAULT_TG = ['뉴랑디자인','뉴랑마켓','글반장','재취업','공통'];
@@ -1183,6 +1207,7 @@ blockquote{
     items: [], collections: [], updated: '',
     read: new Set(), mark: new Set(), like: new Set(), collapsed: new Set(), skip: new Set(), del: new Set(),
     sort: 'date',
+    snsSort: 'collected',
     keywords: DEFAULT_KW.slice(), channels: DEFAULT_CH.slice(), targets: DEFAULT_TG.slice(),
     filter: { kw:'전체', ch:'전체', st:'안 읽음', date:'전체', q:'', platform:'전체' },
     cat: '전체',
@@ -1202,6 +1227,43 @@ blockquote{
   const snsPlatform = it => (it.sns && it.sns.platform) || '기타';
   const snsVia = it => (it.sns && (it.sns.via || it.sns.platform)) || '기타';
   const activeSnsItems = () => state.items.filter(it => isSns(it) && !state.skip.has(it.id) && !state.del.has(it.id));
+
+  /* 수집일(collectedAt) — AI팀이 수집한 날. 가장 최근 수집분에 NEW 배지를 붙이고, SNS 인기글 기본 정렬을 '수집일순'으로 둔다. */
+  let snsLatestDate = '';
+  const snsCollectedAt = it => (it.sns && it.sns.collectedAt) || '';
+  function refreshSnsMeta() {
+    snsLatestDate = state.items.reduce((mx, it) => {
+      const d = isSns(it) ? snsCollectedAt(it) : '';
+      return d > mx ? d : mx;
+    }, '');
+  }
+  const isNewSns = it => { const d = snsCollectedAt(it); return !!d && d === snsLatestDate; };
+  function kstDate(d = new Date()) { return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  function snsNewSummary() {
+    if (!snsLatestDate) return null;
+    const list = state.items.filter(it => isSns(it) && isNewSns(it));
+    if (!list.length) return null;
+    const counts = {};
+    list.forEach(it => { const k = (it.sns && it.sns.collectedBy) || '기타'; counts[k] = (counts[k] || 0) + 1; });
+    const order = ['지과장', '뮤대리'];
+    const rank = k => { const i = order.indexOf(k); return i < 0 ? 99 : i; };
+    const byTxt = Object.keys(counts).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)).map(k => `${k} ${counts[k]}`).join(' · ');
+    const isToday = snsLatestDate === kstDate();
+    return {
+      date: snsLatestDate, count: list.length, byTxt, isToday,
+      text: `${isToday ? '오늘' : fmtShort(snsLatestDate)} 신규 ${list.length}건 (${byTxt})`
+    };
+  }
+  function snsFirstShown() { return Math.max(PAGE, state.snsSort === 'posted' ? 0 : ((snsNewSummary() || {}).count || 0)); }
+  function renderSnsNewLine() {
+    const el = $('#snsNewLine');
+    if (!el) return;
+    const s = snsNewSummary();
+    if (!s) { el.hidden = true; return; }
+    $('#snsNewText').textContent = `${s.text} · ${s.date} 수집`;
+    $('#snsNewGo').hidden = state.filter.st === 'SNS';
+    el.hidden = false;
+  }
 
   const ls = {
     get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch { return fb; } },
@@ -1496,10 +1558,14 @@ blockquote{
   }
   const activeItems = () => state.items.filter(it => !state.skip.has(it.id) && !state.del.has(it.id));
   function sortItems(list) {
-    const readRank = it => (state.filter.st === 'SNS' ? 0 : (state.read.has(it.id) ? 1 : 0));
+    const snsView = state.filter.st === 'SNS';
+    const readRank = it => (snsView ? 0 : (state.read.has(it.id) ? 1 : 0));
+    /* SNS 인기글 기본(수집일순): 최근에 수집한 글부터. 같은 수집일·기존 글은 게시일 최신순. */
+    const snsRank = (a, b) => (snsView && state.snsSort !== 'posted' ? snsCollectedAt(b).localeCompare(snsCollectedAt(a)) : 0);
     return list.slice().sort((a, b) =>
       readRank(a) - readRank(b)
-      || (state.sort === 'interest' ? tasteScore(b) - tasteScore(a) : 0)
+      || snsRank(a, b)
+      || (!snsView && state.sort === 'interest' ? tasteScore(b) - tasteScore(a) : 0)
       || String(b.date || '').localeCompare(String(a.date || ''))
       || (b.id > a.id ? 1 : -1));
   }
@@ -1547,6 +1613,7 @@ blockquote{
   }
   function syncSortUI() {
     $$('#sortSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
+    $$('#snsSortSeg button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.snsSort === 'posted' ? 'posted' : 'collected') === state.snsSort)));
     $$('#readSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === state.filter.st)));
     $('#statLikeBtn').setAttribute('aria-pressed', String(state.filter.st === '좋아요'));
     $('#statMarkBtn').setAttribute('aria-pressed', String(state.filter.st === '북마크'));
@@ -1772,7 +1839,9 @@ blockquote{
     return `<span class="sns-metric-list">${body}</span>${asof}`;
   }
   function snsSrcHtml(it) {
-    const by = it.sns && it.sns.collectedBy ? `<span class="sns-by">수집 ${esc(it.sns.collectedBy)}</span>` : '';
+    const s = it.sns || {};
+    const cAt = s.collectedAt ? ` · 수집일 ${esc(s.collectedAt)}` : '';
+    const by = s.collectedBy ? `<span class="sns-by">수집 ${esc(s.collectedBy)}${cAt}</span>` : '';
     return `<span class="src"><span class="srck" data-k="SNS">SNS</span><span class="srcname">${esc(snsVia(it))}</span>${by}</span>`;
   }
   function snsMetaHtml(it) {
@@ -1801,6 +1870,7 @@ blockquote{
     el.innerHTML = `
       ${thumb}
       <div class="badges">
+        ${sns && isNewSns(it) ? `<span class="sns-new" title="${esc(snsCollectedAt(it))} 수집">NEW</span>` : ''}
         ${sns ? `<span class="sns-pf" data-p="${esc(snsPlatform(it))}">${esc(snsVia(it))}</span>` : ''}
         ${catChips(it)}
         ${it.readMinutes ? `<span class="rt num">${it.readMinutes}분</span>` : ''}
@@ -1814,7 +1884,7 @@ blockquote{
       <div class="card-foot">
         ${sns ? snsSrcHtml(it) : srcHtml(it)}
         <span class="sep"></span>
-        <span class="num">${fmtShort(it.date)}</span>
+        <span class="num">${sns ? '게시 ' : ''}${fmtShort(it.date)}</span>
         ${it.url ? `<a class="origin" href="${esc(it.url)}" target="_blank" rel="noopener">원문 ↗</a>` : ''}
         <span class="state ${isRead ? '' : 'on'}">${isRead ? '읽음' : '안 읽음'}</span>
       </div>
@@ -1869,7 +1939,7 @@ blockquote{
       `<button class="chip" type="button" data-platform="${esc(p)}" aria-pressed="${state.filter.platform === p}">${esc(p)}<span class="c num">${p === '전체' ? active.length : (counts[p] || 0)}</span></button>`).join('');
     $$('#snsBar button').forEach(b => b.onclick = () => {
       state.filter.platform = b.dataset.platform;
-      state.shown = PAGE;
+      state.shown = b.dataset.platform === '전체' ? snsFirstShown() : PAGE;
       renderSnsBar();
       renderArchive();
     });
@@ -1937,7 +2007,7 @@ blockquote{
     }
     $('#archiveCount').textContent = state.filter.st === 'SNS'
       ? (state.filter.platform === '전체' && !state.filter.q.trim()
-        ? `SNS ${all.length}건`
+        ? `SNS ${all.length}건${snsNewSummary() ? ` · ${snsNewSummary().text}` : ''}`
         : `${all.length}건 · SNS 전체 ${activeSnsItems().length}건`)
       : (isFiltering() ? `${all.length}건 · 전체 ${activeItems().length}건` : `${all.length}건`);
     updateStats();
@@ -1952,7 +2022,9 @@ blockquote{
     $('#catWrap').hidden = snsView;
     $('#dateRow').hidden = snsView;
     $('#snsNote').hidden = !snsView;
+    $('#snsHead').hidden = !snsView;
     $('#snsBar').hidden = !snsView;
+    $('#sortSeg').hidden = snsView;
     $('#filterToggle').hidden = snsView;
     const deep = g.kw !== '전체' || g.ch !== '전체' || g.date !== '전체' || !!g.q.trim();
     $('#filters').hidden = snsView ? true : !(state.filtersOpen || deep);
@@ -2122,6 +2194,7 @@ blockquote{
   }
 
   function updateStats() {
+    refreshSnsMeta();
     const active = activeItems();
     const core = active.filter(it => !isSns(it));
     const total = core.length;
@@ -2139,6 +2212,7 @@ blockquote{
     $('#statBar').style.width = total ? `${Math.round(readN / total * 100)}%` : '0%';
     $('#admCount').textContent = `(${state.items.length})`;
     renderTaste();
+    renderSnsNewLine();
   }
 
   /* ── 상세 드로어 ──────────────────────── */
@@ -2231,7 +2305,8 @@ blockquote{
         <div class="d-sns-top">
           <span class="sns-pf" data-p="${esc(snsPlatform(it))}">${esc(snsVia(it))}</span>
           ${snsMetaHtml(it)}
-          ${s.collectedBy ? `<span class="sns-by">수집 ${esc(s.collectedBy)}</span>` : ''}
+          ${isNewSns(it) ? `<span class="sns-new" title="${esc(snsCollectedAt(it))} 수집">NEW</span>` : ''}
+          ${s.collectedBy ? `<span class="sns-by">수집 ${esc(s.collectedBy)}${s.collectedAt ? ` · 수집일 ${esc(s.collectedAt)}` : ''}</span>` : ''}
           <a class="sns-origin" href="${esc(it.url || '#')}" target="_blank" rel="noopener">원문 게시물 ↗</a>
         </div>
         <div class="sns-metrics">${snsMetricsHtml(it)}</div>
@@ -2613,11 +2688,14 @@ blockquote{
   function setStatus(next) {
     if (next === 'SNS') {
       state.filter.kw = '전체'; state.filter.ch = '전체'; state.filter.date = '전체'; state.cat = '전체';
+      state.shown = snsFirstShown();
     } else if (state.filter.st === 'SNS') {
       state.filter.platform = '전체';
+      state.shown = PAGE;
+    } else {
+      state.shown = PAGE;
     }
     state.filter.st = next;
-    state.shown = PAGE;
     renderCatBar(); renderDates(); renderFilters(); renderCollections(); applyView(); renderArchive(); syncSortUI();
   }
   function pickStatus(next) {
@@ -2662,6 +2740,24 @@ blockquote{
     syncSortUI(); renderCollections(); renderArchive();
     toast(state.sort === 'interest' ? '내 관심 점수 순으로 정렬합니다.' : '최신 순으로 정렬합니다.');
   });
+  $$('#snsSortSeg button').forEach(b => b.onclick = () => {
+    state.snsSort = b.dataset.snsSort === 'posted' ? 'posted' : 'collected';
+    ls.set(KEY.snsSort, state.snsSort);
+    state.shown = snsFirstShown();
+    syncSortUI(); renderArchive();
+    toast(state.snsSort === 'posted' ? '게시일 최신순으로 보여 줍니다.' : '최근에 수집한 글부터 보여 줍니다.');
+  });
+  $('#snsNewLine').onclick = () => {
+    state.snsSort = 'collected';
+    ls.set(KEY.snsSort, state.snsSort);
+    if (state.filter.st !== 'SNS') {
+      setStatus('SNS');
+    } else {
+      state.filter.platform = '전체'; state.shown = snsFirstShown();
+      renderSnsBar(); applyView(); renderArchive(); syncSortUI();
+    }
+    $('#archive').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   $('#statSkipBtn').onclick = () => pickStatus('스킵함');
   $('#statDelBtn').onclick = () => pickStatus('삭제함');
   $('#dislikeCopy').onclick = async () => {
@@ -2890,6 +2986,7 @@ blockquote{
     state.del = new Set(ls.get(KEY.del, []));
     flagsFromSets(0);   // 기존 기록은 시각 0으로 올려 보내 서버 기록과 합친다
     state.sort = ls.get(KEY.sort, 'date') === 'interest' ? 'interest' : 'date';
+    state.snsSort = ls.get(KEY.snsSort, 'collected') === 'posted' ? 'posted' : 'collected';
     state.keywords = ls.get(KEY.kw, DEFAULT_KW);
     state.channels = ls.get(KEY.ch, DEFAULT_CH);
     state.catOpen = ls.get(KEY.catOpen, true) !== false;
